@@ -7,7 +7,7 @@
 
 从单张室内实拍照片出发，以 **100% 纯代码（零 Diffusion 3D 资产、零外部 CDN）** 通过单一真源结构化 IR 编译输出 **SimReady 3D 场景双交付物**：
 
-1. **具身训练开箱包（`sim_training_pack/`）**：零分裂同步导出 `84` 个 OpenUSD `UsdGeom.Mesh`（`.usda`）+ MuJoCo MJCF（`.xml`）+ Depth-11（`3.90625 mm` / `571,674` 体素）Part-Aware Morton ROC + 离屏 RTX ModernGL 多通道传感器（RGB / 真实深度 / 法线 / 37 类语义 / Franka 腕部相机）及 `4/4` 闭环 7-DOF IK 专家示范轨迹（验证 VLA 5 通道传感器与安全护盾接口）；
+1. **具身训练开箱包（`sim_training_pack/`）**：零分裂同步导出 `84` 个 OpenUSD `UsdGeom.Mesh`（`.usda`）+ MuJoCo MJCF（`.xml`）+ Depth-11（`3.90625 mm` / `571,674` 体素）Part-Aware Morton ROC + 离屏 RTX ModernGL 多通道传感器（RGB / 真实深度 / 法线 / 37 路部件实例分割（22 类语义） / Franka 腕部相机）及 `4/4` 闭环 7-DOF IK 专家示范轨迹（验证 VLA 5 通道传感器与安全护盾接口）；
 2. **WebGL2 实机交互工作台（[在线浏览器直玩](https://zicozhou10.github.io/simready-scene-synth/)）**：同时支持双击 `file:///` 离线直开，提供原图卷帘对比、12 关节逐一驱动、自由 3D 拖拉拽（120Hz `SO(3)` 刚体/布料/232 粒子倒水/脆裂）、7-DOF Franka Panda IK 点选抓取，以及 SSR / GTAO / 体积光实时切换。
 
 ![Photo to SimReady 3D Reconstruction](track1_simready_scene/runs/v6_omni_simready/eval_r2/eval_shots_r2/hero_t1.png)
