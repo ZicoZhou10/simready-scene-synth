@@ -46,13 +46,13 @@
 # 1. 验证开箱即用的具身训练包（USD / MJCF / ROC / ModernGL / SO(3)）
 python track1_simready_scene/runs/v6_omni_simready/sim_training_pack/load_for_training.py --self-test
 
-# 2. 批量重生成 13 室内原型泛化集（6 规范 + 7 Held-out）
-python track1_simready_scene/pipeline/archetype_factory_v2.py --out-dir _tmp_eval/multi_archetype
+# 2. 批量重生成并编译 13 室内原型泛化集（6 规范 + 7 Held-out；加 --verify 可顺带跑完整套件校验）
+python track1_simready_scene/pipeline/archetype_factory_v2.py --out-dir _tmp_eval/multi_archetype --compile
 
-# 3. 运行 R2 4-Tier 全自动评测（含多原型套件，32/32 全过）
+# 3. 运行 R2 4-Tier 全自动评测（含多原型套件与 file:/// 离线校验，32/32 全过）
 python track1_simready_scene/eval/run_eval_r2.py \
   --target track1_simready_scene/runs/v6_omni_simready \
-  --out-dir _tmp_eval/eval_r2 --serve-root . --suite-dir _tmp_eval/multi_archetype
+  --out-dir _tmp_eval/eval_r2 --serve-root . --suite-dir _tmp_eval/multi_archetype --check-file-url
 ```
 
 ---
