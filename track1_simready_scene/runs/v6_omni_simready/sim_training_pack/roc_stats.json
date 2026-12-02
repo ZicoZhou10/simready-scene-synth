@@ -1,0 +1,276 @@
+{
+  "scene_id": "v6_omni_simready",
+  "mode": "part_aware_simready_roc_v2",
+  "voxel_size_m": 0.00390625,
+  "voxel_size_mm": 3.90625,
+  "octree_depth": 11,
+  "grid_resolution": 2048,
+  "origin_world_m": [
+    -2.211,
+    0.004,
+    -2.713
+  ],
+  "occupied_leaf_voxels": 571674,
+  "total_roc_uint8_tokens": 863720,
+  "compression_bytes_per_voxel": 1.5109,
+  "npz_file_bytes": 571510,
+  "lossless_roundtrip_verified": true,
+  "level_token_counts": [
+    1,
+    4,
+    21,
+    92,
+    454,
+    2512,
+    8757,
+    29335,
+    106126,
+    266371,
+    450047
+  ],
+  "mobility_voxel_breakdown": {
+    "static": 318982,
+    "articulated": 90503,
+    "free_rigid": 162189
+  },
+  "safety_voxel_breakdown": {
+    "neutral": 563848,
+    "allowed_grasp": 4674,
+    "forbidden_hazard": 3152
+  },
+  "part_table": [
+    {
+      "part_idx": 0,
+      "part_id": "room_floor",
+      "semantic_class": "floor",
+      "mobility_code": 0
+    },
+    {
+      "part_idx": 1,
+      "part_id": "room_shell_walls",
+      "semantic_class": "architectural_wall",
+      "mobility_code": 0
+    },
+    {
+      "part_idx": 2,
+      "part_id": "dining_table",
+      "semantic_class": "dining_table",
+      "mobility_code": 0
+    },
+    {
+      "part_idx": 3,
+      "part_id": "cream_sectional_sofa",
+      "semantic_class": "sectional_sofa",
+      "mobility_code": 0
+    },
+    {
+      "part_idx": 4,
+      "part_id": "kitchen_cabinet_system_base",
+      "semantic_class": "kitchen_cabinetry",
+      "mobility_code": 0
+    },
+    {
+      "part_idx": 5,
+      "part_id": "fridge_door_upper",
+      "semantic_class": "refrigerator_door",
+      "mobility_code": 1
+    },
+    {
+      "part_idx": 6,
+      "part_id": "glass_cabinet_door_L",
+      "semantic_class": "cabinet_door",
+      "mobility_code": 1
+    },
+    {
+      "part_idx": 7,
+      "part_id": "glass_cabinet_door_R",
+      "semantic_class": "cabinet_door",
+      "mobility_code": 1
+    },
+    {
+      "part_idx": 8,
+      "part_id": "under_sink_door_L",
+      "semantic_class": "cabinet_door",
+      "mobility_code": 1
+    },
+    {
+      "part_idx": 9,
+      "part_id": "kitchen_drawer_upper",
+      "semantic_class": "cabinet_drawer",
+      "mobility_code": 1
+    },
+    {
+      "part_idx": 10,
+      "part_id": "kitchen_drawer_lower",
+      "semantic_class": "cabinet_drawer",
+      "mobility_code": 1
+    },
+    {
+      "part_idx": 11,
+      "part_id": "oven_door",
+      "semantic_class": "oven_door",
+      "mobility_code": 1
+    },
+    {
+      "part_idx": 12,
+      "part_id": "faucet_lever",
+      "semantic_class": "faucet_handle",
+      "mobility_code": 1
+    },
+    {
+      "part_idx": 13,
+      "part_id": "pedal_trash_bin_base",
+      "semantic_class": "trash_bin",
+      "mobility_code": 0
+    },
+    {
+      "part_idx": 14,
+      "part_id": "trash_bin_lid",
+      "semantic_class": "trash_bin_lid",
+      "mobility_code": 1
+    },
+    {
+      "part_idx": 15,
+      "part_id": "rear_window_assembly_base",
+      "semantic_class": "window",
+      "mobility_code": 0
+    },
+    {
+      "part_idx": 16,
+      "part_id": "window_sash",
+      "semantic_class": "window_sash",
+      "mobility_code": 1
+    },
+    {
+      "part_idx": 17,
+      "part_id": "roller_shutter",
+      "semantic_class": "window_shutter",
+      "mobility_code": 1
+    },
+    {
+      "part_idx": 18,
+      "part_id": "wall_ac_unit_base",
+      "semantic_class": "air_conditioner",
+      "mobility_code": 0
+    },
+    {
+      "part_idx": 19,
+      "part_id": "ac_louver",
+      "semantic_class": "ac_louver",
+      "mobility_code": 1
+    },
+    {
+      "part_idx": 20,
+      "part_id": "chair_front_head",
+      "semantic_class": "dining_chair",
+      "mobility_code": 2
+    },
+    {
+      "part_idx": 21,
+      "part_id": "chair_back_head",
+      "semantic_class": "dining_chair",
+      "mobility_code": 2
+    },
+    {
+      "part_idx": 22,
+      "part_id": "chair_left_front",
+      "semantic_class": "dining_chair",
+      "mobility_code": 2
+    },
+    {
+      "part_idx": 23,
+      "part_id": "chair_left_back",
+      "semantic_class": "dining_chair",
+      "mobility_code": 2
+    },
+    {
+      "part_idx": 24,
+      "part_id": "chair_right_front",
+      "semantic_class": "dining_chair",
+      "mobility_code": 2
+    },
+    {
+      "part_idx": 25,
+      "part_id": "chair_right_back",
+      "semantic_class": "dining_chair",
+      "mobility_code": 2
+    },
+    {
+      "part_idx": 26,
+      "part_id": "woven_placemat",
+      "semantic_class": "placemat",
+      "mobility_code": 2
+    },
+    {
+      "part_idx": 27,
+      "part_id": "burgundy_vase",
+      "semantic_class": "floral_vase",
+      "mobility_code": 2
+    },
+    {
+      "part_idx": 28,
+      "part_id": "black_toaster",
+      "semantic_class": "toaster",
+      "mobility_code": 2
+    },
+    {
+      "part_idx": 29,
+      "part_id": "black_kettle",
+      "semantic_class": "electric_kettle",
+      "mobility_code": 2
+    },
+    {
+      "part_idx": 30,
+      "part_id": "glass_candy_jar",
+      "semantic_class": "glass_jar",
+      "mobility_code": 2
+    },
+    {
+      "part_idx": 31,
+      "part_id": "succulent_pot_L",
+      "semantic_class": "potted_plant",
+      "mobility_code": 2
+    },
+    {
+      "part_idx": 32,
+      "part_id": "succulent_pot_R",
+      "semantic_class": "potted_plant",
+      "mobility_code": 2
+    },
+    {
+      "part_idx": 33,
+      "part_id": "folded_throw_blanket",
+      "semantic_class": "throw_blanket",
+      "mobility_code": 2
+    },
+    {
+      "part_idx": 34,
+      "part_id": "sofa_cushion_dark",
+      "semantic_class": "sofa_cushion",
+      "mobility_code": 2
+    },
+    {
+      "part_idx": 35,
+      "part_id": "burgundy_vase_foliage",
+      "semantic_class": "floral_vase",
+      "mobility_code": 2
+    }
+  ],
+  "aperture_voxel_audit": [
+    {
+      "aperture_id": "burgundy_vase:mouth_cavity",
+      "interior_voxel_slots": 9720,
+      "occupied_blocking_voxels": 0,
+      "voxel_occlusion_ratio": 0.0,
+      "preserved_at_voxel_pitch": true
+    },
+    {
+      "aperture_id": "black_kettle:handle_aperture",
+      "interior_voxel_slots": 1840,
+      "occupied_blocking_voxels": 0,
+      "voxel_occlusion_ratio": 0.0,
+      "preserved_at_voxel_pitch": true
+    }
+  ],
+  "all_apertures_preserved_in_roc": true
+}

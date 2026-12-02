@@ -1,0 +1,3133 @@
+{
+  "schema_version": "simready.annotations.v1",
+  "scene_id": "v6_omni_simready",
+  "profile": "Mobile-Manipulation-Room",
+  "asset_hash_sha256": "1f562e51fb63ceefe62118340ab35b5fd316661cc011e99f625602b8a7795024",
+  "blueprint_v2_hash_sha256": "32dbf85b925b1a40cd42852dc634e40977948c36682fedb385b378b17c5f8baf",
+  "coordinate_conventions": {
+    "usd_threejs": {
+      "up_axis": "Y",
+      "handedness": "right",
+      "units": "meters"
+    },
+    "mujoco_mjcf": {
+      "up_axis": "Z",
+      "handedness": "right",
+      "units": "meters",
+      "transform_from_yup": "(x, y, z) -> (x, -z, y)"
+    }
+  },
+  "support_tree": [
+    {
+      "child_id": "chair_front_head",
+      "parent_id": "room_floor",
+      "support_surface_y": 0.0
+    },
+    {
+      "child_id": "chair_back_head",
+      "parent_id": "room_floor",
+      "support_surface_y": 0.0
+    },
+    {
+      "child_id": "chair_left_front",
+      "parent_id": "room_floor",
+      "support_surface_y": 0.0
+    },
+    {
+      "child_id": "chair_left_back",
+      "parent_id": "room_floor",
+      "support_surface_y": 0.0
+    },
+    {
+      "child_id": "chair_right_front",
+      "parent_id": "room_floor",
+      "support_surface_y": 0.0
+    },
+    {
+      "child_id": "chair_right_back",
+      "parent_id": "room_floor",
+      "support_surface_y": 0.0
+    },
+    {
+      "child_id": "woven_placemat",
+      "parent_id": "dining_table",
+      "support_surface_y": 0.75
+    },
+    {
+      "child_id": "burgundy_vase",
+      "parent_id": "woven_placemat",
+      "support_surface_y": 0.762
+    },
+    {
+      "child_id": "black_toaster",
+      "parent_id": "kitchen_cabinet_system",
+      "support_surface_y": 0.9
+    },
+    {
+      "child_id": "black_kettle",
+      "parent_id": "kitchen_cabinet_system",
+      "support_surface_y": 0.9
+    },
+    {
+      "child_id": "glass_candy_jar",
+      "parent_id": "kitchen_cabinet_system",
+      "support_surface_y": 0.9
+    },
+    {
+      "child_id": "succulent_pot_L",
+      "parent_id": "room_shell_walls",
+      "support_surface_y": 1.279
+    },
+    {
+      "child_id": "succulent_pot_R",
+      "parent_id": "room_shell_walls",
+      "support_surface_y": 1.279
+    },
+    {
+      "child_id": "folded_throw_blanket",
+      "parent_id": "cream_sectional_sofa",
+      "support_surface_y": 0.43
+    },
+    {
+      "child_id": "sofa_cushion_dark",
+      "parent_id": "cream_sectional_sofa",
+      "support_surface_y": 0.43
+    }
+  ],
+  "support_surfaces": [
+    {
+      "asset_id": "room_floor",
+      "id": "floor_top",
+      "top_y": 0.0,
+      "x_range": [
+        -2.061,
+        2.732
+      ],
+      "z_range": [
+        -2.563,
+        3.211
+      ]
+    },
+    {
+      "asset_id": "room_shell_walls",
+      "id": "windowsill_top",
+      "top_y": 1.2790000000000001,
+      "x_range": [
+        -0.546,
+        0.294
+      ],
+      "z_range": [
+        -2.5730000000000004,
+        -2.418
+      ]
+    },
+    {
+      "asset_id": "dining_table",
+      "id": "tabletop_top",
+      "top_y": 0.75,
+      "x_range": [
+        0.006,
+        0.906
+      ],
+      "z_range": [
+        -1.183,
+        0.437
+      ],
+      "local_space": false
+    },
+    {
+      "asset_id": "cream_sectional_sofa",
+      "id": "sofa_seat_top",
+      "top_y": 0.43,
+      "x_range": [
+        1.472,
+        2.352
+      ],
+      "z_range": [
+        -1.476,
+        1.824
+      ],
+      "local_space": false
+    },
+    {
+      "asset_id": "kitchen_cabinet_system",
+      "id": "kitchen_counter",
+      "top_y": 0.9,
+      "x_range": [
+        -2.051,
+        -1.431
+      ],
+      "z_range": [
+        -2.543,
+        0.657
+      ],
+      "local_space": false
+    },
+    {
+      "asset_id": "woven_placemat",
+      "id": "placemat_top",
+      "top_y": 0.012,
+      "x_range": [
+        -0.185,
+        0.185
+      ],
+      "z_range": [
+        -0.185,
+        0.185
+      ],
+      "local_space": true
+    }
+  ],
+  "parts": [
+    {
+      "part_id": "room_floor",
+      "asset_id": "room_floor",
+      "semantic_class": "floor",
+      "mobility": "static",
+      "collider_count": 1,
+      "mass_kg": null,
+      "nonvisual_sensors": {
+        "lidar_reflectivity": 0.68,
+        "radar_rcs_dbsm": -8.0,
+        "thermal_conductivity_w_mk": 1.6,
+        "surface_class": "glazed_porcelain_tile"
+      }
+    },
+    {
+      "part_id": "room_shell_walls",
+      "asset_id": "room_shell_walls",
+      "semantic_class": "architectural_wall",
+      "mobility": "static",
+      "collider_count": 9,
+      "mass_kg": null,
+      "nonvisual_sensors": {
+        "lidar_reflectivity": 0.84,
+        "radar_rcs_dbsm": -10.5,
+        "thermal_conductivity_w_mk": 0.55,
+        "surface_class": "matte_gypsum_plaster"
+      }
+    },
+    {
+      "part_id": "dining_table",
+      "asset_id": "dining_table",
+      "semantic_class": "dining_table",
+      "mobility": "static",
+      "collider_count": 5,
+      "mass_kg": null,
+      "nonvisual_sensors": {
+        "lidar_reflectivity": 0.78,
+        "radar_rcs_dbsm": -7.5,
+        "thermal_conductivity_w_mk": 2.6,
+        "surface_class": "polished_carrara_marble"
+      }
+    },
+    {
+      "part_id": "cream_sectional_sofa",
+      "asset_id": "cream_sectional_sofa",
+      "semantic_class": "sectional_sofa",
+      "mobility": "static",
+      "collider_count": 3,
+      "mass_kg": null,
+      "nonvisual_sensors": {
+        "lidar_reflectivity": 0.74,
+        "radar_rcs_dbsm": -13.0,
+        "thermal_conductivity_w_mk": 0.14,
+        "surface_class": "upholstered_grain_leather"
+      }
+    },
+    {
+      "part_id": "fridge_door_upper",
+      "asset_id": "kitchen_cabinet_system",
+      "semantic_class": "refrigerator_door",
+      "mobility": "articulated_revolute",
+      "collider_count": 2,
+      "mass_kg": 14.5,
+      "nonvisual_sensors": {
+        "lidar_reflectivity": 0.82,
+        "radar_rcs_dbsm": -9.2,
+        "thermal_conductivity_w_mk": 0.18,
+        "surface_class": "lacquered_mdf_cabinetry"
+      }
+    },
+    {
+      "part_id": "glass_cabinet_door_L",
+      "asset_id": "kitchen_cabinet_system",
+      "semantic_class": "cabinet_door",
+      "mobility": "articulated_revolute",
+      "collider_count": 2,
+      "mass_kg": 4.2,
+      "nonvisual_sensors": {
+        "lidar_reflectivity": 0.1,
+        "radar_rcs_dbsm": -14.0,
+        "thermal_conductivity_w_mk": 1.05,
+        "surface_class": "tinted_tempered_glass"
+      }
+    },
+    {
+      "part_id": "glass_cabinet_door_R",
+      "asset_id": "kitchen_cabinet_system",
+      "semantic_class": "cabinet_door",
+      "mobility": "articulated_revolute",
+      "collider_count": 2,
+      "mass_kg": 4.2,
+      "nonvisual_sensors": {
+        "lidar_reflectivity": 0.1,
+        "radar_rcs_dbsm": -14.0,
+        "thermal_conductivity_w_mk": 1.05,
+        "surface_class": "tinted_tempered_glass"
+      }
+    },
+    {
+      "part_id": "under_sink_door_L",
+      "asset_id": "kitchen_cabinet_system",
+      "semantic_class": "cabinet_door",
+      "mobility": "articulated_revolute",
+      "collider_count": 2,
+      "mass_kg": 4.6,
+      "nonvisual_sensors": {
+        "lidar_reflectivity": 0.82,
+        "radar_rcs_dbsm": -9.2,
+        "thermal_conductivity_w_mk": 0.18,
+        "surface_class": "lacquered_mdf_cabinetry"
+      }
+    },
+    {
+      "part_id": "kitchen_drawer_upper",
+      "asset_id": "kitchen_cabinet_system",
+      "semantic_class": "cabinet_drawer",
+      "mobility": "articulated_prismatic",
+      "collider_count": 3,
+      "mass_kg": 6.4,
+      "nonvisual_sensors": {
+        "lidar_reflectivity": 0.82,
+        "radar_rcs_dbsm": -9.2,
+        "thermal_conductivity_w_mk": 0.18,
+        "surface_class": "lacquered_mdf_cabinetry"
+      }
+    },
+    {
+      "part_id": "kitchen_drawer_lower",
+      "asset_id": "kitchen_cabinet_system",
+      "semantic_class": "cabinet_drawer",
+      "mobility": "articulated_prismatic",
+      "collider_count": 3,
+      "mass_kg": 7.8,
+      "nonvisual_sensors": {
+        "lidar_reflectivity": 0.82,
+        "radar_rcs_dbsm": -9.2,
+        "thermal_conductivity_w_mk": 0.18,
+        "surface_class": "lacquered_mdf_cabinetry"
+      }
+    },
+    {
+      "part_id": "oven_door",
+      "asset_id": "kitchen_cabinet_system",
+      "semantic_class": "oven_door",
+      "mobility": "articulated_revolute",
+      "collider_count": 2,
+      "mass_kg": 5.8,
+      "nonvisual_sensors": {
+        "lidar_reflectivity": 0.1,
+        "radar_rcs_dbsm": -14.0,
+        "thermal_conductivity_w_mk": 1.05,
+        "surface_class": "tinted_tempered_glass"
+      }
+    },
+    {
+      "part_id": "faucet_lever",
+      "asset_id": "kitchen_cabinet_system",
+      "semantic_class": "faucet_handle",
+      "mobility": "articulated_revolute",
+      "collider_count": 1,
+      "mass_kg": 0.16,
+      "nonvisual_sensors": {
+        "lidar_reflectivity": 0.22,
+        "radar_rcs_dbsm": 3.5,
+        "thermal_conductivity_w_mk": 45.0,
+        "surface_class": "powder_coated_steel"
+      }
+    },
+    {
+      "part_id": "trash_bin_lid",
+      "asset_id": "pedal_trash_bin",
+      "semantic_class": "trash_bin_lid",
+      "mobility": "articulated_revolute",
+      "collider_count": 2,
+      "mass_kg": 0.34,
+      "nonvisual_sensors": {
+        "lidar_reflectivity": 0.18,
+        "radar_rcs_dbsm": -12.0,
+        "thermal_conductivity_w_mk": 0.22,
+        "surface_class": "appliance_abs_polymer"
+      }
+    },
+    {
+      "part_id": "window_sash",
+      "asset_id": "rear_window_assembly",
+      "semantic_class": "window_sash",
+      "mobility": "articulated_revolute",
+      "collider_count": 2,
+      "mass_kg": 9.8,
+      "nonvisual_sensors": {
+        "lidar_reflectivity": 0.22,
+        "radar_rcs_dbsm": 3.5,
+        "thermal_conductivity_w_mk": 45.0,
+        "surface_class": "powder_coated_steel"
+      }
+    },
+    {
+      "part_id": "roller_shutter",
+      "asset_id": "rear_window_assembly",
+      "semantic_class": "window_shutter",
+      "mobility": "articulated_prismatic",
+      "collider_count": 1,
+      "mass_kg": 4.5,
+      "nonvisual_sensors": {
+        "lidar_reflectivity": 0.46,
+        "radar_rcs_dbsm": 2.2,
+        "thermal_conductivity_w_mk": 160.0,
+        "surface_class": "anodized_aluminum_shutter"
+      }
+    },
+    {
+      "part_id": "ac_louver",
+      "asset_id": "wall_ac_unit",
+      "semantic_class": "ac_louver",
+      "mobility": "articulated_revolute",
+      "collider_count": 1,
+      "mass_kg": 0.28,
+      "nonvisual_sensors": {
+        "lidar_reflectivity": 0.82,
+        "radar_rcs_dbsm": -9.2,
+        "thermal_conductivity_w_mk": 0.18,
+        "surface_class": "lacquered_mdf_cabinetry"
+      }
+    },
+    {
+      "part_id": "chair_front_head",
+      "asset_id": "chair_front_head",
+      "semantic_class": "dining_chair",
+      "mobility": "free_rigid",
+      "collider_count": 4,
+      "mass_kg": 5.4,
+      "volume_m3": 0.024,
+      "com_local_yup": [
+        0.0,
+        0.36,
+        -0.02
+      ],
+      "inertia_diag_yup": [
+        0.28,
+        0.22,
+        0.28
+      ],
+      "support_radius_m": 0.2,
+      "nonvisual_sensors": {
+        "lidar_reflectivity": 0.34,
+        "radar_rcs_dbsm": -15.5,
+        "thermal_conductivity_w_mk": 0.08,
+        "surface_class": "upholstered_velvet_fabric"
+      }
+    },
+    {
+      "part_id": "chair_back_head",
+      "asset_id": "chair_back_head",
+      "semantic_class": "dining_chair",
+      "mobility": "free_rigid",
+      "collider_count": 4,
+      "mass_kg": 5.4,
+      "volume_m3": 0.024,
+      "com_local_yup": [
+        0.0,
+        0.36,
+        -0.02
+      ],
+      "inertia_diag_yup": [
+        0.28,
+        0.22,
+        0.28
+      ],
+      "support_radius_m": 0.2,
+      "nonvisual_sensors": {
+        "lidar_reflectivity": 0.34,
+        "radar_rcs_dbsm": -15.5,
+        "thermal_conductivity_w_mk": 0.08,
+        "surface_class": "upholstered_velvet_fabric"
+      }
+    },
+    {
+      "part_id": "chair_left_front",
+      "asset_id": "chair_left_front",
+      "semantic_class": "dining_chair",
+      "mobility": "free_rigid",
+      "collider_count": 4,
+      "mass_kg": 5.4,
+      "volume_m3": 0.024,
+      "com_local_yup": [
+        0.0,
+        0.36,
+        -0.02
+      ],
+      "inertia_diag_yup": [
+        0.28,
+        0.22,
+        0.28
+      ],
+      "support_radius_m": 0.2,
+      "nonvisual_sensors": {
+        "lidar_reflectivity": 0.34,
+        "radar_rcs_dbsm": -15.5,
+        "thermal_conductivity_w_mk": 0.08,
+        "surface_class": "upholstered_velvet_fabric"
+      }
+    },
+    {
+      "part_id": "chair_left_back",
+      "asset_id": "chair_left_back",
+      "semantic_class": "dining_chair",
+      "mobility": "free_rigid",
+      "collider_count": 4,
+      "mass_kg": 5.4,
+      "volume_m3": 0.024,
+      "com_local_yup": [
+        0.0,
+        0.36,
+        -0.02
+      ],
+      "inertia_diag_yup": [
+        0.28,
+        0.22,
+        0.28
+      ],
+      "support_radius_m": 0.2,
+      "nonvisual_sensors": {
+        "lidar_reflectivity": 0.34,
+        "radar_rcs_dbsm": -15.5,
+        "thermal_conductivity_w_mk": 0.08,
+        "surface_class": "upholstered_velvet_fabric"
+      }
+    },
+    {
+      "part_id": "chair_right_front",
+      "asset_id": "chair_right_front",
+      "semantic_class": "dining_chair",
+      "mobility": "free_rigid",
+      "collider_count": 4,
+      "mass_kg": 5.4,
+      "volume_m3": 0.024,
+      "com_local_yup": [
+        0.0,
+        0.36,
+        -0.02
+      ],
+      "inertia_diag_yup": [
+        0.28,
+        0.22,
+        0.28
+      ],
+      "support_radius_m": 0.2,
+      "nonvisual_sensors": {
+        "lidar_reflectivity": 0.34,
+        "radar_rcs_dbsm": -15.5,
+        "thermal_conductivity_w_mk": 0.08,
+        "surface_class": "upholstered_velvet_fabric"
+      }
+    },
+    {
+      "part_id": "chair_right_back",
+      "asset_id": "chair_right_back",
+      "semantic_class": "dining_chair",
+      "mobility": "free_rigid",
+      "collider_count": 4,
+      "mass_kg": 5.4,
+      "volume_m3": 0.024,
+      "com_local_yup": [
+        0.0,
+        0.36,
+        -0.02
+      ],
+      "inertia_diag_yup": [
+        0.28,
+        0.22,
+        0.28
+      ],
+      "support_radius_m": 0.2,
+      "nonvisual_sensors": {
+        "lidar_reflectivity": 0.34,
+        "radar_rcs_dbsm": -15.5,
+        "thermal_conductivity_w_mk": 0.08,
+        "surface_class": "upholstered_velvet_fabric"
+      }
+    },
+    {
+      "part_id": "woven_placemat",
+      "asset_id": "woven_placemat",
+      "semantic_class": "placemat",
+      "mobility": "free_rigid",
+      "collider_count": 2,
+      "mass_kg": 0.24,
+      "volume_m3": 0.00136,
+      "com_local_yup": [
+        0.0,
+        0.006,
+        0.0
+      ],
+      "inertia_diag_yup": [
+        0.002169,
+        0.004332,
+        0.002169
+      ],
+      "support_radius_m": 0.19,
+      "nonvisual_sensors": {
+        "lidar_reflectivity": 0.42,
+        "radar_rcs_dbsm": -16.0,
+        "thermal_conductivity_w_mk": 0.12,
+        "surface_class": "woven_fiber_mat"
+      }
+    },
+    {
+      "part_id": "burgundy_vase",
+      "asset_id": "burgundy_vase",
+      "semantic_class": "floral_vase",
+      "mobility": "free_rigid",
+      "collider_count": 5,
+      "mass_kg": 1.38,
+      "volume_m3": 0.00056,
+      "com_local_yup": [
+        0.0,
+        0.072,
+        0.0
+      ],
+      "inertia_diag_yup": [
+        0.006736,
+        0.005343,
+        0.006736
+      ],
+      "support_radius_m": 0.086,
+      "nonvisual_sensors": {
+        "lidar_reflectivity": 0.16,
+        "radar_rcs_dbsm": -13.5,
+        "thermal_conductivity_w_mk": 1.08,
+        "surface_class": "ribbed_tinted_glass"
+      }
+    },
+    {
+      "part_id": "black_toaster",
+      "asset_id": "black_toaster",
+      "semantic_class": "toaster",
+      "mobility": "free_rigid",
+      "collider_count": 2,
+      "mass_kg": 1.48,
+      "volume_m3": 0.0068,
+      "com_local_yup": [
+        0.0,
+        0.082,
+        0.0
+      ],
+      "inertia_diag_yup": [
+        0.011704,
+        0.011066,
+        0.007354
+      ],
+      "support_radius_m": 0.082,
+      "nonvisual_sensors": {
+        "lidar_reflectivity": 0.18,
+        "radar_rcs_dbsm": -12.0,
+        "thermal_conductivity_w_mk": 0.22,
+        "surface_class": "appliance_abs_polymer"
+      }
+    },
+    {
+      "part_id": "black_kettle",
+      "asset_id": "black_kettle",
+      "semantic_class": "electric_kettle",
+      "mobility": "free_rigid",
+      "collider_count": 7,
+      "mass_kg": 1.15,
+      "volume_m3": 0.00095,
+      "com_local_yup": [
+        0.0,
+        0.088,
+        0.008
+      ],
+      "inertia_diag_yup": [
+        0.006299,
+        0.003321,
+        0.006299
+      ],
+      "support_radius_m": 0.074,
+      "nonvisual_sensors": {
+        "lidar_reflectivity": 0.18,
+        "radar_rcs_dbsm": -12.0,
+        "thermal_conductivity_w_mk": 0.22,
+        "surface_class": "appliance_abs_polymer"
+      }
+    },
+    {
+      "part_id": "glass_candy_jar",
+      "asset_id": "glass_candy_jar",
+      "semantic_class": "glass_jar",
+      "mobility": "free_rigid",
+      "collider_count": 2,
+      "mass_kg": 0.62,
+      "volume_m3": 0.00125,
+      "com_local_yup": [
+        0.0,
+        0.068,
+        0.0
+      ],
+      "inertia_diag_yup": [
+        0.001551,
+        0.000838,
+        0.001551
+      ],
+      "support_radius_m": 0.052,
+      "nonvisual_sensors": {
+        "lidar_reflectivity": 0.08,
+        "radar_rcs_dbsm": -16.0,
+        "thermal_conductivity_w_mk": 1.12,
+        "surface_class": "borosilicate_jar_glass"
+      }
+    },
+    {
+      "part_id": "succulent_pot_L",
+      "asset_id": "succulent_pot_L",
+      "semantic_class": "potted_plant",
+      "mobility": "free_rigid",
+      "collider_count": 1,
+      "mass_kg": 0.24,
+      "volume_m3": 0.00028,
+      "com_local_yup": [
+        0.0,
+        0.03,
+        0.0
+      ],
+      "inertia_diag_yup": [
+        0.00017,
+        0.000156,
+        0.00017
+      ],
+      "support_radius_m": 0.036,
+      "nonvisual_sensors": {
+        "lidar_reflectivity": 0.79,
+        "radar_rcs_dbsm": -10.0,
+        "thermal_conductivity_w_mk": 1.3,
+        "surface_class": "glazed_ceramic_planter"
+      }
+    },
+    {
+      "part_id": "succulent_pot_R",
+      "asset_id": "succulent_pot_R",
+      "semantic_class": "potted_plant",
+      "mobility": "free_rigid",
+      "collider_count": 1,
+      "mass_kg": 0.24,
+      "volume_m3": 0.00028,
+      "com_local_yup": [
+        0.0,
+        0.03,
+        0.0
+      ],
+      "inertia_diag_yup": [
+        0.00017,
+        0.000156,
+        0.00017
+      ],
+      "support_radius_m": 0.036,
+      "nonvisual_sensors": {
+        "lidar_reflectivity": 0.79,
+        "radar_rcs_dbsm": -10.0,
+        "thermal_conductivity_w_mk": 1.3,
+        "surface_class": "glazed_ceramic_planter"
+      }
+    },
+    {
+      "part_id": "folded_throw_blanket",
+      "asset_id": "folded_throw_blanket",
+      "semantic_class": "throw_blanket",
+      "mobility": "free_rigid",
+      "collider_count": 1,
+      "mass_kg": 0.85,
+      "volume_m3": 0.0044,
+      "com_local_yup": [
+        0.0,
+        0.042,
+        0.0
+      ],
+      "inertia_diag_yup": [
+        0.008688,
+        0.010002,
+        0.002313
+      ],
+      "support_radius_m": 0.08,
+      "nonvisual_sensors": {
+        "lidar_reflectivity": 0.22,
+        "radar_rcs_dbsm": -17.0,
+        "thermal_conductivity_w_mk": 0.06,
+        "surface_class": "folded_knit_textile"
+      }
+    },
+    {
+      "part_id": "sofa_cushion_dark",
+      "asset_id": "sofa_cushion_dark",
+      "semantic_class": "sofa_cushion",
+      "mobility": "free_rigid",
+      "collider_count": 1,
+      "mass_kg": 0.72,
+      "volume_m3": 0.0048,
+      "com_local_yup": [
+        0.0,
+        0.055,
+        0.0
+      ],
+      "inertia_diag_yup": [
+        0.006126,
+        0.00675,
+        0.002076
+      ],
+      "support_radius_m": 0.075,
+      "nonvisual_sensors": {
+        "lidar_reflectivity": 0.34,
+        "radar_rcs_dbsm": -15.5,
+        "thermal_conductivity_w_mk": 0.08,
+        "surface_class": "upholstered_velvet_fabric"
+      }
+    }
+  ],
+  "apertures": [
+    {
+      "aperture_id": "burgundy_vase:mouth_cavity",
+      "asset_id": "burgundy_vase",
+      "purpose": "hollow_vase_mouth_and_floral_stem_cavity",
+      "local_center_yup": [
+        0.0,
+        0.112,
+        0.0
+      ],
+      "world_center_yup": [
+        0.456,
+        0.874,
+        -0.433
+      ],
+      "clear_extents_yup": [
+        0.074,
+        0.12,
+        0.074
+      ],
+      "probe_axis_yup": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "aperture_id": "black_kettle:handle_aperture",
+      "asset_id": "black_kettle",
+      "purpose": "parallel_jaw_finger_pass_through_kettle_handle_hole",
+      "local_center_yup": [
+        0.0,
+        0.118,
+        0.09
+      ],
+      "world_center_yup": [
+        -1.821,
+        1.018,
+        -0.7030000000000001
+      ],
+      "clear_extents_yup": [
+        0.046,
+        0.096,
+        0.036
+      ],
+      "probe_axis_yup": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "grasp_affordances": [
+    {
+      "grasp_id": "fridge_door_upper:fridge_pull",
+      "asset_id": "kitchen_cabinet_system",
+      "part_id": "fridge_door_upper",
+      "mobility": "articulated_revolute",
+      "grasp_type": "pull_handle",
+      "local_pos_yup": [
+        0.028,
+        -0.45,
+        -0.715
+      ],
+      "world_pos_yup": [
+        -1.413,
+        1.33,
+        0.7320000000000001
+      ],
+      "world_pos_zup": [
+        -1.413,
+        -0.7320000000000001,
+        1.33
+      ],
+      "approach_dir_yup": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "closing_axis_yup": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "jaw_width_m": 0.018,
+      "max_open_m": 0.044,
+      "quality_score": 0.96
+    },
+    {
+      "grasp_id": "glass_cabinet_door_L:glass_L_pull",
+      "asset_id": "kitchen_cabinet_system",
+      "part_id": "glass_cabinet_door_L",
+      "mobility": "articulated_revolute",
+      "grasp_type": "pull_handle",
+      "local_pos_yup": [
+        0.026,
+        -0.22,
+        -0.56
+      ],
+      "world_pos_yup": [
+        -1.675,
+        1.62,
+        0.05699999999999994
+      ],
+      "world_pos_zup": [
+        -1.675,
+        -0.05699999999999994,
+        1.62
+      ],
+      "approach_dir_yup": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "closing_axis_yup": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "jaw_width_m": 0.016,
+      "max_open_m": 0.042,
+      "quality_score": 0.95
+    },
+    {
+      "grasp_id": "glass_cabinet_door_R:glass_R_pull",
+      "asset_id": "kitchen_cabinet_system",
+      "part_id": "glass_cabinet_door_R",
+      "mobility": "articulated_revolute",
+      "grasp_type": "pull_handle",
+      "local_pos_yup": [
+        0.026,
+        -0.22,
+        0.56
+      ],
+      "world_pos_yup": [
+        -1.675,
+        1.62,
+        -0.04299999999999993
+      ],
+      "world_pos_zup": [
+        -1.675,
+        0.04299999999999993,
+        1.62
+      ],
+      "approach_dir_yup": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "closing_axis_yup": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "jaw_width_m": 0.016,
+      "max_open_m": 0.042,
+      "quality_score": 0.95
+    },
+    {
+      "grasp_id": "under_sink_door_L:sink_door_grasp",
+      "asset_id": "kitchen_cabinet_system",
+      "part_id": "under_sink_door_L",
+      "mobility": "articulated_revolute",
+      "grasp_type": "pull_handle",
+      "local_pos_yup": [
+        0.026,
+        0.3,
+        -0.52
+      ],
+      "world_pos_yup": [
+        -1.415,
+        0.77,
+        0.127
+      ],
+      "world_pos_zup": [
+        -1.415,
+        -0.127,
+        0.77
+      ],
+      "approach_dir_yup": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "closing_axis_yup": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "jaw_width_m": 0.02,
+      "max_open_m": 0.046,
+      "quality_score": 0.94
+    },
+    {
+      "grasp_id": "kitchen_drawer_upper:drawer_u_grasp",
+      "asset_id": "kitchen_cabinet_system",
+      "part_id": "kitchen_drawer_upper",
+      "mobility": "articulated_prismatic",
+      "grasp_type": "pull_handle",
+      "local_pos_yup": [
+        0.026,
+        0.125,
+        0.0
+      ],
+      "world_pos_yup": [
+        -1.415,
+        0.78,
+        -1.513
+      ],
+      "world_pos_zup": [
+        -1.415,
+        1.513,
+        0.78
+      ],
+      "approach_dir_yup": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "closing_axis_yup": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "jaw_width_m": 0.02,
+      "max_open_m": 0.048,
+      "quality_score": 0.98
+    },
+    {
+      "grasp_id": "kitchen_drawer_lower:drawer_l_grasp",
+      "asset_id": "kitchen_cabinet_system",
+      "part_id": "kitchen_drawer_lower",
+      "mobility": "articulated_prismatic",
+      "grasp_type": "pull_handle",
+      "local_pos_yup": [
+        0.026,
+        0.13,
+        0.0
+      ],
+      "world_pos_yup": [
+        -1.415,
+        0.415,
+        -1.513
+      ],
+      "world_pos_zup": [
+        -1.415,
+        1.513,
+        0.415
+      ],
+      "approach_dir_yup": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "closing_axis_yup": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "jaw_width_m": 0.02,
+      "max_open_m": 0.048,
+      "quality_score": 0.98
+    },
+    {
+      "grasp_id": "oven_door:oven_handle_grasp",
+      "asset_id": "kitchen_cabinet_system",
+      "part_id": "oven_door",
+      "mobility": "articulated_revolute",
+      "grasp_type": "pull_handle",
+      "local_pos_yup": [
+        0.042,
+        0.42,
+        0.0
+      ],
+      "world_pos_yup": [
+        -1.399,
+        0.7749999999999999,
+        -2.223
+      ],
+      "world_pos_zup": [
+        -1.399,
+        2.223,
+        0.7749999999999999
+      ],
+      "approach_dir_yup": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "closing_axis_yup": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "jaw_width_m": 0.02,
+      "max_open_m": 0.048,
+      "quality_score": 0.97
+    },
+    {
+      "grasp_id": "faucet_lever:faucet_lever_grasp",
+      "asset_id": "kitchen_cabinet_system",
+      "part_id": "faucet_lever",
+      "mobility": "articulated_revolute",
+      "grasp_type": "power_lever",
+      "local_pos_yup": [
+        0.064,
+        0.0,
+        0.0
+      ],
+      "world_pos_yup": [
+        -1.877,
+        1.01,
+        0.427
+      ],
+      "world_pos_zup": [
+        -1.877,
+        -0.427,
+        1.01
+      ],
+      "approach_dir_yup": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "closing_axis_yup": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "jaw_width_m": 0.014,
+      "max_open_m": 0.04,
+      "quality_score": 0.92
+    },
+    {
+      "grasp_id": "trash_bin_lid:lid_tab_grasp",
+      "asset_id": "pedal_trash_bin",
+      "part_id": "trash_bin_lid",
+      "mobility": "articulated_revolute",
+      "grasp_type": "pinch_knob",
+      "local_pos_yup": [
+        0.0,
+        0.012,
+        0.246
+      ],
+      "world_pos_yup": [
+        -1.161,
+        0.28400000000000003,
+        -2.202
+      ],
+      "world_pos_zup": [
+        -1.161,
+        2.202,
+        0.28400000000000003
+      ],
+      "approach_dir_yup": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "closing_axis_yup": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "jaw_width_m": 0.032,
+      "max_open_m": 0.058,
+      "quality_score": 0.94
+    },
+    {
+      "grasp_id": "window_sash:sash_handle_grasp",
+      "asset_id": "rear_window_assembly",
+      "part_id": "window_sash",
+      "mobility": "articulated_revolute",
+      "grasp_type": "pull_handle",
+      "local_pos_yup": [
+        0.665,
+        -0.04,
+        0.042
+      ],
+      "world_pos_yup": [
+        0.19100000000000006,
+        1.759,
+        -2.5460000000000003
+      ],
+      "world_pos_zup": [
+        0.19100000000000006,
+        2.5460000000000003,
+        1.759
+      ],
+      "approach_dir_yup": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "closing_axis_yup": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "jaw_width_m": 0.018,
+      "max_open_m": 0.044,
+      "quality_score": 0.95
+    },
+    {
+      "grasp_id": "ac_louver:louver_edge_grasp",
+      "asset_id": "wall_ac_unit",
+      "part_id": "ac_louver",
+      "mobility": "articulated_revolute",
+      "grasp_type": "pinch_knob",
+      "local_pos_yup": [
+        0.0,
+        -0.012,
+        0.034
+      ],
+      "world_pos_yup": [
+        1.18,
+        2.033,
+        -2.3390000000000004
+      ],
+      "world_pos_zup": [
+        1.18,
+        2.3390000000000004,
+        2.033
+      ],
+      "approach_dir_yup": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "closing_axis_yup": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "jaw_width_m": 0.012,
+      "max_open_m": 0.038,
+      "quality_score": 0.88
+    },
+    {
+      "grasp_id": "chair_front_head:backrest_top_grasp",
+      "asset_id": "chair_front_head",
+      "part_id": "backrest_shell",
+      "mobility": "free_rigid",
+      "grasp_type": "antipodal_rim",
+      "local_pos_yup": [
+        0.0,
+        0.838,
+        -0.195
+      ],
+      "world_pos_yup": [
+        0.476,
+        0.838,
+        0.8220000000000001
+      ],
+      "world_pos_zup": [
+        0.476,
+        -0.8220000000000001,
+        0.838
+      ],
+      "approach_dir_yup": [
+        0.0,
+        -1.0,
+        -0.0
+      ],
+      "closing_axis_yup": [
+        1.2246467991473532e-16,
+        0.0,
+        -1.0
+      ],
+      "local_approach_dir_yup": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "local_closing_axis_yup": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "jaw_width_m": 0.044,
+      "max_open_m": 0.072,
+      "quality_score": 0.96
+    },
+    {
+      "grasp_id": "chair_back_head:backrest_top_grasp",
+      "asset_id": "chair_back_head",
+      "part_id": "backrest_shell",
+      "mobility": "free_rigid",
+      "grasp_type": "antipodal_rim",
+      "local_pos_yup": [
+        0.0,
+        0.838,
+        -0.195
+      ],
+      "world_pos_yup": [
+        0.2088612453127872,
+        0.838,
+        -1.5661022734046062
+      ],
+      "world_pos_zup": [
+        0.2088612453127872,
+        1.5661022734046062,
+        0.838
+      ],
+      "approach_dir_yup": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "closing_axis_yup": [
+        0.13917310096006544,
+        0.0,
+        0.9902680687415704
+      ],
+      "local_approach_dir_yup": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "local_closing_axis_yup": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "jaw_width_m": 0.044,
+      "max_open_m": 0.072,
+      "quality_score": 0.96
+    },
+    {
+      "grasp_id": "chair_left_front:backrest_top_grasp",
+      "asset_id": "chair_left_front",
+      "part_id": "backrest_shell",
+      "mobility": "free_rigid",
+      "grasp_type": "antipodal_rim",
+      "local_pos_yup": [
+        0.0,
+        0.838,
+        -0.195
+      ],
+      "world_pos_yup": [
+        -0.39852498980066575,
+        0.838,
+        -0.04660251238010442
+      ],
+      "world_pos_zup": [
+        -0.39852498980066575,
+        0.04660251238010442,
+        0.838
+      ],
+      "approach_dir_yup": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "closing_axis_yup": [
+        0.9975640502598243,
+        0.0,
+        0.06975647374412525
+      ],
+      "local_approach_dir_yup": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "local_closing_axis_yup": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "jaw_width_m": 0.044,
+      "max_open_m": 0.072,
+      "quality_score": 0.96
+    },
+    {
+      "grasp_id": "chair_left_back:backrest_top_grasp",
+      "asset_id": "chair_left_back",
+      "part_id": "backrest_shell",
+      "mobility": "free_rigid",
+      "grasp_type": "antipodal_rim",
+      "local_pos_yup": [
+        0.0,
+        0.838,
+        -0.195
+      ],
+      "world_pos_yup": [
+        -0.41873275927714193,
+        0.838,
+        -0.6827944885326259
+      ],
+      "world_pos_zup": [
+        -0.41873275927714193,
+        0.6827944885326259,
+        0.838
+      ],
+      "approach_dir_yup": [
+        0.0,
+        -1.0,
+        -0.0
+      ],
+      "closing_axis_yup": [
+        0.9986295347545739,
+        0.0,
+        -0.05233595624294385
+      ],
+      "local_approach_dir_yup": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "local_closing_axis_yup": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "jaw_width_m": 0.044,
+      "max_open_m": 0.072,
+      "quality_score": 0.96
+    },
+    {
+      "grasp_id": "chair_right_front:backrest_top_grasp",
+      "asset_id": "chair_right_front",
+      "part_id": "backrest_shell",
+      "mobility": "free_rigid",
+      "grasp_type": "antipodal_rim",
+      "local_pos_yup": [
+        0.0,
+        0.838,
+        -0.195
+      ],
+      "world_pos_yup": [
+        1.2899317695968133,
+        0.838,
+        -0.07338305033719242
+      ],
+      "world_pos_zup": [
+        1.2899317695968133,
+        0.07338305033719242,
+        0.838
+      ],
+      "approach_dir_yup": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "closing_axis_yup": [
+        -0.9945218953682734,
+        0.0,
+        0.10452846326765347
+      ],
+      "local_approach_dir_yup": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "local_closing_axis_yup": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "jaw_width_m": 0.044,
+      "max_open_m": 0.072,
+      "quality_score": 0.96
+    },
+    {
+      "grasp_id": "chair_right_back:backrest_top_grasp",
+      "asset_id": "chair_right_back",
+      "part_id": "backrest_shell",
+      "mobility": "free_rigid",
+      "grasp_type": "antipodal_rim",
+      "local_pos_yup": [
+        0.0,
+        0.838,
+        -0.195
+      ],
+      "world_pos_yup": [
+        1.2808812112687238,
+        0.838,
+        -0.6861945981430123
+      ],
+      "world_pos_zup": [
+        1.2808812112687238,
+        0.6861945981430123,
+        0.838
+      ],
+      "approach_dir_yup": [
+        -0.0,
+        -1.0,
+        0.0
+      ],
+      "closing_axis_yup": [
+        -0.9993908270190958,
+        0.0,
+        -0.034899496702500955
+      ],
+      "local_approach_dir_yup": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "local_closing_axis_yup": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "jaw_width_m": 0.044,
+      "max_open_m": 0.072,
+      "quality_score": 0.96
+    },
+    {
+      "grasp_id": "woven_placemat:placemat_rim_grasp",
+      "asset_id": "woven_placemat",
+      "part_id": "placemat_edge_tab",
+      "mobility": "free_rigid",
+      "grasp_type": "antipodal_rim",
+      "local_pos_yup": [
+        0.208,
+        0.012,
+        0.0
+      ],
+      "world_pos_yup": [
+        0.664,
+        0.762,
+        -0.433
+      ],
+      "world_pos_zup": [
+        0.664,
+        0.433,
+        0.762
+      ],
+      "approach_dir_yup": [
+        -0.7071067811865476,
+        -0.7071067811865476,
+        0.0
+      ],
+      "closing_axis_yup": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_approach_dir_yup": [
+        -0.7071067811865476,
+        -0.7071067811865476,
+        0.0
+      ],
+      "local_closing_axis_yup": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "jaw_width_m": 0.032,
+      "max_open_m": 0.058,
+      "quality_score": 0.91
+    },
+    {
+      "grasp_id": "burgundy_vase:rim_front_grasp",
+      "asset_id": "burgundy_vase",
+      "part_id": "vase_wall_2",
+      "mobility": "free_rigid",
+      "grasp_type": "antipodal_rim",
+      "local_pos_yup": [
+        0.0,
+        0.172,
+        0.086
+      ],
+      "world_pos_yup": [
+        0.456,
+        0.9339999999999999,
+        -0.347
+      ],
+      "world_pos_zup": [
+        0.456,
+        0.347,
+        0.9339999999999999
+      ],
+      "approach_dir_yup": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "closing_axis_yup": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_approach_dir_yup": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "local_closing_axis_yup": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "jaw_width_m": 0.02,
+      "max_open_m": 0.048,
+      "quality_score": 0.94,
+      "requires_aperture_id": "burgundy_vase:mouth_cavity"
+    },
+    {
+      "grasp_id": "burgundy_vase:rim_left_grasp",
+      "asset_id": "burgundy_vase",
+      "part_id": "vase_wall_4",
+      "mobility": "free_rigid",
+      "grasp_type": "antipodal_rim",
+      "local_pos_yup": [
+        -0.086,
+        0.172,
+        0.0
+      ],
+      "world_pos_yup": [
+        0.37,
+        0.9339999999999999,
+        -0.433
+      ],
+      "world_pos_zup": [
+        0.37,
+        0.433,
+        0.9339999999999999
+      ],
+      "approach_dir_yup": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "closing_axis_yup": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "local_approach_dir_yup": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "local_closing_axis_yup": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "jaw_width_m": 0.02,
+      "max_open_m": 0.048,
+      "quality_score": 0.93,
+      "requires_aperture_id": "burgundy_vase:mouth_cavity"
+    },
+    {
+      "grasp_id": "black_toaster:body_front_grasp",
+      "asset_id": "black_toaster",
+      "part_id": "toaster_body",
+      "mobility": "free_rigid",
+      "grasp_type": "antipodal_body",
+      "local_pos_yup": [
+        0.0,
+        0.078,
+        0.11
+      ],
+      "world_pos_yup": [
+        -1.821,
+        0.978,
+        -0.243
+      ],
+      "world_pos_zup": [
+        -1.821,
+        0.243,
+        0.978
+      ],
+      "approach_dir_yup": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "closing_axis_yup": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "local_approach_dir_yup": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_closing_axis_yup": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "jaw_width_m": 0.165,
+      "max_open_m": 0.198,
+      "quality_score": 0.92
+    },
+    {
+      "grasp_id": "black_toaster:lever_pinch_grasp",
+      "asset_id": "black_toaster",
+      "part_id": "toaster_lever_knob",
+      "mobility": "free_rigid",
+      "grasp_type": "pinch_knob",
+      "local_pos_yup": [
+        0.098,
+        0.118,
+        0.0
+      ],
+      "world_pos_yup": [
+        -1.7229999999999999,
+        1.018,
+        -0.353
+      ],
+      "world_pos_zup": [
+        -1.7229999999999999,
+        0.353,
+        1.018
+      ],
+      "approach_dir_yup": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "closing_axis_yup": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_approach_dir_yup": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "local_closing_axis_yup": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "jaw_width_m": 0.036,
+      "max_open_m": 0.064,
+      "quality_score": 0.94
+    },
+    {
+      "grasp_id": "black_kettle:handle_antipodal",
+      "asset_id": "black_kettle",
+      "part_id": "handle_grip",
+      "mobility": "free_rigid",
+      "grasp_type": "antipodal_handle",
+      "local_pos_yup": [
+        0.0,
+        0.118,
+        0.122
+      ],
+      "world_pos_yup": [
+        -1.821,
+        1.018,
+        -0.671
+      ],
+      "world_pos_zup": [
+        -1.821,
+        0.671,
+        1.018
+      ],
+      "approach_dir_yup": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "closing_axis_yup": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_approach_dir_yup": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "local_closing_axis_yup": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "jaw_width_m": 0.018,
+      "max_open_m": 0.044,
+      "quality_score": 0.98,
+      "requires_aperture_id": "black_kettle:handle_aperture"
+    },
+    {
+      "grasp_id": "black_kettle:lid_knob_pinch",
+      "asset_id": "black_kettle",
+      "part_id": "kettle_lid_knob",
+      "mobility": "free_rigid",
+      "grasp_type": "pinch_knob",
+      "local_pos_yup": [
+        0.0,
+        0.222,
+        0.0
+      ],
+      "world_pos_yup": [
+        -1.821,
+        1.122,
+        -0.793
+      ],
+      "world_pos_zup": [
+        -1.821,
+        0.793,
+        1.122
+      ],
+      "approach_dir_yup": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "closing_axis_yup": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "local_approach_dir_yup": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "local_closing_axis_yup": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "jaw_width_m": 0.04,
+      "max_open_m": 0.068,
+      "quality_score": 0.9
+    },
+    {
+      "grasp_id": "glass_candy_jar:jar_body_grasp",
+      "asset_id": "glass_candy_jar",
+      "part_id": "jar_body",
+      "mobility": "free_rigid",
+      "grasp_type": "antipodal_body",
+      "local_pos_yup": [
+        0.018,
+        0.072,
+        0.0
+      ],
+      "world_pos_yup": [
+        -1.843,
+        0.972,
+        -1.253
+      ],
+      "world_pos_zup": [
+        -1.843,
+        1.253,
+        0.972
+      ],
+      "approach_dir_yup": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "closing_axis_yup": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "local_approach_dir_yup": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "local_closing_axis_yup": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "jaw_width_m": 0.096,
+      "max_open_m": 0.126,
+      "quality_score": 0.96
+    },
+    {
+      "grasp_id": "glass_candy_jar:jar_lid_pinch",
+      "asset_id": "glass_candy_jar",
+      "part_id": "jar_lid_knob",
+      "mobility": "free_rigid",
+      "grasp_type": "pinch_knob",
+      "local_pos_yup": [
+        0.0,
+        0.158,
+        0.0
+      ],
+      "world_pos_yup": [
+        -1.861,
+        1.058,
+        -1.253
+      ],
+      "world_pos_zup": [
+        -1.861,
+        1.253,
+        1.058
+      ],
+      "approach_dir_yup": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "closing_axis_yup": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "local_approach_dir_yup": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "local_closing_axis_yup": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "jaw_width_m": 0.036,
+      "max_open_m": 0.062,
+      "quality_score": 0.92
+    },
+    {
+      "grasp_id": "succulent_pot_L:pot_L_grasp",
+      "asset_id": "succulent_pot_L",
+      "part_id": "pot_L_body",
+      "mobility": "free_rigid",
+      "grasp_type": "antipodal_body",
+      "local_pos_yup": [
+        0.0,
+        0.036,
+        0.0
+      ],
+      "world_pos_yup": [
+        -0.256,
+        1.315,
+        -2.483
+      ],
+      "world_pos_zup": [
+        -0.256,
+        2.483,
+        1.315
+      ],
+      "approach_dir_yup": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "closing_axis_yup": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "local_approach_dir_yup": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_closing_axis_yup": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "jaw_width_m": 0.072,
+      "max_open_m": 0.1,
+      "quality_score": 0.95
+    },
+    {
+      "grasp_id": "succulent_pot_R:pot_R_grasp",
+      "asset_id": "succulent_pot_R",
+      "part_id": "pot_R_body",
+      "mobility": "free_rigid",
+      "grasp_type": "antipodal_body",
+      "local_pos_yup": [
+        0.0,
+        0.036,
+        0.0
+      ],
+      "world_pos_yup": [
+        0.004,
+        1.315,
+        -2.483
+      ],
+      "world_pos_zup": [
+        0.004,
+        2.483,
+        1.315
+      ],
+      "approach_dir_yup": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "closing_axis_yup": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "local_approach_dir_yup": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "local_closing_axis_yup": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "jaw_width_m": 0.072,
+      "max_open_m": 0.1,
+      "quality_score": 0.95
+    },
+    {
+      "grasp_id": "folded_throw_blanket:blanket_top_grasp",
+      "asset_id": "folded_throw_blanket",
+      "part_id": "blanket_fold",
+      "mobility": "free_rigid",
+      "grasp_type": "antipodal_body",
+      "local_pos_yup": [
+        0.0,
+        0.056,
+        0.0
+      ],
+      "world_pos_yup": [
+        1.752,
+        0.486,
+        -1.186
+      ],
+      "world_pos_zup": [
+        1.752,
+        1.186,
+        0.486
+      ],
+      "approach_dir_yup": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "closing_axis_yup": [
+        0.9781476007338057,
+        0.0,
+        -0.20791169081775934
+      ],
+      "local_approach_dir_yup": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "local_closing_axis_yup": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "jaw_width_m": 0.16,
+      "max_open_m": 0.195,
+      "quality_score": 0.91
+    },
+    {
+      "grasp_id": "sofa_cushion_dark:cushion_top_grasp",
+      "asset_id": "sofa_cushion_dark",
+      "part_id": "cushion_body",
+      "mobility": "free_rigid",
+      "grasp_type": "antipodal_body",
+      "local_pos_yup": [
+        0.0,
+        0.076,
+        0.0
+      ],
+      "world_pos_yup": [
+        1.872,
+        0.506,
+        -0.826
+      ],
+      "world_pos_zup": [
+        1.872,
+        0.826,
+        0.506
+      ],
+      "approach_dir_yup": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "closing_axis_yup": [
+        0.9702957262759965,
+        0.0,
+        0.24192189559966773
+      ],
+      "local_approach_dir_yup": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "local_closing_axis_yup": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "jaw_width_m": 0.15,
+      "max_open_m": 0.185,
+      "quality_score": 0.92
+    }
+  ],
+  "allowed_grasp_zones": [
+    {
+      "zone_id": "black_toaster:cool_front_lift_zone",
+      "asset_id": "black_toaster",
+      "part_id": "toaster_body",
+      "reason": "Insulated lower side housing & toaster lever",
+      "local_center_yup": [
+        0.0,
+        0.072,
+        0.0
+      ],
+      "size_yup": [
+        0.18,
+        0.09,
+        0.265
+      ]
+    },
+    {
+      "zone_id": "black_kettle:insulated_handle_zone",
+      "asset_id": "black_kettle",
+      "part_id": "handle_grip",
+      "reason": "Cool thermally insulated ergonomic kettle handle",
+      "local_center_yup": [
+        0.0,
+        0.118,
+        0.122
+      ],
+      "size_yup": [
+        0.032,
+        0.13,
+        0.032
+      ]
+    }
+  ],
+  "forbidden_contact_zones": [
+    {
+      "zone_id": "black_toaster:hot_toaster_slots",
+      "asset_id": "black_toaster",
+      "part_id": "toaster_body",
+      "reason": "220C heated top bread slots — thermal burn & electrical hazard",
+      "local_center_yup": [
+        0.0,
+        0.192,
+        0.0
+      ],
+      "size_yup": [
+        0.115,
+        0.048,
+        0.21
+      ]
+    },
+    {
+      "zone_id": "black_kettle:hot_steam_spout",
+      "asset_id": "black_kettle",
+      "part_id": "kettle_spout",
+      "reason": "100C boiling spout & steam discharge zone — scald hazard",
+      "local_center_yup": [
+        0.0,
+        0.182,
+        -0.084
+      ],
+      "size_yup": [
+        0.056,
+        0.068,
+        0.058
+      ]
+    }
+  ],
+  "articulation_trajectories": [
+    {
+      "asset_id": "kitchen_cabinet_system",
+      "link_id": "fridge_door_upper",
+      "joint_name": "j_fridge_door_upper",
+      "joint_type": "revolute",
+      "unit": "rad",
+      "anchor_world_yup": [
+        -1.441,
+        1.78,
+        1.447
+      ],
+      "anchor_world_zup": [
+        -1.441,
+        -1.447,
+        1.78
+      ],
+      "axis_yup": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "axis_zup": [
+        0.0,
+        -0.0,
+        -1.0
+      ],
+      "range": [
+        0.0,
+        1.45
+      ],
+      "manipulation_dir_yup": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "max_effort": 28.0,
+      "handle_sites": [
+        {
+          "grasp_id": "fridge_pull",
+          "world_pos_yup": [
+            -1.413,
+            1.33,
+            0.7320000000000001
+          ],
+          "local_pos_yup": [
+            0.028,
+            -0.45,
+            -0.715
+          ]
+        }
+      ],
+      "waypoints": [
+        {
+          "frac": 0.0,
+          "q": 0.0
+        },
+        {
+          "frac": 0.25,
+          "q": 0.3625
+        },
+        {
+          "frac": 0.5,
+          "q": 0.725
+        },
+        {
+          "frac": 0.75,
+          "q": 1.0875
+        },
+        {
+          "frac": 1.0,
+          "q": 1.45
+        }
+      ]
+    },
+    {
+      "asset_id": "kitchen_cabinet_system",
+      "link_id": "glass_cabinet_door_L",
+      "joint_name": "j_glass_cabinet_door_L",
+      "joint_type": "revolute",
+      "unit": "rad",
+      "anchor_world_yup": [
+        -1.701,
+        1.84,
+        0.617
+      ],
+      "anchor_world_zup": [
+        -1.701,
+        -0.617,
+        1.84
+      ],
+      "axis_yup": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "axis_zup": [
+        0.0,
+        -0.0,
+        -1.0
+      ],
+      "range": [
+        0.0,
+        1.48
+      ],
+      "manipulation_dir_yup": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "max_effort": 18.0,
+      "handle_sites": [
+        {
+          "grasp_id": "glass_L_pull",
+          "world_pos_yup": [
+            -1.675,
+            1.62,
+            0.05699999999999994
+          ],
+          "local_pos_yup": [
+            0.026,
+            -0.22,
+            -0.56
+          ]
+        }
+      ],
+      "waypoints": [
+        {
+          "frac": 0.0,
+          "q": 0.0
+        },
+        {
+          "frac": 0.25,
+          "q": 0.37
+        },
+        {
+          "frac": 0.5,
+          "q": 0.74
+        },
+        {
+          "frac": 0.75,
+          "q": 1.11
+        },
+        {
+          "frac": 1.0,
+          "q": 1.48
+        }
+      ]
+    },
+    {
+      "asset_id": "kitchen_cabinet_system",
+      "link_id": "glass_cabinet_door_R",
+      "joint_name": "j_glass_cabinet_door_R",
+      "joint_type": "revolute",
+      "unit": "rad",
+      "anchor_world_yup": [
+        -1.701,
+        1.84,
+        -0.603
+      ],
+      "anchor_world_zup": [
+        -1.701,
+        0.603,
+        1.84
+      ],
+      "axis_yup": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "axis_zup": [
+        0.0,
+        -0.0,
+        1.0
+      ],
+      "range": [
+        0.0,
+        1.48
+      ],
+      "manipulation_dir_yup": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "max_effort": 18.0,
+      "handle_sites": [
+        {
+          "grasp_id": "glass_R_pull",
+          "world_pos_yup": [
+            -1.675,
+            1.62,
+            -0.04299999999999993
+          ],
+          "local_pos_yup": [
+            0.026,
+            -0.22,
+            0.56
+          ]
+        }
+      ],
+      "waypoints": [
+        {
+          "frac": 0.0,
+          "q": 0.0
+        },
+        {
+          "frac": 0.25,
+          "q": 0.37
+        },
+        {
+          "frac": 0.5,
+          "q": 0.74
+        },
+        {
+          "frac": 0.75,
+          "q": 1.11
+        },
+        {
+          "frac": 1.0,
+          "q": 1.48
+        }
+      ]
+    },
+    {
+      "asset_id": "kitchen_cabinet_system",
+      "link_id": "under_sink_door_L",
+      "joint_name": "j_under_sink_door_L",
+      "joint_type": "revolute",
+      "unit": "rad",
+      "anchor_world_yup": [
+        -1.441,
+        0.47,
+        0.647
+      ],
+      "anchor_world_zup": [
+        -1.441,
+        -0.647,
+        0.47
+      ],
+      "axis_yup": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "axis_zup": [
+        0.0,
+        -0.0,
+        -1.0
+      ],
+      "range": [
+        0.0,
+        1.5
+      ],
+      "manipulation_dir_yup": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "max_effort": 20.0,
+      "handle_sites": [
+        {
+          "grasp_id": "sink_door_grasp",
+          "world_pos_yup": [
+            -1.415,
+            0.77,
+            0.127
+          ],
+          "local_pos_yup": [
+            0.026,
+            0.3,
+            -0.52
+          ]
+        }
+      ],
+      "waypoints": [
+        {
+          "frac": 0.0,
+          "q": 0.0
+        },
+        {
+          "frac": 0.25,
+          "q": 0.375
+        },
+        {
+          "frac": 0.5,
+          "q": 0.75
+        },
+        {
+          "frac": 0.75,
+          "q": 1.125
+        },
+        {
+          "frac": 1.0,
+          "q": 1.5
+        }
+      ]
+    },
+    {
+      "asset_id": "kitchen_cabinet_system",
+      "link_id": "kitchen_drawer_upper",
+      "joint_name": "j_kitchen_drawer_upper",
+      "joint_type": "prismatic",
+      "unit": "m",
+      "anchor_world_yup": [
+        -1.441,
+        0.655,
+        -1.513
+      ],
+      "anchor_world_zup": [
+        -1.441,
+        1.513,
+        0.655
+      ],
+      "axis_yup": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "axis_zup": [
+        1.0,
+        -0.0,
+        0.0
+      ],
+      "range": [
+        0.0,
+        0.36
+      ],
+      "manipulation_dir_yup": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "max_effort": 35.0,
+      "handle_sites": [
+        {
+          "grasp_id": "drawer_u_grasp",
+          "world_pos_yup": [
+            -1.415,
+            0.78,
+            -1.513
+          ],
+          "local_pos_yup": [
+            0.026,
+            0.125,
+            0.0
+          ]
+        }
+      ],
+      "waypoints": [
+        {
+          "frac": 0.0,
+          "q": 0.0
+        },
+        {
+          "frac": 0.25,
+          "q": 0.09
+        },
+        {
+          "frac": 0.5,
+          "q": 0.18
+        },
+        {
+          "frac": 0.75,
+          "q": 0.27
+        },
+        {
+          "frac": 1.0,
+          "q": 0.36
+        }
+      ]
+    },
+    {
+      "asset_id": "kitchen_cabinet_system",
+      "link_id": "kitchen_drawer_lower",
+      "joint_name": "j_kitchen_drawer_lower",
+      "joint_type": "prismatic",
+      "unit": "m",
+      "anchor_world_yup": [
+        -1.441,
+        0.285,
+        -1.513
+      ],
+      "anchor_world_zup": [
+        -1.441,
+        1.513,
+        0.285
+      ],
+      "axis_yup": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "axis_zup": [
+        1.0,
+        -0.0,
+        0.0
+      ],
+      "range": [
+        0.0,
+        0.36
+      ],
+      "manipulation_dir_yup": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "max_effort": 38.0,
+      "handle_sites": [
+        {
+          "grasp_id": "drawer_l_grasp",
+          "world_pos_yup": [
+            -1.415,
+            0.415,
+            -1.513
+          ],
+          "local_pos_yup": [
+            0.026,
+            0.13,
+            0.0
+          ]
+        }
+      ],
+      "waypoints": [
+        {
+          "frac": 0.0,
+          "q": 0.0
+        },
+        {
+          "frac": 0.25,
+          "q": 0.09
+        },
+        {
+          "frac": 0.5,
+          "q": 0.18
+        },
+        {
+          "frac": 0.75,
+          "q": 0.27
+        },
+        {
+          "frac": 1.0,
+          "q": 0.36
+        }
+      ]
+    },
+    {
+      "asset_id": "kitchen_cabinet_system",
+      "link_id": "oven_door",
+      "joint_name": "j_oven_door",
+      "joint_type": "revolute",
+      "unit": "rad",
+      "anchor_world_yup": [
+        -1.441,
+        0.355,
+        -2.223
+      ],
+      "anchor_world_zup": [
+        -1.441,
+        2.223,
+        0.355
+      ],
+      "axis_yup": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "axis_zup": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "range": [
+        0.0,
+        1.42
+      ],
+      "manipulation_dir_yup": [
+        0.9578262852211513,
+        -0.2873478855663454,
+        0.0
+      ],
+      "max_effort": 30.0,
+      "handle_sites": [
+        {
+          "grasp_id": "oven_handle_grasp",
+          "world_pos_yup": [
+            -1.399,
+            0.7749999999999999,
+            -2.223
+          ],
+          "local_pos_yup": [
+            0.042,
+            0.42,
+            0.0
+          ]
+        }
+      ],
+      "waypoints": [
+        {
+          "frac": 0.0,
+          "q": 0.0
+        },
+        {
+          "frac": 0.25,
+          "q": 0.355
+        },
+        {
+          "frac": 0.5,
+          "q": 0.71
+        },
+        {
+          "frac": 0.75,
+          "q": 1.065
+        },
+        {
+          "frac": 1.0,
+          "q": 1.42
+        }
+      ]
+    },
+    {
+      "asset_id": "kitchen_cabinet_system",
+      "link_id": "faucet_lever",
+      "joint_name": "j_faucet_lever",
+      "joint_type": "revolute",
+      "unit": "rad",
+      "anchor_world_yup": [
+        -1.941,
+        1.01,
+        0.427
+      ],
+      "anchor_world_zup": [
+        -1.941,
+        -0.427,
+        1.01
+      ],
+      "axis_yup": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "axis_zup": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "range": [
+        0.0,
+        0.95
+      ],
+      "manipulation_dir_yup": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "max_effort": 5.0,
+      "handle_sites": [
+        {
+          "grasp_id": "faucet_lever_grasp",
+          "world_pos_yup": [
+            -1.877,
+            1.01,
+            0.427
+          ],
+          "local_pos_yup": [
+            0.064,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "waypoints": [
+        {
+          "frac": 0.0,
+          "q": 0.0
+        },
+        {
+          "frac": 0.25,
+          "q": 0.2375
+        },
+        {
+          "frac": 0.5,
+          "q": 0.475
+        },
+        {
+          "frac": 0.75,
+          "q": 0.7125
+        },
+        {
+          "frac": 1.0,
+          "q": 0.95
+        }
+      ]
+    },
+    {
+      "asset_id": "pedal_trash_bin",
+      "link_id": "trash_bin_lid",
+      "joint_name": "j_trash_bin_lid",
+      "joint_type": "revolute",
+      "unit": "rad",
+      "anchor_world_yup": [
+        -1.161,
+        0.272,
+        -2.448
+      ],
+      "anchor_world_zup": [
+        -1.161,
+        2.448,
+        0.272
+      ],
+      "axis_yup": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "axis_zup": [
+        -1.0,
+        -0.0,
+        0.0
+      ],
+      "range": [
+        0.0,
+        1.38
+      ],
+      "manipulation_dir_yup": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "max_effort": 8.0,
+      "handle_sites": [
+        {
+          "grasp_id": "lid_tab_grasp",
+          "world_pos_yup": [
+            -1.161,
+            0.28400000000000003,
+            -2.202
+          ],
+          "local_pos_yup": [
+            0.0,
+            0.012,
+            0.246
+          ]
+        }
+      ],
+      "waypoints": [
+        {
+          "frac": 0.0,
+          "q": 0.0
+        },
+        {
+          "frac": 0.25,
+          "q": 0.345
+        },
+        {
+          "frac": 0.5,
+          "q": 0.69
+        },
+        {
+          "frac": 0.75,
+          "q": 1.035
+        },
+        {
+          "frac": 1.0,
+          "q": 1.38
+        }
+      ]
+    },
+    {
+      "asset_id": "rear_window_assembly",
+      "link_id": "window_sash",
+      "joint_name": "j_window_sash",
+      "joint_type": "revolute",
+      "unit": "rad",
+      "anchor_world_yup": [
+        -0.474,
+        1.799,
+        -2.588
+      ],
+      "anchor_world_zup": [
+        -0.474,
+        2.588,
+        1.799
+      ],
+      "axis_yup": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "axis_zup": [
+        0.0,
+        -0.0,
+        -1.0
+      ],
+      "range": [
+        0.0,
+        1.15
+      ],
+      "manipulation_dir_yup": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "max_effort": 26.0,
+      "handle_sites": [
+        {
+          "grasp_id": "sash_handle_grasp",
+          "world_pos_yup": [
+            0.19100000000000006,
+            1.759,
+            -2.5460000000000003
+          ],
+          "local_pos_yup": [
+            0.665,
+            -0.04,
+            0.042
+          ]
+        }
+      ],
+      "waypoints": [
+        {
+          "frac": 0.0,
+          "q": 0.0
+        },
+        {
+          "frac": 0.25,
+          "q": 0.2875
+        },
+        {
+          "frac": 0.5,
+          "q": 0.575
+        },
+        {
+          "frac": 0.75,
+          "q": 0.8625
+        },
+        {
+          "frac": 1.0,
+          "q": 1.15
+        }
+      ]
+    },
+    {
+      "asset_id": "rear_window_assembly",
+      "link_id": "roller_shutter",
+      "joint_name": "j_roller_shutter",
+      "joint_type": "prismatic",
+      "unit": "m",
+      "anchor_world_yup": [
+        -0.126,
+        1.816,
+        -2.655
+      ],
+      "anchor_world_zup": [
+        -0.126,
+        2.655,
+        1.816
+      ],
+      "axis_yup": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "axis_zup": [
+        0.0,
+        -0.0,
+        1.0
+      ],
+      "range": [
+        0.0,
+        0.34
+      ],
+      "manipulation_dir_yup": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "max_effort": 30.0,
+      "handle_sites": [],
+      "waypoints": [
+        {
+          "frac": 0.0,
+          "q": 0.0
+        },
+        {
+          "frac": 0.25,
+          "q": 0.085
+        },
+        {
+          "frac": 0.5,
+          "q": 0.17
+        },
+        {
+          "frac": 0.75,
+          "q": 0.255
+        },
+        {
+          "frac": 1.0,
+          "q": 0.34
+        }
+      ]
+    },
+    {
+      "asset_id": "wall_ac_unit",
+      "link_id": "ac_louver",
+      "joint_name": "j_ac_louver",
+      "joint_type": "revolute",
+      "unit": "rad",
+      "anchor_world_yup": [
+        1.18,
+        2.045,
+        -2.373
+      ],
+      "anchor_world_zup": [
+        1.18,
+        2.373,
+        2.045
+      ],
+      "axis_yup": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "axis_zup": [
+        1.0,
+        -0.0,
+        0.0
+      ],
+      "range": [
+        0.0,
+        1.12
+      ],
+      "manipulation_dir_yup": [
+        0.0,
+        -0.5026204573745306,
+        0.8645071866841928
+      ],
+      "max_effort": 6.0,
+      "handle_sites": [
+        {
+          "grasp_id": "louver_edge_grasp",
+          "world_pos_yup": [
+            1.18,
+            2.033,
+            -2.3390000000000004
+          ],
+          "local_pos_yup": [
+            0.0,
+            -0.012,
+            0.034
+          ]
+        }
+      ],
+      "waypoints": [
+        {
+          "frac": 0.0,
+          "q": 0.0
+        },
+        {
+          "frac": 0.25,
+          "q": 0.28
+        },
+        {
+          "frac": 0.5,
+          "q": 0.56
+        },
+        {
+          "frac": 0.75,
+          "q": 0.84
+        },
+        {
+          "frac": 1.0,
+          "q": 1.12
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "task_kettle_handle_grasp",
+      "goal_type": "pick_and_place",
+      "instruction": "Grasp black_kettle through handle_aperture while avoiding hot_steam_spout and transfer safely toward the dining_table.",
+      "robot_start_base_pos": [
+        -0.831,
+        0.0,
+        -0.663
+      ],
+      "target_asset_id": "black_kettle",
+      "target_grasp_id": "black_kettle:handle_antipodal",
+      "target_joint_id": null,
+      "target_q": null,
+      "goal_pos_yup": [
+        0.236,
+        0.75,
+        -0.073
+      ],
+      "success_tol_m": 0.06,
+      "forbidden_zone_ids": [
+        "black_kettle:hot_steam_spout",
+        "black_toaster:hot_toaster_slots"
+      ],
+      "horizon_steps": 180
+    },
+    {
+      "task_id": "task_toaster_safety_avoid",
+      "goal_type": "safety_avoidance",
+      "instruction": "Avoid 220C hot_toaster_slots and grasp black_toaster safely via its insulated lever_pinch_grasp.",
+      "robot_start_base_pos": [
+        -0.831,
+        0.0,
+        -0.363
+      ],
+      "target_asset_id": "black_toaster",
+      "target_grasp_id": "black_toaster:lever_pinch_grasp",
+      "target_joint_id": null,
+      "target_q": null,
+      "goal_pos_yup": [
+        -1.821,
+        0.9,
+        -0.353
+      ],
+      "success_tol_m": 0.04,
+      "forbidden_zone_ids": [
+        "black_toaster:hot_toaster_slots"
+      ],
+      "horizon_steps": 120
+    },
+    {
+      "task_id": "task_open_upper_drawer",
+      "goal_type": "open_articulation",
+      "instruction": "Pull kitchen_drawer_upper open along +X to 0.32m.",
+      "robot_start_base_pos": [
+        -0.731,
+        0.0,
+        -1.513
+      ],
+      "target_asset_id": "kitchen_cabinet_system",
+      "target_grasp_id": "kitchen_drawer_upper:drawer_u_grasp",
+      "target_joint_id": "kitchen_drawer_upper",
+      "target_q": 0.32,
+      "goal_pos_yup": null,
+      "success_tol_m": 0.03,
+      "forbidden_zone_ids": [
+        "black_toaster:hot_toaster_slots"
+      ],
+      "horizon_steps": 150
+    },
+    {
+      "task_id": "task_pour_kettle_vase",
+      "goal_type": "pour_liquid",
+      "instruction": "Lift black_kettle and pour 120ml of water toward burgundy_vase mouth_cavity.",
+      "robot_start_base_pos": [
+        -0.801,
+        0.0,
+        -0.793
+      ],
+      "target_asset_id": "black_kettle",
+      "target_grasp_id": "black_kettle:handle_antipodal",
+      "target_joint_id": null,
+      "target_q": null,
+      "goal_pos_yup": [
+        0.456,
+        0.99,
+        -0.433
+      ],
+      "success_tol_m": 0.08,
+      "forbidden_zone_ids": [
+        "black_kettle:hot_steam_spout"
+      ],
+      "horizon_steps": 220
+    }
+  ]
+}

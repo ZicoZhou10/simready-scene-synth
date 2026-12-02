@@ -1,0 +1,1005 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kimi-3d-synth.local/schemas/simready-blueprint-v2.json",
+  "title": "SimReady 3D Scene Blueprint v2 IR",
+  "description": "Zero-split-brain declarative intermediate representation (IR) compiled deterministically into OpenUSD (UsdGeom.Mesh + UsdShade + UsdPhysics), convex-decomposed MuJoCo MJCF, sub-5mm part-aware ROC sparse voxel octree, manipulation/VLA annotations, and offline WebGL2/Three.js r170 runtime.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "meta",
+    "camera_reconstruction",
+    "room_shell",
+    "materials",
+    "lighting",
+    "camera_presets",
+    "assets",
+    "support_tree",
+    "tasks"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "simready.blueprint.v2" },
+    "meta": {
+      "type": "object",
+      "required": [
+        "scene_id",
+        "title",
+        "theme",
+        "archetype",
+        "profile",
+        "units",
+        "coordinate_system",
+        "seed"
+      ],
+      "properties": {
+        "scene_id": { "type": "string", "pattern": "^[a-zA-Z0-9_]+$" },
+        "title": { "type": "string", "minLength": 1 },
+        "theme": { "type": "string", "minLength": 1 },
+        "archetype": {
+          "type": "string",
+          "enum": [
+            "european_kitchen_dining",
+            "robotics_workbench",
+            "wet_chemistry_lab",
+            "warehouse_pick_pack",
+            "hospital_pharmacy_cart",
+            "living_lounge",
+            "photo_reconstructed"
+          ]
+        },
+        "profile": {
+          "type": "string",
+          "enum": [
+            "Prop-Robotics-Neutral",
+            "Workstation-Manipulation-v1",
+            "Mobile-Manipulation-Room"
+          ]
+        },
+        "units": {
+          "type": "object",
+          "required": ["meters_per_unit", "gravity_mps2"],
+          "properties": {
+            "meters_per_unit": { "type": "number", "const": 1.0 },
+            "gravity_mps2": { "$ref": "#/$defs/vec3" }
+          }
+        },
+        "coordinate_system": {
+          "type": "object",
+          "required": ["up_axis", "handedness", "front_axis", "mjcf_conversion"],
+          "properties": {
+            "up_axis": { "type": "string", "enum": ["Y", "Z"] },
+            "handedness": { "type": "string", "const": "right" },
+            "front_axis": { "type": "string", "enum": ["+Z", "-Z", "+X", "-X", "+Y", "-Y"] },
+            "mjcf_conversion": { "type": "string" }
+          }
+        },
+        "seed": { "type": "integer" }
+      }
+    },
+    "camera_reconstruction": {
+      "type": "object",
+      "required": [
+        "source_type",
+        "resolution_px",
+        "intrinsics",
+        "extrinsics",
+        "vanishing_points",
+        "cv_diagnostics"
+      ],
+      "properties": {
+        "source_type": { "type": "string", "enum": ["single_photo_cv", "procedural_archetype"] },
+        "reference_photo": { "type": ["string", "null"] },
+        "resolution_px": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 1 },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "intrinsics": {
+          "type": "object",
+          "required": ["fx_px", "fy_px", "cx_px", "cy_px", "fov_y_deg", "focal_length_35mm_equiv"],
+          "properties": {
+            "fx_px": { "type": "number", "exclusiveMinimum": 0.0 },
+            "fy_px": { "type": "number", "exclusiveMinimum": 0.0 },
+            "cx_px": { "type": "number" },
+            "cy_px": { "type": "number" },
+            "fov_y_deg": { "type": "number", "minimum": 15.0, "maximum": 120.0 },
+            "focal_length_35mm_equiv": { "type": "number", "exclusiveMinimum": 0.0 }
+          }
+        },
+        "extrinsics": {
+          "type": "object",
+          "required": ["camera_pos_yup", "target_yup", "up_yup", "pitch_deg", "yaw_deg", "roll_deg"],
+          "properties": {
+            "camera_pos_yup": { "$ref": "#/$defs/vec3" },
+            "target_yup": { "$ref": "#/$defs/vec3" },
+            "up_yup": { "$ref": "#/$defs/vec3" },
+            "pitch_deg": { "type": "number" },
+            "yaw_deg": { "type": "number" },
+            "roll_deg": { "type": "number" }
+          }
+        },
+        "vanishing_points": {
+          "type": "object",
+          "required": ["vp_x", "vp_y", "vp_z", "horizon_y_norm"],
+          "properties": {
+            "vp_x": { "$ref": "#/$defs/vec3" },
+            "vp_y": { "$ref": "#/$defs/vec3" },
+            "vp_z": { "$ref": "#/$defs/vec3" },
+            "horizon_y_norm": { "type": "number", "minimum": -1.0, "maximum": 2.0 }
+          }
+        },
+        "cv_diagnostics": {
+          "type": "object",
+          "required": [
+            "image_sha256",
+            "mean_luma",
+            "dominant_palette_hex",
+            "edge_density",
+            "layout_room_bounds_m",
+            "detected_zones"
+          ],
+          "properties": {
+            "image_sha256": { "type": "string" },
+            "mean_luma": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "dominant_palette_hex": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+            "edge_density": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "gradient_orientation_hist_36": { "type": "array", "items": { "type": "number" } },
+            "layout_room_bounds_m": { "$ref": "#/$defs/bounds_3d" },
+            "detected_zones": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["label", "bbox_norm", "depth_est_m", "mean_rgb"],
+                "properties": {
+                  "label": { "type": "string" },
+                  "bbox_norm": {
+                    "type": "array",
+                    "items": { "type": "number" },
+                    "minItems": 4,
+                    "maxItems": 4
+                  },
+                  "depth_est_m": { "type": "number" },
+                  "mean_rgb": { "$ref": "#/$defs/vec3" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "room_shell": {
+      "type": "object",
+      "required": [
+        "bounds_m",
+        "wall_thickness_m",
+        "floor",
+        "ceiling",
+        "walls",
+        "openings",
+        "luminaires",
+        "architectural_details"
+      ],
+      "properties": {
+        "bounds_m": { "$ref": "#/$defs/bounds_3d" },
+        "wall_thickness_m": { "type": "number", "minimum": 0.12, "maximum": 0.60 },
+        "floor": {
+          "type": "object",
+          "required": ["material_ref", "thickness_m", "tile_grid_m"],
+          "properties": {
+            "material_ref": { "type": "string" },
+            "thickness_m": { "type": "number", "exclusiveMinimum": 0.0 },
+            "tile_grid_m": { "type": "number", "exclusiveMinimum": 0.0 }
+          }
+        },
+        "ceiling": {
+          "type": "object",
+          "required": ["material_ref", "thickness_m", "cove_ao"],
+          "properties": {
+            "material_ref": { "type": "string" },
+            "thickness_m": { "type": "number", "exclusiveMinimum": 0.0 },
+            "cove_ao": { "type": "boolean" }
+          }
+        },
+        "walls": {
+          "type": "array",
+          "minItems": 4,
+          "items": {
+            "type": "object",
+            "required": ["id", "axis", "pos_m", "inward_normal", "material_ref", "cutaway_outside_view"],
+            "properties": {
+              "id": { "type": "string", "enum": ["north", "south", "east", "west"] },
+              "axis": { "type": "string", "enum": ["x", "z"] },
+              "pos_m": { "type": "number" },
+              "inward_normal": { "$ref": "#/$defs/vec3" },
+              "material_ref": { "type": "string" },
+              "cutaway_outside_view": { "type": "boolean" },
+              "backsplash": {
+                "type": ["object", "null"],
+                "properties": {
+                  "y_range": { "$ref": "#/$defs/vec2" },
+                  "span_range": { "$ref": "#/$defs/vec2" },
+                  "material_ref": { "type": "string" }
+                }
+              },
+              "baseboard": {
+                "type": ["object", "null"],
+                "properties": {
+                  "height_m": { "type": "number", "exclusiveMinimum": 0.0 },
+                  "depth_m": { "type": "number", "exclusiveMinimum": 0.0 },
+                  "material_ref": { "type": "string" },
+                  "segments": {
+                    "type": "array",
+                    "items": { "$ref": "#/$defs/vec2" }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "openings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "wall_id",
+              "kind",
+              "center_uv",
+              "size_m",
+              "recess_depth_m",
+              "frame_material_ref",
+              "exterior_sky_color_rgb"
+            ],
+            "properties": {
+              "id": { "type": "string" },
+              "wall_id": { "type": "string", "enum": ["north", "south", "east", "west"] },
+              "kind": { "type": "string", "enum": ["window", "door"] },
+              "center_uv": { "$ref": "#/$defs/vec2" },
+              "size_m": { "$ref": "#/$defs/vec2" },
+              "recess_depth_m": { "type": "number", "minimum": 0.04 },
+              "frame_material_ref": { "type": "string" },
+              "sill": {
+                "type": ["object", "null"],
+                "properties": {
+                  "depth_m": { "type": "number" },
+                  "thickness_m": { "type": "number" },
+                  "material_ref": { "type": "string" }
+                }
+              },
+              "shutter": {
+                "type": ["object", "null"],
+                "properties": {
+                  "articulated_asset_id": { "type": "string" },
+                  "flush_in_recess": { "type": "boolean" }
+                }
+              },
+              "exterior_sky_color_rgb": { "$ref": "#/$defs/vec3" }
+            }
+          }
+        },
+        "luminaires": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "kind", "world_pos", "radius_m", "emissive_rgb", "intensity", "material_ref"],
+            "properties": {
+              "id": { "type": "string" },
+              "kind": { "type": "string", "enum": ["double_ring_led", "pendant", "recessed_spot", "linear_bar"] },
+              "world_pos": { "$ref": "#/$defs/vec3" },
+              "radius_m": { "type": "number", "exclusiveMinimum": 0.0 },
+              "rings": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["offset_xz", "radius_m", "tube_r_m"],
+                  "properties": {
+                    "offset_xz": { "$ref": "#/$defs/vec2" },
+                    "radius_m": { "type": "number", "exclusiveMinimum": 0.0 },
+                    "tube_r_m": { "type": "number", "exclusiveMinimum": 0.0 }
+                  }
+                }
+              },
+              "emissive_rgb": { "$ref": "#/$defs/vec3" },
+              "intensity": { "type": "number", "minimum": 0.0 },
+              "material_ref": { "type": "string" },
+              "accent_material_ref": { "type": "string" }
+            }
+          }
+        },
+        "architectural_details": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "kind", "wall_id", "world_pos", "size_m", "material_ref"],
+            "properties": {
+              "id": { "type": "string" },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "media_credenza",
+                  "wood_slats",
+                  "wall_screen",
+                  "framed_art",
+                  "outlet",
+                  "switch",
+                  "sconce",
+                  "door_leaf",
+                  "contact_ao"
+                ]
+              },
+              "wall_id": { "type": "string", "enum": ["north", "south", "east", "west", "floor"] },
+              "world_pos": { "$ref": "#/$defs/vec3" },
+              "world_rot_deg": { "$ref": "#/$defs/vec3" },
+              "size_m": { "$ref": "#/$defs/vec3" },
+              "material_ref": { "type": "string" },
+              "secondary_material_ref": { "type": ["string", "null"] },
+              "count": { "type": "integer", "minimum": 1 },
+              "step_m": { "type": "number" }
+            }
+          }
+        }
+      }
+    },
+    "materials": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "base_color",
+          "roughness",
+          "metalness",
+          "density_kg_m3",
+          "static_friction",
+          "dynamic_friction",
+          "restitution",
+          "nonvisual"
+        ],
+        "properties": {
+          "base_color": { "type": "string" },
+          "roughness": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+          "metalness": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+          "transmission": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+          "ior": { "type": "number", "minimum": 1.0, "maximum": 2.6 },
+          "opacity": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+          "clearcoat": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+          "clearcoat_roughness": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+          "sheen": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+          "sheen_color": { "type": "string" },
+          "ssr_weight": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+          "emissive_color": { "type": "string" },
+          "emissive_intensity": { "type": "number", "minimum": 0.0 },
+          "double_sided": { "type": "boolean" },
+          "density_kg_m3": { "type": "number", "exclusiveMinimum": 0.0 },
+          "static_friction": { "type": "number", "minimum": 0.02, "maximum": 2.0 },
+          "dynamic_friction": { "type": "number", "minimum": 0.02, "maximum": 2.0 },
+          "restitution": { "type": "number", "minimum": 0.0, "maximum": 0.98 },
+          "nonvisual": {
+            "type": "object",
+            "required": [
+              "lidar_reflectivity",
+              "radar_rcs_dbsm",
+              "thermal_conductivity_w_mk",
+              "surface_class"
+            ],
+            "properties": {
+              "lidar_reflectivity": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+              "radar_rcs_dbsm": { "type": "number" },
+              "thermal_conductivity_w_mk": { "type": "number", "exclusiveMinimum": 0.0 },
+              "surface_class": { "type": "string" }
+            }
+          },
+          "texture_graph": {
+            "type": "object",
+            "required": ["recipe", "scale_uv", "seed", "primary_hex"],
+            "properties": {
+              "recipe": {
+                "type": "string",
+                "enum": [
+                  "solid",
+                  "carrara_marble",
+                  "grey_veined_marble",
+                  "marble_tile",
+                  "plaster",
+                  "ceiling_ao",
+                  "white_lacquer",
+                  "cabinet_back",
+                  "charcoal_stone",
+                  "tufted_velvet",
+                  "cream_leather",
+                  "woven_jute",
+                  "wood_slat",
+                  "brushed_metal",
+                  "wool_knit",
+                  "ceramic",
+                  "glass_ribbed",
+                  "shutter_slats",
+                  "cooktop_rings",
+                  "framed_art",
+                  "ac_led"
+                ]
+              },
+              "scale_uv": { "$ref": "#/$defs/vec2" },
+              "seed": { "type": "integer" },
+              "primary_hex": { "type": "string" },
+              "vein_hex": { "type": ["string", "null"] },
+              "bump_strength": { "type": "number", "minimum": 0.0 },
+              "roughness_variance": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+              "grout_width": { "type": "number", "minimum": 0.0 }
+            }
+          }
+        }
+      }
+    },
+    "lighting": {
+      "type": "object",
+      "required": ["exposure", "bloom_strength", "bloom_threshold", "lights"],
+      "properties": {
+        "exposure": { "type": "number", "minimum": 0.2, "maximum": 3.0 },
+        "bloom_strength": { "type": "number", "minimum": 0.0, "maximum": 0.8 },
+        "bloom_threshold": { "type": "number", "minimum": 0.5, "maximum": 2.5 },
+        "bloom_radius": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "bloom_clamp_max": { "type": "number", "minimum": 1.0, "maximum": 32.0 },
+        "env_intensity": { "type": "number", "minimum": 0.0, "maximum": 2.5 },
+        "sky_gradient": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 2
+        },
+        "volumetric_shafts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["source_opening_id", "direction", "color_hex", "density", "intensity"],
+            "properties": {
+              "source_opening_id": { "type": "string" },
+              "direction": { "$ref": "#/$defs/vec3" },
+              "color_hex": { "type": "string" },
+              "density": { "type": "number", "minimum": 0.0 },
+              "intensity": { "type": "number", "minimum": 0.0 }
+            }
+          }
+        },
+        "lights": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "type", "color_hex", "intensity", "cast_shadow"],
+            "properties": {
+              "id": { "type": "string" },
+              "type": { "type": "string", "enum": ["hemisphere", "directional", "point", "spot"] },
+              "color_hex": { "type": "string" },
+              "ground_color_hex": { "type": ["string", "null"] },
+              "intensity": { "type": "number", "minimum": 0.0 },
+              "position": { "$ref": "#/$defs/vec3" },
+              "target": { "$ref": "#/$defs/vec3" },
+              "distance": { "type": "number", "minimum": 0.0 },
+              "decay": { "type": "number", "minimum": 0.0 },
+              "cast_shadow": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    },
+    "camera_presets": {
+      "type": "object",
+      "required": ["hero", "front", "side", "rear", "top", "closeup"],
+      "additionalProperties": {
+        "type": "object",
+        "required": ["position", "target", "fov"],
+        "properties": {
+          "position": { "$ref": "#/$defs/vec3" },
+          "target": { "$ref": "#/$defs/vec3" },
+          "fov": { "type": "number", "minimum": 15.0, "maximum": 120.0 }
+        }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/asset_def" }
+    },
+    "support_tree": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["child_id", "parent_id", "support_surface_y"],
+        "properties": {
+          "child_id": { "type": "string" },
+          "parent_id": { "type": "string" },
+          "support_surface_y": { "type": "number" }
+        }
+      }
+    },
+    "tasks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "task_id",
+          "goal_type",
+          "instruction",
+          "robot_start_base_pos",
+          "target_asset_id",
+          "forbidden_zone_ids",
+          "horizon_steps"
+        ],
+        "properties": {
+          "task_id": { "type": "string" },
+          "goal_type": {
+            "type": "string",
+            "enum": [
+              "pick_and_place",
+              "open_articulation",
+              "pour_liquid",
+              "clean_table",
+              "safety_avoidance"
+            ]
+          },
+          "instruction": { "type": "string" },
+          "robot_start_base_pos": { "$ref": "#/$defs/vec3" },
+          "target_asset_id": { "type": "string" },
+          "target_grasp_id": { "type": ["string", "null"] },
+          "target_joint_id": { "type": ["string", "null"] },
+          "target_q": { "type": ["number", "null"] },
+          "goal_pos_yup": { "oneOf": [{ "$ref": "#/$defs/vec3" }, { "type": "null" }] },
+          "success_tol_m": { "type": ["number", "null"] },
+          "forbidden_zone_ids": { "type": "array", "items": { "type": "string" } },
+          "horizon_steps": { "type": "integer", "minimum": 1 }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "vec2": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "vec3": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "bounds_3d": {
+      "type": "object",
+      "required": ["x", "y", "z"],
+      "properties": {
+        "x": { "$ref": "#/$defs/vec2" },
+        "y": { "$ref": "#/$defs/vec2" },
+        "z": { "$ref": "#/$defs/vec2" }
+      }
+    },
+    "collider_primitive": {
+      "type": "object",
+      "required": ["id", "shape", "local_pos", "material_ref"],
+      "properties": {
+        "id": { "type": "string" },
+        "shape": { "type": "string", "enum": ["box", "cylinder", "sphere"] },
+        "local_pos": { "$ref": "#/$defs/vec3" },
+        "local_rot_deg": { "$ref": "#/$defs/vec3" },
+        "size": { "$ref": "#/$defs/vec3" },
+        "radius": { "type": "number", "exclusiveMinimum": 0.0 },
+        "height": { "type": "number", "exclusiveMinimum": 0.0 },
+        "material_ref": { "type": "string" },
+        "part_role": { "type": "string" },
+        "convex_hull_points": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/vec3" }
+        }
+      }
+    },
+    "grasp_frame": {
+      "type": "object",
+      "required": [
+        "id",
+        "part_id",
+        "grasp_type",
+        "local_pos",
+        "approach_dir",
+        "closing_axis",
+        "jaw_width_m",
+        "max_open_m",
+        "quality_score"
+      ],
+      "properties": {
+        "id": { "type": "string" },
+        "part_id": { "type": "string" },
+        "grasp_type": { "type": "string" },
+        "local_pos": { "$ref": "#/$defs/vec3" },
+        "approach_dir": { "$ref": "#/$defs/vec3" },
+        "closing_axis": { "$ref": "#/$defs/vec3" },
+        "jaw_width_m": { "type": "number", "exclusiveMinimum": 0.0 },
+        "max_open_m": { "type": "number", "exclusiveMinimum": 0.0 },
+        "quality_score": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "requires_aperture_id": { "type": "string" }
+      }
+    },
+    "safety_zone": {
+      "type": "object",
+      "required": ["id", "part_id", "reason", "local_center", "size"],
+      "properties": {
+        "id": { "type": "string" },
+        "part_id": { "type": "string" },
+        "reason": { "type": "string" },
+        "local_center": { "$ref": "#/$defs/vec3" },
+        "size": { "$ref": "#/$defs/vec3" }
+      }
+    },
+    "aperture": {
+      "type": "object",
+      "required": ["id", "purpose", "local_center", "clear_extents", "probe_axis"],
+      "properties": {
+        "id": { "type": "string" },
+        "purpose": { "type": "string" },
+        "local_center": { "$ref": "#/$defs/vec3" },
+        "clear_extents": { "$ref": "#/$defs/vec3" },
+        "probe_axis": { "$ref": "#/$defs/vec3" }
+      }
+    },
+    "support_surface": {
+      "type": "object",
+      "required": ["id", "top_y", "x_range", "z_range"],
+      "properties": {
+        "id": { "type": "string" },
+        "top_y": { "type": "number" },
+        "x_range": { "$ref": "#/$defs/vec2" },
+        "z_range": { "$ref": "#/$defs/vec2" },
+        "local_space": { "type": "boolean" }
+      }
+    },
+    "geometry_ast": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["type", "size", "local_pos", "material_ref"],
+          "properties": {
+            "type": { "type": "string", "const": "box" },
+            "size": { "$ref": "#/$defs/vec3" },
+            "segments": { "type": "array", "items": { "type": "integer", "minimum": 1 }, "minItems": 3, "maxItems": 3 },
+            "bevel_radius_m": { "type": "number", "minimum": 0.0 },
+            "local_pos": { "$ref": "#/$defs/vec3" },
+            "local_rot_deg": { "$ref": "#/$defs/vec3" },
+            "scale_xyz": { "$ref": "#/$defs/vec3" },
+            "material_ref": { "type": "string" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["type", "radius_top", "radius_bottom", "height", "local_pos", "material_ref"],
+          "properties": {
+            "type": { "type": "string", "const": "cylinder" },
+            "radius_top": { "type": "number", "minimum": 0.0 },
+            "radius_bottom": { "type": "number", "minimum": 0.0 },
+            "height": { "type": "number", "exclusiveMinimum": 0.0 },
+            "radial_segments": { "type": "integer", "minimum": 3 },
+            "open_ended": { "type": "boolean" },
+            "theta_start": { "type": "number" },
+            "theta_length": { "type": "number" },
+            "local_pos": { "$ref": "#/$defs/vec3" },
+            "local_rot_deg": { "$ref": "#/$defs/vec3" },
+            "scale_xyz": { "$ref": "#/$defs/vec3" },
+            "material_ref": { "type": "string" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["type", "radius", "local_pos", "material_ref"],
+          "properties": {
+            "type": { "type": "string", "const": "sphere" },
+            "radius": { "type": "number", "exclusiveMinimum": 0.0 },
+            "width_segments": { "type": "integer", "minimum": 4 },
+            "height_segments": { "type": "integer", "minimum": 3 },
+            "scale_xyz": { "$ref": "#/$defs/vec3" },
+            "local_pos": { "$ref": "#/$defs/vec3" },
+            "local_rot_deg": { "$ref": "#/$defs/vec3" },
+            "material_ref": { "type": "string" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["type", "profile_rz", "local_pos", "material_ref"],
+          "properties": {
+            "type": { "type": "string", "const": "lathe" },
+            "profile_rz": { "type": "array", "items": { "$ref": "#/$defs/vec2" }, "minItems": 2 },
+            "segments": { "type": "integer", "minimum": 4 },
+            "phi_start": { "type": "number" },
+            "phi_length": { "type": "number" },
+            "weld_seam": { "type": "boolean" },
+            "local_pos": { "$ref": "#/$defs/vec3" },
+            "local_rot_deg": { "$ref": "#/$defs/vec3" },
+            "scale_xyz": { "$ref": "#/$defs/vec3" },
+            "material_ref": { "type": "string" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["type", "shape_kind", "depth", "local_pos", "material_ref"],
+          "properties": {
+            "type": { "type": "string", "const": "extrude" },
+            "shape_kind": { "type": "string", "enum": ["polygon", "rounded_rect", "c_profile"] },
+            "points_2d": { "type": "array", "items": { "$ref": "#/$defs/vec2" } },
+            "rounded_rect": {
+              "type": "object",
+              "required": ["w", "h", "r"],
+              "properties": {
+                "w": { "type": "number", "exclusiveMinimum": 0.0 },
+                "h": { "type": "number", "exclusiveMinimum": 0.0 },
+                "r": { "type": "number", "minimum": 0.0 }
+              }
+            },
+            "depth": { "type": "number", "exclusiveMinimum": 0.0 },
+            "bevel": {
+              "type": "object",
+              "required": ["enabled"],
+              "properties": {
+                "enabled": { "type": "boolean" },
+                "thickness": { "type": "number", "minimum": 0.0 },
+                "size": { "type": "number", "minimum": 0.0 },
+                "segments": { "type": "integer", "minimum": 1 }
+              }
+            },
+            "hole_polygons": {
+              "type": "array",
+              "items": { "type": "array", "items": { "$ref": "#/$defs/vec2" } }
+            },
+            "local_pos": { "$ref": "#/$defs/vec3" },
+            "local_rot_deg": { "$ref": "#/$defs/vec3" },
+            "scale_xyz": { "$ref": "#/$defs/vec3" },
+            "material_ref": { "type": "string" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["type", "path_points", "radius", "local_pos", "material_ref"],
+          "properties": {
+            "type": { "type": "string", "const": "tube" },
+            "path_points": { "type": "array", "items": { "$ref": "#/$defs/vec3" }, "minItems": 2 },
+            "closed": { "type": "boolean" },
+            "tubular_segments": { "type": "integer", "minimum": 2 },
+            "radius": { "type": "number", "exclusiveMinimum": 0.0 },
+            "radial_segments": { "type": "integer", "minimum": 3 },
+            "local_pos": { "$ref": "#/$defs/vec3" },
+            "local_rot_deg": { "$ref": "#/$defs/vec3" },
+            "material_ref": { "type": "string" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["type", "base", "deform_op", "local_pos", "material_ref"],
+          "properties": {
+            "type": { "type": "string", "const": "deform" },
+            "base": { "type": "object" },
+            "deform_op": {
+              "type": "string",
+              "enum": [
+                "tufted_chair_back",
+                "s_folded_throw",
+                "pinched_pillow",
+                "rippled_cloth",
+                "taper_flare"
+              ]
+            },
+            "params": { "type": "object" },
+            "ensure_min_y_zero": { "type": "boolean" },
+            "local_pos": { "$ref": "#/$defs/vec3" },
+            "local_rot_deg": { "$ref": "#/$defs/vec3" },
+            "material_ref": { "type": "string" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["type", "recipe", "count", "seed", "colors_hex", "base_geometry", "local_pos", "material_ref"],
+          "properties": {
+            "type": { "type": "string", "const": "instanced_foliage" },
+            "recipe": {
+              "type": "string",
+              "enum": ["vase_bouquet", "succulent_rosette", "candy_cluster", "custom_scatter"]
+            },
+            "count": { "type": "integer", "minimum": 1 },
+            "seed": { "type": "integer" },
+            "stem_count": { "type": "integer", "minimum": 1 },
+            "leaves_per_stem": { "type": "integer", "minimum": 1 },
+            "radius_m": { "type": "number", "exclusiveMinimum": 0.0 },
+            "height_m": { "type": "number", "exclusiveMinimum": 0.0 },
+            "colors_hex": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+            "base_geometry": { "type": "string", "enum": ["leaf_blade", "ellipsoid", "sphere"] },
+            "stem_material_ref": { "type": "string" },
+            "bud_material_ref": { "type": "string" },
+            "bud_color_hex": { "type": "string" },
+            "local_pos": { "$ref": "#/$defs/vec3" },
+            "local_rot_deg": { "$ref": "#/$defs/vec3" },
+            "material_ref": { "type": "string" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["type", "vertices_flat", "indices", "local_pos", "material_ref"],
+          "properties": {
+            "type": { "type": "string", "const": "mesh_buffers" },
+            "vertices_flat": { "type": "array", "items": { "type": "number" }, "minItems": 9 },
+            "indices": { "type": "array", "items": { "type": "integer", "minimum": 0 }, "minItems": 3 },
+            "normals_flat": { "type": "array", "items": { "type": "number" } },
+            "uvs_flat": { "type": "array", "items": { "type": "number" } },
+            "local_pos": { "$ref": "#/$defs/vec3" },
+            "local_rot_deg": { "$ref": "#/$defs/vec3" },
+            "material_ref": { "type": "string" }
+          }
+        }
+      ]
+    },
+    "asset_part": {
+      "type": "object",
+      "required": ["part_id", "geometry"],
+      "properties": {
+        "part_id": { "type": "string" },
+        "cast_shadow": { "type": "boolean" },
+        "geometry": { "$ref": "#/$defs/geometry_ast" }
+      }
+    },
+    "asset_def": {
+      "type": "object",
+      "required": [
+        "id",
+        "semantic_class",
+        "mobility",
+        "world_pos",
+        "world_rot_deg",
+        "scale",
+        "primary_material"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_]+$" },
+        "semantic_class": { "type": "string" },
+        "mobility": { "type": "string", "enum": ["static", "articulated", "free_rigid", "robot"] },
+        "world_pos": { "$ref": "#/$defs/vec3" },
+        "world_rot_deg": { "$ref": "#/$defs/vec3" },
+        "scale": {
+          "type": "array",
+          "items": { "type": "number", "const": 1.0 },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "primary_material": { "type": "string" },
+        "parts": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/asset_part" }
+        },
+        "colliders": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/collider_primitive" }
+        },
+        "physics": {
+          "type": ["object", "null"],
+          "required": [
+            "volume_m3",
+            "mass_kg",
+            "com_local",
+            "inertia_diag",
+            "support_radius_m"
+          ],
+          "properties": {
+            "volume_m3": { "type": "number", "exclusiveMinimum": 0.0 },
+            "mass_kg": { "type": "number", "exclusiveMinimum": 0.0 },
+            "com_local": { "$ref": "#/$defs/vec3" },
+            "inertia_diag": { "$ref": "#/$defs/vec3" },
+            "support_radius_m": { "type": "number", "exclusiveMinimum": 0.0 },
+            "base_y_local": { "type": "number" },
+            "fracture_threshold_j": { "type": ["number", "null"] },
+            "deformable_cloth": {
+              "type": ["object", "null"],
+              "required": ["grid_nx", "grid_nz", "size_xz", "stiffness", "damping", "mass_kg"],
+              "properties": {
+                "grid_nx": { "type": "integer", "minimum": 2 },
+                "grid_nz": { "type": "integer", "minimum": 2 },
+                "size_xz": { "$ref": "#/$defs/vec2" },
+                "stiffness": { "type": "number", "exclusiveMinimum": 0.0 },
+                "damping": { "type": "number", "minimum": 0.0 },
+                "mass_kg": { "type": "number", "exclusiveMinimum": 0.0 },
+                "pinned_edge": { "type": "string", "enum": ["none", "top", "left"] }
+              }
+            },
+            "liquid_source": {
+              "type": ["object", "null"],
+              "required": ["local_spout_pos", "local_pour_dir", "fill_volume_ml", "fluid_color_hex", "viscosity"],
+              "properties": {
+                "local_spout_pos": { "$ref": "#/$defs/vec3" },
+                "local_pour_dir": { "$ref": "#/$defs/vec3" },
+                "fill_volume_ml": { "type": "number", "minimum": 0.0 },
+                "fluid_color_hex": { "type": "string" },
+                "viscosity": { "type": "number", "minimum": 0.0 }
+              }
+            }
+          }
+        },
+        "articulation": {
+          "type": ["object", "null"],
+          "required": ["base_colliders", "links"],
+          "properties": {
+            "base_colliders": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/collider_primitive" }
+            },
+            "links": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "parent_id",
+                  "semantic_class",
+                  "link_origin_world",
+                  "parts",
+                  "colliders",
+                  "mass_kg",
+                  "com_local",
+                  "inertia_diag",
+                  "joint"
+                ],
+                "properties": {
+                  "id": { "type": "string" },
+                  "parent_id": { "type": "string" },
+                  "semantic_class": { "type": "string" },
+                  "link_origin_world": { "$ref": "#/$defs/vec3" },
+                  "scale": {
+                    "type": "array",
+                    "items": { "type": "number", "const": 1.0 },
+                    "minItems": 3,
+                    "maxItems": 3
+                  },
+                  "parts": { "type": "array", "items": { "$ref": "#/$defs/asset_part" } },
+                  "colliders": { "type": "array", "items": { "$ref": "#/$defs/collider_primitive" } },
+                  "mass_kg": { "type": "number", "exclusiveMinimum": 0.0 },
+                  "com_local": { "$ref": "#/$defs/vec3" },
+                  "inertia_diag": { "$ref": "#/$defs/vec3" },
+                  "joint": {
+                    "type": "object",
+                    "required": [
+                      "name",
+                      "type",
+                      "anchor_world",
+                      "axis",
+                      "lower",
+                      "upper",
+                      "unit",
+                      "stiffness",
+                      "damping",
+                      "friction",
+                      "max_effort",
+                      "manipulation_dir"
+                    ],
+                    "properties": {
+                      "name": { "type": "string" },
+                      "type": { "type": "string", "enum": ["revolute", "prismatic"] },
+                      "anchor_world": { "$ref": "#/$defs/vec3" },
+                      "axis": { "$ref": "#/$defs/vec3" },
+                      "lower": { "type": "number" },
+                      "upper": { "type": "number" },
+                      "unit": { "type": "string", "enum": ["rad", "m"] },
+                      "stiffness": { "type": "number" },
+                      "damping": { "type": "number" },
+                      "friction": { "type": "number" },
+                      "max_effort": { "type": "number" },
+                      "manipulation_dir": { "$ref": "#/$defs/vec3" }
+                    }
+                  },
+                  "grasp_frames": { "type": "array", "items": { "$ref": "#/$defs/grasp_frame" } },
+                  "contained_props": { "type": "array", "items": { "type": "string" } }
+                }
+              }
+            }
+          }
+        },
+        "apertures": { "type": "array", "items": { "$ref": "#/$defs/aperture" } },
+        "allowed_grasp_zones": { "type": "array", "items": { "$ref": "#/$defs/safety_zone" } },
+        "forbidden_contact_zones": { "type": "array", "items": { "$ref": "#/$defs/safety_zone" } },
+        "grasp_frames": { "type": "array", "items": { "$ref": "#/$defs/grasp_frame" } },
+        "support_surfaces": { "type": "array", "items": { "$ref": "#/$defs/support_surface" } }
+      }
+    }
+  }
+}

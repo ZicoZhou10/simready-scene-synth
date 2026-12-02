@@ -1,0 +1,572 @@
+{
+  "track": "track1_simready_scene",
+  "title": "Track 1: SimReady 3D Scene Modeling Synthetic Data Pipeline (Embodied Kitchen Lab)",
+  "dataset_jsonl": "data/track1_simready_dataset.jsonl",
+  "dataset_record_count": 64,
+  "dataset_breakdown": {
+    "sft_distillation": 24,
+    "agentic_multiturn_rsi": 10,
+    "dpo_rlvr_preference": 18,
+    "rlvr_episode": 12
+  },
+  "dataset_file_bytes": 3951496,
+  "runs": [
+    {
+      "run_id": "v0_baseline",
+      "composite_score_100": 40.0,
+      "overall_pass": false,
+      "summary_gates": {
+        "l1_runtime_pass": true,
+        "cv_visual_gates_pass": true,
+        "sim_level_a_static_pass": false,
+        "sim_level_b1_drop_pass": false,
+        "sim_level_b2_sweep_pass": false,
+        "sim_level_b3_grasp_pass": false
+      },
+      "webgl_triangles": 108438,
+      "webgl_draw_calls": 1314,
+      "est_fps": 66,
+      "roc_summary": null,
+      "html_rel": "runs/v0_baseline/index.html"
+    },
+    {
+      "run_id": "v0b_voxel_roc_baseline",
+      "composite_score_100": 40.0,
+      "overall_pass": false,
+      "summary_gates": {
+        "l1_runtime_pass": true,
+        "cv_visual_gates_pass": true,
+        "sim_level_a_static_pass": false,
+        "sim_level_b1_drop_pass": false,
+        "sim_level_b2_sweep_pass": false,
+        "sim_level_b3_grasp_pass": false
+      },
+      "webgl_triangles": 456000,
+      "webgl_draw_calls": 2,
+      "est_fps": 166.6,
+      "roc_summary": {
+        "mode": "monolithic_geometry_only_roc",
+        "voxel_size_mm": 15.625,
+        "occupied_leaf_voxels": 97704,
+        "total_roc_uint8_tokens": 28700,
+        "lossless_roundtrip_verified": true,
+        "all_apertures_preserved_in_roc": false
+      },
+      "html_rel": "runs/v0b_voxel_roc_baseline/index.html"
+    },
+    {
+      "run_id": "v1_blueprint",
+      "composite_score_100": 40.0,
+      "overall_pass": false,
+      "summary_gates": {
+        "l1_runtime_pass": true,
+        "cv_visual_gates_pass": true,
+        "sim_level_a_static_pass": false,
+        "sim_level_b1_drop_pass": false,
+        "sim_level_b2_sweep_pass": false,
+        "sim_level_b3_grasp_pass": false
+      },
+      "webgl_triangles": 15218,
+      "webgl_draw_calls": 212,
+      "est_fps": 162.8,
+      "roc_summary": null,
+      "html_rel": "runs/v1_blueprint/index.html"
+    },
+    {
+      "run_id": "v2_sim_refinement",
+      "composite_score_100": 100.0,
+      "overall_pass": true,
+      "summary_gates": {
+        "l1_runtime_pass": true,
+        "cv_visual_gates_pass": true,
+        "sim_level_a_static_pass": true,
+        "sim_level_b1_drop_pass": true,
+        "sim_level_b2_sweep_pass": true,
+        "sim_level_b3_grasp_pass": true
+      },
+      "webgl_triangles": 51063,
+      "webgl_draw_calls": 825,
+      "est_fps": 164.3,
+      "roc_summary": {
+        "mode": "part_aware_simready_roc",
+        "voxel_size_mm": 7.8125,
+        "occupied_leaf_voxels": 395849,
+        "total_roc_uint8_tokens": 126302,
+        "lossless_roundtrip_verified": true,
+        "all_apertures_preserved_in_roc": true
+      },
+      "html_rel": "runs/v2_sim_refinement/index.html"
+    },
+    {
+      "run_id": "v3_converged",
+      "composite_score_100": 100.0,
+      "overall_pass": true,
+      "summary_gates": {
+        "l1_runtime_pass": true,
+        "cv_visual_gates_pass": true,
+        "sim_level_a_static_pass": true,
+        "sim_level_b1_drop_pass": true,
+        "sim_level_b2_sweep_pass": true,
+        "sim_level_b3_grasp_pass": true
+      },
+      "webgl_triangles": 56861,
+      "webgl_draw_calls": 959,
+      "est_fps": 128.1,
+      "roc_summary": {
+        "mode": "part_aware_simready_roc",
+        "voxel_size_mm": 7.8125,
+        "occupied_leaf_voxels": 395849,
+        "total_roc_uint8_tokens": 126302,
+        "lossless_roundtrip_verified": true,
+        "all_apertures_preserved_in_roc": true
+      },
+      "html_rel": "runs/v3_converged/index.html"
+    },
+    {
+      "run_id": "v4_photo_to_simready",
+      "composite_score_100": 100.0,
+      "overall_pass": true,
+      "summary_gates": {
+        "l1_runtime_pass": true,
+        "cv_visual_gates_pass": true,
+        "sim_level_a_static_pass": true,
+        "sim_level_b1_drop_pass": true,
+        "sim_level_b2_sweep_pass": true,
+        "sim_level_b3_grasp_pass": true
+      },
+      "webgl_triangles": 255326,
+      "webgl_draw_calls": 3344,
+      "est_fps": 47.6,
+      "roc_summary": {
+        "mode": "part_aware_simready_roc",
+        "voxel_size_mm": 7.8125,
+        "occupied_leaf_voxels": 1346325,
+        "total_roc_uint8_tokens": 396213,
+        "lossless_roundtrip_verified": true,
+        "all_apertures_preserved_in_roc": true
+      },
+      "html_rel": "runs/v4_photo_to_simready/index.html"
+    },
+    {
+      "run_id": "v5_photo_perfected",
+      "composite_score_100": 100.0,
+      "overall_pass": true,
+      "summary_gates": {
+        "l1_runtime_pass": true,
+        "cv_visual_gates_pass": true,
+        "sim_level_a_static_pass": true,
+        "sim_level_b1_drop_pass": true,
+        "sim_level_b2_sweep_pass": true,
+        "sim_level_b3_grasp_pass": true
+      },
+      "webgl_triangles": 99888,
+      "webgl_draw_calls": 256,
+      "est_fps": 166.8,
+      "roc_summary": {
+        "mode": "part_aware_simready_roc",
+        "voxel_size_mm": 7.8125,
+        "occupied_leaf_voxels": 1347805,
+        "total_roc_uint8_tokens": 396774,
+        "lossless_roundtrip_verified": true,
+        "all_apertures_preserved_in_roc": true
+      },
+      "html_rel": "runs/v5_photo_perfected/index.html"
+    }
+  ],
+  "deterministic_telemetry_comparison_summary": [
+    {
+      "matchup": "v0_baseline_vs_v3_converged",
+      "comparison_method": "deterministic_telemetry_comparison",
+      "telemetry_consensus_winner": "v3_converged",
+      "position_swapped_consistent": true,
+      "margin_out_of_60": 41.7
+    },
+    {
+      "matchup": "v0_baseline_vs_v4_photo_to_simready",
+      "comparison_method": "deterministic_telemetry_comparison",
+      "telemetry_consensus_winner": "v4_photo_to_simready",
+      "position_swapped_consistent": true,
+      "margin_out_of_60": 41.7
+    },
+    {
+      "matchup": "v0_baseline_vs_v5_photo_perfected",
+      "comparison_method": "deterministic_telemetry_comparison",
+      "telemetry_consensus_winner": "v5_photo_perfected",
+      "position_swapped_consistent": true,
+      "margin_out_of_60": 41.7
+    },
+    {
+      "matchup": "v0b_voxel_roc_baseline_vs_v3_converged",
+      "comparison_method": "deterministic_telemetry_comparison",
+      "telemetry_consensus_winner": "v3_converged",
+      "position_swapped_consistent": true,
+      "margin_out_of_60": 34.3
+    }
+  ],
+  "converged_industrial_exports": {
+    "spec_json": "runs/v3_converged/spec.json",
+    "scene_usda": "runs/v3_converged/scene.usda",
+    "scene_xml": "runs/v3_converged/scene.xml",
+    "annotations_json": "runs/v3_converged/annotations.json",
+    "scene_roc_npz": "runs/v3_converged/scene_roc.npz",
+    "roc_stats_json": "runs/v3_converged/roc_stats.json",
+    "asset_hash_sha256": "32f387270754971195e0a9c2fbd71f9e7c77e42d666ba1df6a5d0bae109bebe1"
+  },
+  "v4_photo_to_simready_deliverables": {
+    "deliverable_1_training_pack": "runs/v4_photo_to_simready/sim_training_pack/",
+    "deliverable_1_loader": "runs/v4_photo_to_simready/sim_training_pack/load_for_training.py",
+    "deliverable_2_interactive_workbench": "runs/v4_photo_to_simready/index.html",
+    "reference_photo": "runs/v4_photo_to_simready/reference_photo.jpg",
+    "asset_hash_sha256": "2f5766e544ce7773abc7f6ba5d58d5c487361b537329577044e69675bd8d5049",
+    "free_drag_interactions": {
+      "chair_drag_displacement_m": 0.947,
+      "chair_settled_y_m": 0,
+      "vase_drag_displacement_m": 1.686,
+      "vase_final_pos": [
+        -0.507,
+        0,
+        0.748
+      ],
+      "kettle_tuned_com_tip_deg": 69.6,
+      "all_interactions_verified": true
+    }
+  },
+  "v5_photo_to_simready_deliverables": {
+    "deliverable_1_training_pack": "runs/v5_photo_perfected/sim_training_pack/",
+    "deliverable_1_loader": "runs/v5_photo_perfected/sim_training_pack/load_for_training.py",
+    "deliverable_2_interactive_workbench": "runs/v5_photo_perfected/index.html",
+    "reference_photo": "runs/v5_photo_perfected/reference_photo.jpg",
+    "asset_hash_sha256": "3667b95637fbb2fa0245abdc3159f988a9c252b29ceb879b2dcc69ef54c74b8c",
+    "free_drag_interactions": {
+      "chair_drag_displacement_m": 0.951,
+      "chair_settled_y_m": 0,
+      "vase_drag_displacement_m": 1.689,
+      "vase_final_pos": [
+        -0.505,
+        0,
+        0.754
+      ],
+      "kettle_tuned_com_tip_deg": 57.8,
+      "all_interactions_verified": true
+    },
+    "critic_verdict": "PASS"
+  },
+  "v6_omni_simready_deliverables": {
+    "deliverable_1_training_pack": "runs/v6_omni_simready/sim_training_pack/",
+    "deliverable_1_loader": "runs/v6_omni_simready/sim_training_pack/load_for_training.py",
+    "deliverable_2_interactive_workbench": "runs/v6_omni_simready/index.html",
+    "reference_photo": "runs/v6_omni_simready/reference_photo.jpg",
+    "asset_hash_sha256": "1f562e51fb63ceefe62118340ab35b5fd316661cc011e99f625602b8a7795024",
+    "vla_rollouts_manifest": "runs/v6_omni_simready/vla_rollouts/rollout_manifest.json",
+    "roc_summary": {
+      "scene_id": "v6_omni_simready",
+      "mode": "part_aware_simready_roc_v2",
+      "voxel_size_m": 0.00390625,
+      "voxel_size_mm": 3.90625,
+      "octree_depth": 11,
+      "grid_resolution": 2048,
+      "origin_world_m": [
+        -2.211,
+        0.004,
+        -2.713
+      ],
+      "occupied_leaf_voxels": 571674,
+      "total_roc_uint8_tokens": 863720,
+      "compression_bytes_per_voxel": 1.5109,
+      "npz_file_bytes": 571510,
+      "lossless_roundtrip_verified": true,
+      "level_token_counts": [
+        1,
+        4,
+        21,
+        92,
+        454,
+        2512,
+        8757,
+        29335,
+        106126,
+        266371,
+        450047
+      ],
+      "mobility_voxel_breakdown": {
+        "static": 318982,
+        "articulated": 90503,
+        "free_rigid": 162189
+      },
+      "safety_voxel_breakdown": {
+        "neutral": 563848,
+        "allowed_grasp": 4674,
+        "forbidden_hazard": 3152
+      },
+      "part_table": [
+        {
+          "part_idx": 0,
+          "part_id": "room_floor",
+          "semantic_class": "floor",
+          "mobility_code": 0
+        },
+        {
+          "part_idx": 1,
+          "part_id": "room_shell_walls",
+          "semantic_class": "architectural_wall",
+          "mobility_code": 0
+        },
+        {
+          "part_idx": 2,
+          "part_id": "dining_table",
+          "semantic_class": "dining_table",
+          "mobility_code": 0
+        },
+        {
+          "part_idx": 3,
+          "part_id": "cream_sectional_sofa",
+          "semantic_class": "sectional_sofa",
+          "mobility_code": 0
+        },
+        {
+          "part_idx": 4,
+          "part_id": "kitchen_cabinet_system_base",
+          "semantic_class": "kitchen_cabinetry",
+          "mobility_code": 0
+        },
+        {
+          "part_idx": 5,
+          "part_id": "fridge_door_upper",
+          "semantic_class": "refrigerator_door",
+          "mobility_code": 1
+        },
+        {
+          "part_idx": 6,
+          "part_id": "glass_cabinet_door_L",
+          "semantic_class": "cabinet_door",
+          "mobility_code": 1
+        },
+        {
+          "part_idx": 7,
+          "part_id": "glass_cabinet_door_R",
+          "semantic_class": "cabinet_door",
+          "mobility_code": 1
+        },
+        {
+          "part_idx": 8,
+          "part_id": "under_sink_door_L",
+          "semantic_class": "cabinet_door",
+          "mobility_code": 1
+        },
+        {
+          "part_idx": 9,
+          "part_id": "kitchen_drawer_upper",
+          "semantic_class": "cabinet_drawer",
+          "mobility_code": 1
+        },
+        {
+          "part_idx": 10,
+          "part_id": "kitchen_drawer_lower",
+          "semantic_class": "cabinet_drawer",
+          "mobility_code": 1
+        },
+        {
+          "part_idx": 11,
+          "part_id": "oven_door",
+          "semantic_class": "oven_door",
+          "mobility_code": 1
+        },
+        {
+          "part_idx": 12,
+          "part_id": "faucet_lever",
+          "semantic_class": "faucet_handle",
+          "mobility_code": 1
+        },
+        {
+          "part_idx": 13,
+          "part_id": "pedal_trash_bin_base",
+          "semantic_class": "trash_bin",
+          "mobility_code": 0
+        },
+        {
+          "part_idx": 14,
+          "part_id": "trash_bin_lid",
+          "semantic_class": "trash_bin_lid",
+          "mobility_code": 1
+        },
+        {
+          "part_idx": 15,
+          "part_id": "rear_window_assembly_base",
+          "semantic_class": "window",
+          "mobility_code": 0
+        },
+        {
+          "part_idx": 16,
+          "part_id": "window_sash",
+          "semantic_class": "window_sash",
+          "mobility_code": 1
+        },
+        {
+          "part_idx": 17,
+          "part_id": "roller_shutter",
+          "semantic_class": "window_shutter",
+          "mobility_code": 1
+        },
+        {
+          "part_idx": 18,
+          "part_id": "wall_ac_unit_base",
+          "semantic_class": "air_conditioner",
+          "mobility_code": 0
+        },
+        {
+          "part_idx": 19,
+          "part_id": "ac_louver",
+          "semantic_class": "ac_louver",
+          "mobility_code": 1
+        },
+        {
+          "part_idx": 20,
+          "part_id": "chair_front_head",
+          "semantic_class": "dining_chair",
+          "mobility_code": 2
+        },
+        {
+          "part_idx": 21,
+          "part_id": "chair_back_head",
+          "semantic_class": "dining_chair",
+          "mobility_code": 2
+        },
+        {
+          "part_idx": 22,
+          "part_id": "chair_left_front",
+          "semantic_class": "dining_chair",
+          "mobility_code": 2
+        },
+        {
+          "part_idx": 23,
+          "part_id": "chair_left_back",
+          "semantic_class": "dining_chair",
+          "mobility_code": 2
+        },
+        {
+          "part_idx": 24,
+          "part_id": "chair_right_front",
+          "semantic_class": "dining_chair",
+          "mobility_code": 2
+        },
+        {
+          "part_idx": 25,
+          "part_id": "chair_right_back",
+          "semantic_class": "dining_chair",
+          "mobility_code": 2
+        },
+        {
+          "part_idx": 26,
+          "part_id": "woven_placemat",
+          "semantic_class": "placemat",
+          "mobility_code": 2
+        },
+        {
+          "part_idx": 27,
+          "part_id": "burgundy_vase",
+          "semantic_class": "floral_vase",
+          "mobility_code": 2
+        },
+        {
+          "part_idx": 28,
+          "part_id": "black_toaster",
+          "semantic_class": "toaster",
+          "mobility_code": 2
+        },
+        {
+          "part_idx": 29,
+          "part_id": "black_kettle",
+          "semantic_class": "electric_kettle",
+          "mobility_code": 2
+        },
+        {
+          "part_idx": 30,
+          "part_id": "glass_candy_jar",
+          "semantic_class": "glass_jar",
+          "mobility_code": 2
+        },
+        {
+          "part_idx": 31,
+          "part_id": "succulent_pot_L",
+          "semantic_class": "potted_plant",
+          "mobility_code": 2
+        },
+        {
+          "part_idx": 32,
+          "part_id": "succulent_pot_R",
+          "semantic_class": "potted_plant",
+          "mobility_code": 2
+        },
+        {
+          "part_idx": 33,
+          "part_id": "folded_throw_blanket",
+          "semantic_class": "throw_blanket",
+          "mobility_code": 2
+        },
+        {
+          "part_idx": 34,
+          "part_id": "sofa_cushion_dark",
+          "semantic_class": "sofa_cushion",
+          "mobility_code": 2
+        },
+        {
+          "part_idx": 35,
+          "part_id": "burgundy_vase_foliage",
+          "semantic_class": "floral_vase",
+          "mobility_code": 2
+        }
+      ],
+      "aperture_voxel_audit": [
+        {
+          "aperture_id": "burgundy_vase:mouth_cavity",
+          "interior_voxel_slots": 9720,
+          "occupied_blocking_voxels": 0,
+          "voxel_occlusion_ratio": 0.0,
+          "preserved_at_voxel_pitch": true
+        },
+        {
+          "aperture_id": "black_kettle:handle_aperture",
+          "interior_voxel_slots": 1840,
+          "occupied_blocking_voxels": 0,
+          "voxel_occlusion_ratio": 0.0,
+          "preserved_at_voxel_pitch": true
+        }
+      ],
+      "all_apertures_preserved_in_roc": true
+    },
+    "eval_r2_overall_pass": true
+  },
+  "v6_multi_archetype_generalization": {
+    "suite_dir": "runs/v6_multi_archetype/",
+    "generalization_eval": "runs/v6_multi_archetype/generalization_eval.json",
+    "summary": {
+      "canonical_count": 6,
+      "canonical_passed": 6,
+      "heldout_count": 7,
+      "heldout_passed": 7,
+      "total_count": 13,
+      "total_passed": 13,
+      "overall_pass": true,
+      "mean_verifier_runtime_s": 1.1734,
+      "mean_usd_triangles": 6190,
+      "mean_webgl_fps": 75.3
+    },
+    "canonical_archetypes": [
+      "01_european_kitchen_dining",
+      "02_robotics_workbench",
+      "03_wet_chemistry_lab",
+      "04_warehouse_pick_pack",
+      "05_hospital_pharmacy_cart",
+      "06_living_lounge"
+    ],
+    "heldout_variants": [
+      "heldout_01_kitchen_warm_dusk_seed901",
+      "heldout_02_workbench_west_win_seed902",
+      "heldout_03_chemlab_east_win_seed903",
+      "heldout_04_warehouse_north_win_seed904",
+      "heldout_05_pharmacy_east_win_seed905",
+      "heldout_06_lounge_north_win_seed906",
+      "heldout_07_synthetic_photo_probe_seed907"
+    ]
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "schema_version": "simready.vla_rollouts.v1",
+  "scene_id": "photo_cv_ee5a26c2fb",
+  "rollout_count": 4,
+  "all_succeeded": true,
+  "all_independently_verified": true,
+  "total_safety_violations": 0,
+  "generation_runtime_s": 29.654,
+  "rollouts": [
+    {
+      "task_id": "task_kettle_handle_grasp",
+      "goal_type": "pick_and_place",
+      "total_steps": 149,
+      "total_reward": 131.9704,
+      "done": true,
+      "success": true,
+      "final_goal_distance_m": 0.01699,
+      "safety_violations": 0,
+      "trajectory_file": "task_kettle_handle_grasp_trajectory.json",
+      "contact_sheet_file": "task_kettle_handle_grasp_contact_sheet.png",
+      "sensor_stats": {
+        "rgb_shape": [
+          240,
+          320,
+          3
+        ],
+        "depth_min_m": 1.6611,
+        "depth_max_m": 5.9181,
+        "unique_semantic_ids": 37
+      },
+      "independent_verify_pass": true
+    },
+    {
+      "task_id": "task_open_upper_drawer",
+      "goal_type": "open_articulation",
+      "total_steps": 78,
+      "total_reward": 54.0038,
+      "done": true,
+      "success": true,
+      "final_goal_distance_m": 0.02789,
+      "safety_violations": 0,
+      "trajectory_file": "task_open_upper_drawer_trajectory.json",
+      "contact_sheet_file": "task_open_upper_drawer_contact_sheet.png",
+      "sensor_stats": {
+        "rgb_shape": [
+          240,
+          320,
+          3
+        ],
+        "depth_min_m": 1.6611,
+        "depth_max_m": 5.9181,
+        "unique_semantic_ids": 37
+      },
+      "independent_verify_pass": true
+    },
+    {
+      "task_id": "task_toaster_safety_avoid",
+      "goal_type": "safety_avoidance",
+      "total_steps": 44,
+      "total_reward": 46.8506,
+      "done": true,
+      "success": true,
+      "final_goal_distance_m": 0.00363,
+      "safety_violations": 0,
+      "trajectory_file": "task_toaster_safety_avoid_trajectory.json",
+      "contact_sheet_file": "task_toaster_safety_avoid_contact_sheet.png",
+      "sensor_stats": {
+        "rgb_shape": [
+          240,
+          320,
+          3
+        ],
+        "depth_min_m": 1.6611,
+        "depth_max_m": 5.9181,
+        "unique_semantic_ids": 37
+      },
+      "independent_verify_pass": true
+    },
+    {
+      "task_id": "task_pour_kettle_vase",
+      "goal_type": "pour_liquid",
+      "total_steps": 154,
+      "total_reward": 124.0282,
+      "done": true,
+      "success": true,
+      "final_goal_distance_m": 0.15753,
+      "safety_violations": 0,
+      "trajectory_file": "task_pour_kettle_vase_trajectory.json",
+      "contact_sheet_file": "task_pour_kettle_vase_contact_sheet.png",
+      "sensor_stats": {
+        "rgb_shape": [
+          240,
+          320,
+          3
+        ],
+        "depth_min_m": 1.6611,
+        "depth_max_m": 5.9181,
+        "unique_semantic_ids": 37
+      },
+      "independent_verify_pass": true
+    }
+  ]
+}

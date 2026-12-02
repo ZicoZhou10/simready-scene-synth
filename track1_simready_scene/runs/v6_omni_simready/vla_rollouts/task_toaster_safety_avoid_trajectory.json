@@ -1,0 +1,1949 @@
+{
+  "task_id": "task_toaster_safety_avoid",
+  "goal_type": "safety_avoidance",
+  "instruction": "Avoid 220C hot_toaster_slots and grasp black_toaster safely via its insulated lever_pinch_grasp.",
+  "total_steps": 44,
+  "total_reward": 46.8506,
+  "done": true,
+  "success": true,
+  "final_goal_distance_m": 0.00363,
+  "safety_violations": 0,
+  "steps": [
+    {
+      "step": 1,
+      "phase": "nav_safe_low",
+      "base_pos": [
+        -0.856,
+        0.0,
+        -0.3622
+      ],
+      "base_yaw": -0.0467,
+      "arm_q": [
+        -0.0005,
+        -0.4893,
+        -0.001,
+        -2.0467,
+        -0.0019,
+        1.6435,
+        0.7854
+      ],
+      "ee_pos": [
+        -0.4469,
+        0.9946,
+        -0.3421
+      ],
+      "gripper_width": 0.04,
+      "grasped_prop": null,
+      "grasped_joint": null,
+      "kettle_pos": [
+        -1.821,
+        0.9,
+        -0.793
+      ],
+      "toaster_pos": [
+        -1.821,
+        0.9,
+        -0.353
+      ],
+      "drawer_q": 0.0,
+      "poured_ml": 0.0,
+      "reward": 0.4,
+      "done": false,
+      "success": false,
+      "goal_distance_m": 0.0,
+      "safety_violations": 0
+    },
+    {
+      "step": 2,
+      "phase": "nav_safe_low",
+      "base_pos": [
+        -0.881,
+        0.0,
+        -0.3614
+      ],
+      "base_yaw": -0.0933,
+      "arm_q": [
+        -0.0027,
+        -0.5298,
+        -0.0054,
+        -1.9933,
+        -0.0098,
+        1.633,
+        0.7854
+      ],
+      "ee_pos": [
+        -0.483,
+        1.0358,
+        -0.3187
+      ],
+      "gripper_width": 0.04,
+      "grasped_prop": null,
+      "grasped_joint": null,
+      "kettle_pos": [
+        -1.821,
+        0.9,
+        -0.793
+      ],
+      "toaster_pos": [
+        -1.821,
+        0.9,
+        -0.353
+      ],
+      "drawer_q": 0.0,
+      "poured_ml": 0.0,
+      "reward": 0.4,
+      "done": false,
+      "success": false,
+      "goal_distance_m": 0.0,
+      "safety_violations": 0
+    },
+    {
+      "step": 3,
+      "phase": "nav_safe_low",
+      "base_pos": [
+        -0.906,
+        0.0,
+        -0.3606
+      ],
+      "base_yaw": -0.14,
+      "arm_q": [
+        -0.0064,
+        -0.5705,
+        -0.0132,
+        -1.94,
+        -0.0232,
+        1.6179,
+        0.7854
+      ],
+      "ee_pos": [
+        -0.5256,
+        1.076,
+        -0.2939
+      ],
+      "gripper_width": 0.04,
+      "grasped_prop": null,
+      "grasped_joint": null,
+      "kettle_pos": [
+        -1.821,
+        0.9,
+        -0.793
+      ],
+      "toaster_pos": [
+        -1.821,
+        0.9,
+        -0.353
+      ],
+      "drawer_q": 0.0,
+      "poured_ml": 0.0,
+      "reward": 0.4,
+      "done": false,
+      "success": false,
+      "goal_distance_m": 0.0,
+      "safety_violations": 0
+    },
+    {
+      "step": 4,
+      "phase": "nav_safe_low",
+      "base_pos": [
+        -0.9309,
+        0.0,
+        -0.3598
+      ],
+      "base_yaw": -0.1867,
+      "arm_q": [
+        -0.0129,
+        -0.6178,
+        -0.0259,
+        -1.8867,
+        -0.0422,
+        1.5982,
+        0.7854
+      ],
+      "ee_pos": [
+        -0.5773,
+        1.117,
+        -0.2675
+      ],
+      "gripper_width": 0.04,
+      "grasped_prop": null,
+      "grasped_joint": null,
+      "kettle_pos": [
+        -1.821,
+        0.9,
+        -0.793
+      ],
+      "toaster_pos": [
+        -1.821,
+        0.9,
+        -0.353
+      ],
+      "drawer_q": 0.0,
+      "poured_ml": 0.0,
+      "reward": 0.4,
+      "done": false,
+      "success": false,
+      "goal_distance_m": 0.0,
+      "safety_violations": 0
+    },
+    {
+      "step": 5,
+      "phase": "nav_safe_low",
+      "base_pos": [
+        -0.9559,
+        0.0,
+        -0.359
+      ],
+      "base_yaw": -0.2333,
+      "arm_q": [
+        -0.0395,
+        -0.6711,
+        -0.065,
+        -1.8542,
+        -0.0597,
+        1.5933,
+        0.7854
+      ],
+      "ee_pos": [
+        -0.64,
+        1.1499,
+        -0.2253
+      ],
+      "gripper_width": 0.04,
+      "grasped_prop": null,
+      "grasped_joint": null,
+      "kettle_pos": [
+        -1.821,
+        0.9,
+        -0.793
+      ],
+      "toaster_pos": [
+        -1.821,
+        0.9,
+        -0.353
+      ],
+      "drawer_q": 0.0,
+      "poured_ml": 0.0,
+      "reward": 0.4,
+      "done": false,
+      "success": false,
+      "goal_distance_m": 0.0,
+      "safety_violations": 0
+    },
+    {
+      "step": 6,
+      "phase": "nav_safe_low",
+      "base_pos": [
+        -0.9809,
+        0.0,
+        -0.3581
+      ],
+      "base_yaw": -0.28,
+      "arm_q": [
+        -0.0648,
+        -0.7245,
+        -0.1033,
+        -1.8236,
+        -0.079,
+        1.5839,
+        0.7854
+      ],
+      "ee_pos": [
+        -0.7103,
+        1.1788,
+        -0.1898
+      ],
+      "gripper_width": 0.04,
+      "grasped_prop": null,
+      "grasped_joint": null,
+      "kettle_pos": [
+        -1.821,
+        0.9,
+        -0.793
+      ],
+      "toaster_pos": [
+        -1.821,
+        0.9,
+        -0.353
+      ],
+      "drawer_q": 0.0,
+      "poured_ml": 0.0,
+      "reward": 0.4,
+      "done": false,
+      "success": false,
+      "goal_distance_m": 0.0,
+      "safety_violations": 0
+    },
+    {
+      "step": 7,
+      "phase": "nav_safe_low",
+      "base_pos": [
+        -1.0059,
+        0.0,
+        -0.3573
+      ],
+      "base_yaw": -0.3267,
+      "arm_q": [
+        -0.0825,
+        -0.7778,
+        -0.1343,
+        -1.7877,
+        -0.1042,
+        1.5608,
+        0.7854
+      ],
+      "ee_pos": [
+        -0.786,
+        1.2055,
+        -0.1663
+      ],
+      "gripper_width": 0.04,
+      "grasped_prop": null,
+      "grasped_joint": null,
+      "kettle_pos": [
+        -1.821,
+        0.9,
+        -0.793
+      ],
+      "toaster_pos": [
+        -1.821,
+        0.9,
+        -0.353
+      ],
+      "drawer_q": 0.0,
+      "poured_ml": 0.0,
+      "reward": 0.4,
+      "done": false,
+      "success": false,
+      "goal_distance_m": 0.0,
+      "safety_violations": 0
+    },
+    {
+      "step": 8,
+      "phase": "nav_safe_low",
+      "base_pos": [
+        -1.0309,
+        0.0,
+        -0.3565
+      ],
+      "base_yaw": -0.3733,
+      "arm_q": [
+        -0.1021,
+        -0.8311,
+        -0.1685,
+        -1.7575,
+        -0.129,
+        1.537,
+        0.7854
+      ],
+      "ee_pos": [
+        -0.8662,
+        1.226,
+        -0.148
+      ],
+      "gripper_width": 0.04,
+      "grasped_prop": null,
+      "grasped_joint": null,
+      "kettle_pos": [
+        -1.821,
+        0.9,
+        -0.793
+      ],
+      "toaster_pos": [
+        -1.821,
+        0.9,
+        -0.353
+      ],
+      "drawer_q": 0.0,
+      "poured_ml": 0.0,
+      "reward": 0.4,
+      "done": false,
+      "success": false,
+      "goal_distance_m": 0.0,
+      "safety_violations": 0
+    },
+    {
+      "step": 9,
+      "phase": "nav_safe_low",
+      "base_pos": [
+        -1.0559,
+        0.0,
+        -0.3557
+      ],
+      "base_yaw": -0.42,
+      "arm_q": [
+        -0.1238,
+        -0.8845,
+        -0.2057,
+        -1.7324,
+        -0.1535,
+        1.5117,
+        0.7854
+      ],
+      "ee_pos": [
+        -0.9498,
+        1.2405,
+        -0.1357
+      ],
+      "gripper_width": 0.04,
+      "grasped_prop": null,
+      "grasped_joint": null,
+      "kettle_pos": [
+        -1.821,
+        0.9,
+        -0.793
+      ],
+      "toaster_pos": [
+        -1.821,
+        0.9,
+        -0.353
+      ],
+      "drawer_q": 0.0,
+      "poured_ml": 0.0,
+      "reward": 0.4397,
+      "done": false,
+      "success": false,
+      "goal_distance_m": 0.0,
+      "safety_violations": 0
+    },
+    {
+      "step": 10,
+      "phase": "nav_safe_low",
+      "base_pos": [
+        -1.0809,
+        0.0,
+        -0.3549
+      ],
+      "base_yaw": -0.4667,
+      "arm_q": [
+        -0.1459,
+        -0.9378,
+        -0.2438,
+        -1.7132,
+        -0.1763,
+        1.486,
+        0.7854
+      ],
+      "ee_pos": [
+        -1.034,
+        1.2489,
+        -0.1308
+      ],
+      "gripper_width": 0.04,
+      "grasped_prop": null,
+      "grasped_joint": null,
+      "kettle_pos": [
+        -1.821,
+        0.9,
+        -0.793
+      ],
+      "toaster_pos": [
+        -1.821,
+        0.9,
+        -0.353
+      ],
+      "drawer_q": 0.0,
+      "poured_ml": 0.0,
+      "reward": 0.5109,
+      "done": false,
+      "success": false,
+      "goal_distance_m": 0.0,
+      "safety_violations": 0
+    },
+    {
+      "step": 11,
+      "phase": "nav_safe_low",
+      "base_pos": [
+        -1.1059,
+        0.0,
+        -0.3541
+      ],
+      "base_yaw": -0.5133,
+      "arm_q": [
+        -0.169,
+        -0.9911,
+        -0.2831,
+        -1.6996,
+        -0.1982,
+        1.4588,
+        0.7854
+      ],
+      "ee_pos": [
+        -1.1177,
+        1.2513,
+        -0.133
+      ],
+      "gripper_width": 0.04,
+      "grasped_prop": null,
+      "grasped_joint": null,
+      "kettle_pos": [
+        -1.821,
+        0.9,
+        -0.793
+      ],
+      "toaster_pos": [
+        -1.821,
+        0.9,
+        -0.353
+      ],
+      "drawer_q": 0.0,
+      "poured_ml": 0.0,
+      "reward": 0.5837,
+      "done": false,
+      "success": false,
+      "goal_distance_m": 0.0,
+      "safety_violations": 0
+    },
+    {
+      "step": 12,
+      "phase": "nav_safe_low",
+      "base_pos": [
+        -1.1308,
+        0.0,
+        -0.3533
+      ],
+      "base_yaw": -0.56,
+      "arm_q": [
+        -0.1948,
+        -1.0445,
+        -0.3262,
+        -1.6916,
+        -0.2198,
+        1.4298,
+        0.7854
+      ],
+      "ee_pos": [
+        -1.2012,
+        1.2474,
+        -0.1413
+      ],
+      "gripper_width": 0.04,
+      "grasped_prop": null,
+      "grasped_joint": null,
+      "kettle_pos": [
+        -1.821,
+        0.9,
+        -0.793
+      ],
+      "toaster_pos": [
+        -1.821,
+        0.9,
+        -0.353
+      ],
+      "drawer_q": 0.0,
+      "poured_ml": 0.0,
+      "reward": 0.6586,
+      "done": false,
+      "success": false,
+      "goal_distance_m": 0.0,
+      "safety_violations": 0
+    },
+    {
+      "step": 13,
+      "phase": "nav_safe_low",
+      "base_pos": [
+        -1.14,
+        0.0,
+        -0.353
+      ],
+      "base_yaw": -0.6067,
+      "arm_q": [
+        -0.2249,
+        -1.0978,
+        -0.3745,
+        -1.6897,
+        -0.2417,
+        1.3973,
+        0.7854
+      ],
+      "ee_pos": [
+        -1.2681,
+        1.2366,
+        -0.1561
+      ],
+      "gripper_width": 0.04,
+      "grasped_prop": null,
+      "grasped_joint": null,
+      "kettle_pos": [
+        -1.821,
+        0.9,
+        -0.793
+      ],
+      "toaster_pos": [
+        -1.821,
+        0.9,
+        -0.353
+      ],
+      "drawer_q": 0.0,
+      "poured_ml": 0.0,
+      "reward": 0.7234,
+      "done": false,
+      "success": false,
+      "goal_distance_m": 0.0,
+      "safety_violations": 0
+    },
+    {
+      "step": 14,
+      "phase": "nav_safe_low",
+      "base_pos": [
+        -1.14,
+        0.0,
+        -0.353
+      ],
+      "base_yaw": -0.6533,
+      "arm_q": [
+        -0.2569,
+        -1.1511,
+        -0.4278,
+        -1.6914,
+        -0.2647,
+        1.3631,
+        0.7854
+      ],
+      "ee_pos": [
+        -1.3239,
+        1.2199,
+        -0.1778
+      ],
+      "gripper_width": 0.04,
+      "grasped_prop": null,
+      "grasped_joint": null,
+      "kettle_pos": [
+        -1.821,
+        0.9,
+        -0.793
+      ],
+      "toaster_pos": [
+        -1.821,
+        0.9,
+        -0.353
+      ],
+      "drawer_q": 0.0,
+      "poured_ml": 0.0,
+      "reward": 0.7835,
+      "done": false,
+      "success": false,
+      "goal_distance_m": 0.0,
+      "safety_violations": 0
+    },
+    {
+      "step": 15,
+      "phase": "nav_safe_low",
+      "base_pos": [
+        -1.14,
+        0.0,
+        -0.353
+      ],
+      "base_yaw": -0.7,
+      "arm_q": [
+        -0.2875,
+        -1.1943,
+        -0.4812,
+        -1.6953,
+        -0.2861,
+        1.3348,
+        0.7854
+      ],
+      "ee_pos": [
+        -1.3718,
+        1.2003,
+        -0.2018
+      ],
+      "gripper_width": 0.04,
+      "grasped_prop": null,
+      "grasped_joint": null,
+      "kettle_pos": [
+        -1.821,
+        0.9,
+        -0.793
+      ],
+      "toaster_pos": [
+        -1.821,
+        0.9,
+        -0.353
+      ],
+      "drawer_q": 0.0,
+      "poured_ml": 0.0,
+      "reward": 0.8388,
+      "done": false,
+      "success": false,
+      "goal_distance_m": 0.0,
+      "safety_violations": 0
+    },
+    {
+      "step": 16,
+      "phase": "nav_safe_low",
+      "base_pos": [
+        -1.14,
+        0.0,
+        -0.353
+      ],
+      "base_yaw": -0.7467,
+      "arm_q": [
+        -0.3152,
+        -1.2323,
+        -0.5345,
+        -1.7006,
+        -0.3068,
+        1.3094,
+        0.7854
+      ],
+      "ee_pos": [
+        -1.4131,
+        1.1786,
+        -0.2285
+      ],
+      "gripper_width": 0.04,
+      "grasped_prop": null,
+      "grasped_joint": null,
+      "kettle_pos": [
+        -1.821,
+        0.9,
+        -0.793
+      ],
+      "toaster_pos": [
+        -1.821,
+        0.9,
+        -0.353
+      ],
+      "drawer_q": 0.0,
+      "poured_ml": 0.0,
+      "reward": 0.8906,
+      "done": false,
+      "success": false,
+      "goal_distance_m": 0.0,
+      "safety_violations": 0
+    },
+    {
+      "step": 17,
+      "phase": "nav_safe_low",
+      "base_pos": [
+        -1.14,
+        0.0,
+        -0.353
+      ],
+      "base_yaw": -0.7933,
+      "arm_q": [
+        -0.3402,
+        -1.2628,
+        -0.5878,
+        -1.7075,
+        -0.3266,
+        1.2884,
+        0.7854
+      ],
+      "ee_pos": [
+        -1.448,
+        1.1554,
+        -0.2559
+      ],
+      "gripper_width": 0.04,
+      "grasped_prop": null,
+      "grasped_joint": null,
+      "kettle_pos": [
+        -1.821,
+        0.9,
+        -0.793
+      ],
+      "toaster_pos": [
+        -1.821,
+        0.9,
+        -0.353
+      ],
+      "drawer_q": 0.0,
+      "poured_ml": 0.0,
+      "reward": 0.9376,
+      "done": false,
+      "success": false,
+      "goal_distance_m": 0.0,
+      "safety_violations": 0
+    },
+    {
+      "step": 18,
+      "phase": "nav_safe_low",
+      "base_pos": [
+        -1.14,
+        0.0,
+        -0.353
+      ],
+      "base_yaw": -0.84,
+      "arm_q": [
+        -0.3628,
+        -1.2852,
+        -0.6412,
+        -1.7162,
+        -0.3451,
+        1.2721,
+        0.7854
+      ],
+      "ee_pos": [
+        -1.4769,
+        1.1314,
+        -0.2827
+      ],
+      "gripper_width": 0.04,
+      "grasped_prop": null,
+      "grasped_joint": null,
+      "kettle_pos": [
+        -1.821,
+        0.9,
+        -0.793
+      ],
+      "toaster_pos": [
+        -1.821,
+        0.9,
+        -0.353
+      ],
+      "drawer_q": 0.0,
+      "poured_ml": 0.0,
+      "reward": 0.9794,
+      "done": false,
+      "success": false,
+      "goal_distance_m": 0.0,
+      "safety_violations": 0
+    },
+    {
+      "step": 19,
+      "phase": "nav_safe_low",
+      "base_pos": [
+        -1.14,
+        0.0,
+        -0.353
+      ],
+      "base_yaw": -0.8867,
+      "arm_q": [
+        -0.3827,
+        -1.2998,
+        -0.6945,
+        -1.727,
+        -0.3626,
+        1.2604,
+        0.7854
+      ],
+      "ee_pos": [
+        -1.5007,
+        1.107,
+        -0.3083
+      ],
+      "gripper_width": 0.04,
+      "grasped_prop": null,
+      "grasped_joint": null,
+      "kettle_pos": [
+        -1.821,
+        0.9,
+        -0.793
+      ],
+      "toaster_pos": [
+        -1.821,
+        0.9,
+        -0.353
+      ],
+      "drawer_q": 0.0,
+      "poured_ml": 0.0,
+      "reward": 1.0161,
+      "done": false,
+      "success": false,
+      "goal_distance_m": 0.0,
+      "safety_violations": 0
+    },
+    {
+      "step": 20,
+      "phase": "nav_safe_low",
+      "base_pos": [
+        -1.14,
+        0.0,
+        -0.353
+      ],
+      "base_yaw": -0.9333,
+      "arm_q": [
+        -0.3971,
+        -1.3115,
+        -0.7478,
+        -1.7393,
+        -0.3797,
+        1.2506,
+        0.7854
+      ],
+      "ee_pos": [
+        -1.5205,
+        1.0817,
+        -0.3331
+      ],
+      "gripper_width": 0.04,
+      "grasped_prop": null,
+      "grasped_joint": null,
+      "kettle_pos": [
+        -1.821,
+        0.9,
+        -0.793
+      ],
+      "toaster_pos": [
+        -1.821,
+        0.9,
+        -0.353
+      ],
+      "drawer_q": 0.0,
+      "poured_ml": 0.0,
+      "reward": 1.0483,
+      "done": false,
+      "success": false,
+      "goal_distance_m": 0.0,
+      "safety_violations": 0
+    },
+    {
+      "step": 21,
+      "phase": "nav_safe_low",
+      "base_pos": [
+        -1.14,
+        0.0,
+        -0.353
+      ],
+      "base_yaw": -0.98,
+      "arm_q": [
+        -0.4068,
+        -1.3148,
+        -0.8012,
+        -1.7539,
+        -0.3959,
+        1.246,
+        0.7854
+      ],
+      "ee_pos": [
+        -1.5366,
+        1.0565,
+        -0.3547
+      ],
+      "gripper_width": 0.04,
+      "grasped_prop": null,
+      "grasped_joint": null,
+      "kettle_pos": [
+        -1.821,
+        0.9,
+        -0.793
+      ],
+      "toaster_pos": [
+        -1.821,
+        0.9,
+        -0.353
+      ],
+      "drawer_q": 0.0,
+      "poured_ml": 0.0,
+      "reward": 1.0753,
+      "done": false,
+      "success": false,
+      "goal_distance_m": 0.0,
+      "safety_violations": 0
+    },
+    {
+      "step": 22,
+      "phase": "nav_safe_low",
+      "base_pos": [
+        -1.14,
+        0.0,
+        -0.353
+      ],
+      "base_yaw": -1.0267,
+      "arm_q": [
+        -0.4112,
+        -1.3084,
+        -0.8545,
+        -1.7715,
+        -0.4111,
+        1.2474,
+        0.7854
+      ],
+      "ee_pos": [
+        -1.5497,
+        1.0316,
+        -0.3721
+      ],
+      "gripper_width": 0.04,
+      "grasped_prop": null,
+      "grasped_joint": null,
+      "kettle_pos": [
+        -1.821,
+        0.9,
+        -0.793
+      ],
+      "toaster_pos": [
+        -1.821,
+        0.9,
+        -0.353
+      ],
+      "drawer_q": 0.0,
+      "poured_ml": 0.0,
+      "reward": 1.0979,
+      "done": false,
+      "success": false,
+      "goal_distance_m": 0.0,
+      "safety_violations": 0
+    },
+    {
+      "step": 23,
+      "phase": "nav_safe_low",
+      "base_pos": [
+        -1.14,
+        0.0,
+        -0.353
+      ],
+      "base_yaw": -1.0733,
+      "arm_q": [
+        -0.409,
+        -1.2897,
+        -0.9078,
+        -1.7931,
+        -0.4251,
+        1.257,
+        0.7854
+      ],
+      "ee_pos": [
+        -1.5607,
+        1.007,
+        -0.3837
+      ],
+      "gripper_width": 0.04,
+      "grasped_prop": null,
+      "grasped_joint": null,
+      "kettle_pos": [
+        -1.821,
+        0.9,
+        -0.793
+      ],
+      "toaster_pos": [
+        -1.821,
+        0.9,
+        -0.353
+      ],
+      "drawer_q": 0.0,
+      "poured_ml": 0.0,
+      "reward": 1.1169,
+      "done": false,
+      "success": false,
+      "goal_distance_m": 0.0,
+      "safety_violations": 0
+    },
+    {
+      "step": 24,
+      "phase": "nav_safe_low",
+      "base_pos": [
+        -1.14,
+        0.0,
+        -0.353
+      ],
+      "base_yaw": -1.12,
+      "arm_q": [
+        -0.399,
+        -1.2517,
+        -0.9612,
+        -1.8215,
+        -0.437,
+        1.2791,
+        0.7854
+      ],
+      "ee_pos": [
+        -1.5704,
+        0.983,
+        -0.3866
+      ],
+      "gripper_width": 0.04,
+      "grasped_prop": null,
+      "grasped_joint": null,
+      "kettle_pos": [
+        -1.821,
+        0.9,
+        -0.793
+      ],
+      "toaster_pos": [
+        -1.821,
+        0.9,
+        -0.353
+      ],
+      "drawer_q": 0.0,
+      "poured_ml": 0.0,
+      "reward": 1.1339,
+      "done": false,
+      "success": false,
+      "goal_distance_m": 0.0,
+      "safety_violations": 0
+    },
+    {
+      "step": 25,
+      "phase": "approach_lever",
+      "base_pos": [
+        -1.14,
+        0.0,
+        -0.353
+      ],
+      "base_yaw": -1.1667,
+      "arm_q": [
+        -0.3649,
+        -1.2301,
+        -0.9956,
+        -1.7904,
+        -0.4562,
+        1.3324,
+        0.7854
+      ],
+      "ee_pos": [
+        -1.592,
+        0.9811,
+        -0.4013
+      ],
+      "gripper_width": 0.04,
+      "grasped_prop": null,
+      "grasped_joint": null,
+      "kettle_pos": [
+        -1.821,
+        0.9,
+        -0.793
+      ],
+      "toaster_pos": [
+        -1.821,
+        0.9,
+        -0.353
+      ],
+      "drawer_q": 0.0,
+      "poured_ml": 0.0,
+      "reward": 1.1523,
+      "done": false,
+      "success": false,
+      "goal_distance_m": 0.0,
+      "safety_violations": 0
+    },
+    {
+      "step": 26,
+      "phase": "approach_lever",
+      "base_pos": [
+        -1.14,
+        0.0,
+        -0.353
+      ],
+      "base_yaw": -1.2133,
+      "arm_q": [
+        -0.3273,
+        -1.2072,
+        -1.0285,
+        -1.7636,
+        -0.4728,
+        1.3857,
+        0.7854
+      ],
+      "ee_pos": [
+        -1.6117,
+        0.9791,
+        -0.4143
+      ],
+      "gripper_width": 0.04,
+      "grasped_prop": null,
+      "grasped_joint": null,
+      "kettle_pos": [
+        -1.821,
+        0.9,
+        -0.793
+      ],
+      "toaster_pos": [
+        -1.821,
+        0.9,
+        -0.353
+      ],
+      "drawer_q": 0.0,
+      "poured_ml": 0.0,
+      "reward": 1.168,
+      "done": false,
+      "success": false,
+      "goal_distance_m": 0.0,
+      "safety_violations": 0
+    },
+    {
+      "step": 27,
+      "phase": "approach_lever",
+      "base_pos": [
+        -1.14,
+        0.0,
+        -0.353
+      ],
+      "base_yaw": -1.26,
+      "arm_q": [
+        -0.286,
+        -1.1827,
+        -1.0598,
+        -1.7416,
+        -0.4866,
+        1.4391,
+        0.7854
+      ],
+      "ee_pos": [
+        -1.6296,
+        0.9772,
+        -0.4247
+      ],
+      "gripper_width": 0.04,
+      "grasped_prop": null,
+      "grasped_joint": null,
+      "kettle_pos": [
+        -1.821,
+        0.9,
+        -0.793
+      ],
+      "toaster_pos": [
+        -1.821,
+        0.9,
+        -0.353
+      ],
+      "drawer_q": 0.0,
+      "poured_ml": 0.0,
+      "reward": 1.1815,
+      "done": false,
+      "success": false,
+      "goal_distance_m": 0.0,
+      "safety_violations": 0
+    },
+    {
+      "step": 28,
+      "phase": "approach_lever",
+      "base_pos": [
+        -1.14,
+        0.0,
+        -0.353
+      ],
+      "base_yaw": -1.3067,
+      "arm_q": [
+        -0.2408,
+        -1.1561,
+        -1.0894,
+        -1.7244,
+        -0.4977,
+        1.4924,
+        0.7854
+      ],
+      "ee_pos": [
+        -1.6458,
+        0.9755,
+        -0.4318
+      ],
+      "gripper_width": 0.04,
+      "grasped_prop": null,
+      "grasped_joint": null,
+      "kettle_pos": [
+        -1.821,
+        0.9,
+        -0.793
+      ],
+      "toaster_pos": [
+        -1.821,
+        0.9,
+        -0.353
+      ],
+      "drawer_q": 0.0,
+      "poured_ml": 0.0,
+      "reward": 1.1936,
+      "done": false,
+      "success": false,
+      "goal_distance_m": 0.0,
+      "safety_violations": 0
+    },
+    {
+      "step": 29,
+      "phase": "approach_lever",
+      "base_pos": [
+        -1.14,
+        0.0,
+        -0.353
+      ],
+      "base_yaw": -1.3533,
+      "arm_q": [
+        -0.192,
+        -1.127,
+        -1.117,
+        -1.7126,
+        -0.5055,
+        1.5457,
+        0.7854
+      ],
+      "ee_pos": [
+        -1.6606,
+        0.9742,
+        -0.4347
+      ],
+      "gripper_width": 0.04,
+      "grasped_prop": null,
+      "grasped_joint": null,
+      "kettle_pos": [
+        -1.821,
+        0.9,
+        -0.793
+      ],
+      "toaster_pos": [
+        -1.821,
+        0.9,
+        -0.353
+      ],
+      "drawer_q": 0.0,
+      "poured_ml": 0.0,
+      "reward": 1.2053,
+      "done": false,
+      "success": false,
+      "goal_distance_m": 0.0,
+      "safety_violations": 0
+    },
+    {
+      "step": 30,
+      "phase": "approach_lever",
+      "base_pos": [
+        -1.14,
+        0.0,
+        -0.353
+      ],
+      "base_yaw": -1.4,
+      "arm_q": [
+        -0.1398,
+        -1.0945,
+        -1.1423,
+        -1.7068,
+        -0.5098,
+        1.5991,
+        0.7854
+      ],
+      "ee_pos": [
+        -1.6738,
+        0.9733,
+        -0.4327
+      ],
+      "gripper_width": 0.04,
+      "grasped_prop": null,
+      "grasped_joint": null,
+      "kettle_pos": [
+        -1.821,
+        0.9,
+        -0.793
+      ],
+      "toaster_pos": [
+        -1.821,
+        0.9,
+        -0.353
+      ],
+      "drawer_q": 0.0,
+      "poured_ml": 0.0,
+      "reward": 1.2172,
+      "done": false,
+      "success": false,
+      "goal_distance_m": 0.0,
+      "safety_violations": 0
+    },
+    {
+      "step": 31,
+      "phase": "approach_lever",
+      "base_pos": [
+        -1.14,
+        0.0,
+        -0.353
+      ],
+      "base_yaw": -1.4467,
+      "arm_q": [
+        -0.0865,
+        -1.0581,
+        -1.1645,
+        -1.7077,
+        -0.5099,
+        1.6514,
+        0.7854
+      ],
+      "ee_pos": [
+        -1.6848,
+        0.9729,
+        -0.426
+      ],
+      "gripper_width": 0.04,
+      "grasped_prop": null,
+      "grasped_joint": null,
+      "kettle_pos": [
+        -1.821,
+        0.9,
+        -0.793
+      ],
+      "toaster_pos": [
+        -1.821,
+        0.9,
+        -0.353
+      ],
+      "drawer_q": 0.0,
+      "poured_ml": 0.0,
+      "reward": 1.2292,
+      "done": false,
+      "success": false,
+      "goal_distance_m": 0.0,
+      "safety_violations": 0
+    },
+    {
+      "step": 32,
+      "phase": "approach_lever",
+      "base_pos": [
+        -1.14,
+        0.0,
+        -0.353
+      ],
+      "base_yaw": -1.4933,
+      "arm_q": [
+        -0.0331,
+        -1.0159,
+        -1.1835,
+        -1.7159,
+        -0.505,
+        1.7035,
+        0.7854
+      ],
+      "ee_pos": [
+        -1.6937,
+        0.9727,
+        -0.4143
+      ],
+      "gripper_width": 0.04,
+      "grasped_prop": null,
+      "grasped_joint": null,
+      "kettle_pos": [
+        -1.821,
+        0.9,
+        -0.793
+      ],
+      "toaster_pos": [
+        -1.821,
+        0.9,
+        -0.353
+      ],
+      "drawer_q": 0.0,
+      "poured_ml": 0.0,
+      "reward": 1.2411,
+      "done": false,
+      "success": false,
+      "goal_distance_m": 0.0,
+      "safety_violations": 0
+    },
+    {
+      "step": 33,
+      "phase": "approach_lever",
+      "base_pos": [
+        -1.14,
+        0.0,
+        -0.353
+      ],
+      "base_yaw": -1.54,
+      "arm_q": [
+        0.0174,
+        -0.9647,
+        -1.1989,
+        -1.7321,
+        -0.4936,
+        1.7569,
+        0.7854
+      ],
+      "ee_pos": [
+        -1.7001,
+        0.9726,
+        -0.3977
+      ],
+      "gripper_width": 0.04,
+      "grasped_prop": null,
+      "grasped_joint": null,
+      "kettle_pos": [
+        -1.821,
+        0.9,
+        -0.793
+      ],
+      "toaster_pos": [
+        -1.821,
+        0.9,
+        -0.353
+      ],
+      "drawer_q": 0.0,
+      "poured_ml": 0.0,
+      "reward": 1.252,
+      "done": false,
+      "success": false,
+      "goal_distance_m": 0.0,
+      "safety_violations": 0
+    },
+    {
+      "step": 34,
+      "phase": "approach_lever",
+      "base_pos": [
+        -1.14,
+        0.0,
+        -0.353
+      ],
+      "base_yaw": -1.5867,
+      "arm_q": [
+        0.0497,
+        -0.9113,
+        -1.2078,
+        -1.7525,
+        -0.4769,
+        1.8024,
+        0.7854
+      ],
+      "ee_pos": [
+        -1.7026,
+        0.9724,
+        -0.3872
+      ],
+      "gripper_width": 0.04,
+      "grasped_prop": null,
+      "grasped_joint": null,
+      "kettle_pos": [
+        -1.821,
+        0.9,
+        -0.793
+      ],
+      "toaster_pos": [
+        -1.821,
+        0.9,
+        -0.353
+      ],
+      "drawer_q": 0.0,
+      "poured_ml": 0.0,
+      "reward": 1.257,
+      "done": false,
+      "success": false,
+      "goal_distance_m": 0.0,
+      "safety_violations": 0
+    },
+    {
+      "step": 35,
+      "phase": "approach_lever",
+      "base_pos": [
+        -1.14,
+        0.0,
+        -0.353
+      ],
+      "base_yaw": -1.6333,
+      "arm_q": [
+        0.0676,
+        -0.858,
+        -1.2115,
+        -1.773,
+        -0.458,
+        1.8415,
+        0.7854
+      ],
+      "ee_pos": [
+        -1.7031,
+        0.9723,
+        -0.3832
+      ],
+      "gripper_width": 0.04,
+      "grasped_prop": null,
+      "grasped_joint": null,
+      "kettle_pos": [
+        -1.821,
+        0.9,
+        -0.793
+      ],
+      "toaster_pos": [
+        -1.821,
+        0.9,
+        -0.353
+      ],
+      "drawer_q": 0.0,
+      "poured_ml": 0.0,
+      "reward": 1.2584,
+      "done": false,
+      "success": false,
+      "goal_distance_m": 0.0,
+      "safety_violations": 0
+    },
+    {
+      "step": 36,
+      "phase": "approach_lever",
+      "base_pos": [
+        -1.14,
+        0.0,
+        -0.353
+      ],
+      "base_yaw": -1.68,
+      "arm_q": [
+        0.0789,
+        -0.8047,
+        -1.2113,
+        -1.7922,
+        -0.4389,
+        1.877,
+        0.7854
+      ],
+      "ee_pos": [
+        -1.7032,
+        0.9723,
+        -0.3824
+      ],
+      "gripper_width": 0.04,
+      "grasped_prop": null,
+      "grasped_joint": null,
+      "kettle_pos": [
+        -1.821,
+        0.9,
+        -0.793
+      ],
+      "toaster_pos": [
+        -1.821,
+        0.9,
+        -0.353
+      ],
+      "drawer_q": 0.0,
+      "poured_ml": 0.0,
+      "reward": 1.2587,
+      "done": false,
+      "success": false,
+      "goal_distance_m": 0.0,
+      "safety_violations": 0
+    },
+    {
+      "step": 37,
+      "phase": "approach_lever",
+      "base_pos": [
+        -1.14,
+        0.0,
+        -0.353
+      ],
+      "base_yaw": -1.7267,
+      "arm_q": [
+        0.0869,
+        -0.7513,
+        -1.2074,
+        -1.81,
+        -0.4206,
+        1.9098,
+        0.7854
+      ],
+      "ee_pos": [
+        -1.7031,
+        0.9723,
+        -0.3828
+      ],
+      "gripper_width": 0.04,
+      "grasped_prop": null,
+      "grasped_joint": null,
+      "kettle_pos": [
+        -1.821,
+        0.9,
+        -0.793
+      ],
+      "toaster_pos": [
+        -1.821,
+        0.9,
+        -0.353
+      ],
+      "drawer_q": 0.0,
+      "poured_ml": 0.0,
+      "reward": 1.2585,
+      "done": false,
+      "success": false,
+      "goal_distance_m": 0.0,
+      "safety_violations": 0
+    },
+    {
+      "step": 38,
+      "phase": "approach_lever",
+      "base_pos": [
+        -1.14,
+        0.0,
+        -0.353
+      ],
+      "base_yaw": -1.7733,
+      "arm_q": [
+        0.0923,
+        -0.698,
+        -1.1996,
+        -1.8262,
+        -0.403,
+        1.9401,
+        0.7854
+      ],
+      "ee_pos": [
+        -1.703,
+        0.9723,
+        -0.3838
+      ],
+      "gripper_width": 0.04,
+      "grasped_prop": null,
+      "grasped_joint": null,
+      "kettle_pos": [
+        -1.821,
+        0.9,
+        -0.793
+      ],
+      "toaster_pos": [
+        -1.821,
+        0.9,
+        -0.353
+      ],
+      "drawer_q": 0.0,
+      "poured_ml": 0.0,
+      "reward": 1.2582,
+      "done": false,
+      "success": false,
+      "goal_distance_m": 0.0,
+      "safety_violations": 0
+    },
+    {
+      "step": 39,
+      "phase": "approach_lever",
+      "base_pos": [
+        -1.14,
+        0.0,
+        -0.353
+      ],
+      "base_yaw": -1.82,
+      "arm_q": [
+        0.0947,
+        -0.6447,
+        -1.1875,
+        -1.8409,
+        -0.386,
+        1.9676,
+        0.7854
+      ],
+      "ee_pos": [
+        -1.7028,
+        0.9724,
+        -0.3851
+      ],
+      "gripper_width": 0.04,
+      "grasped_prop": null,
+      "grasped_joint": null,
+      "kettle_pos": [
+        -1.821,
+        0.9,
+        -0.793
+      ],
+      "toaster_pos": [
+        -1.821,
+        0.9,
+        -0.353
+      ],
+      "drawer_q": 0.0,
+      "poured_ml": 0.0,
+      "reward": 1.2578,
+      "done": false,
+      "success": false,
+      "goal_distance_m": 0.0,
+      "safety_violations": 0
+    },
+    {
+      "step": 40,
+      "phase": "approach_lever",
+      "base_pos": [
+        -1.14,
+        0.0,
+        -0.353
+      ],
+      "base_yaw": -1.8667,
+      "arm_q": [
+        0.0939,
+        -0.5913,
+        -1.1704,
+        -1.8538,
+        -0.3695,
+        1.9922,
+        0.7854
+      ],
+      "ee_pos": [
+        -1.7027,
+        0.9724,
+        -0.3866
+      ],
+      "gripper_width": 0.04,
+      "grasped_prop": null,
+      "grasped_joint": null,
+      "kettle_pos": [
+        -1.821,
+        0.9,
+        -0.793
+      ],
+      "toaster_pos": [
+        -1.821,
+        0.9,
+        -0.353
+      ],
+      "drawer_q": 0.0,
+      "poured_ml": 0.0,
+      "reward": 1.2573,
+      "done": false,
+      "success": false,
+      "goal_distance_m": 0.0,
+      "safety_violations": 0
+    },
+    {
+      "step": 41,
+      "phase": "approach_lever",
+      "base_pos": [
+        -1.14,
+        0.0,
+        -0.353
+      ],
+      "base_yaw": -1.9133,
+      "arm_q": [
+        0.089,
+        -0.538,
+        -1.1476,
+        -1.8648,
+        -0.3531,
+        2.0136,
+        0.7854
+      ],
+      "ee_pos": [
+        -1.7026,
+        0.9725,
+        -0.388
+      ],
+      "gripper_width": 0.016,
+      "grasped_prop": null,
+      "grasped_joint": null,
+      "kettle_pos": [
+        -1.821,
+        0.9,
+        -0.793
+      ],
+      "toaster_pos": [
+        -1.821,
+        0.9,
+        -0.353
+      ],
+      "drawer_q": 0.0,
+      "poured_ml": 0.0,
+      "reward": 1.2568,
+      "done": false,
+      "success": false,
+      "goal_distance_m": 0.0,
+      "safety_violations": 0
+    },
+    {
+      "step": 42,
+      "phase": "approach_lever",
+      "base_pos": [
+        -1.14,
+        0.0,
+        -0.353
+      ],
+      "base_yaw": -1.96,
+      "arm_q": [
+        0.0794,
+        -0.4847,
+        -1.1179,
+        -1.8737,
+        -0.3362,
+        2.0315,
+        0.7854
+      ],
+      "ee_pos": [
+        -1.7025,
+        0.9726,
+        -0.3888
+      ],
+      "gripper_width": 0.016,
+      "grasped_prop": null,
+      "grasped_joint": null,
+      "kettle_pos": [
+        -1.821,
+        0.9,
+        -0.793
+      ],
+      "toaster_pos": [
+        -1.821,
+        0.9,
+        -0.353
+      ],
+      "drawer_q": 0.0,
+      "poured_ml": 0.0,
+      "reward": 1.2565,
+      "done": false,
+      "success": false,
+      "goal_distance_m": 0.0,
+      "safety_violations": 0
+    },
+    {
+      "step": 43,
+      "phase": "approach_lever",
+      "base_pos": [
+        -1.14,
+        0.0,
+        -0.353
+      ],
+      "base_yaw": -2.0067,
+      "arm_q": [
+        0.0641,
+        -0.4313,
+        -1.0794,
+        -1.8802,
+        -0.3182,
+        2.0455,
+        0.7854
+      ],
+      "ee_pos": [
+        -1.7026,
+        0.9726,
+        -0.3885
+      ],
+      "gripper_width": 0.016,
+      "grasped_prop": null,
+      "grasped_joint": null,
+      "kettle_pos": [
+        -1.821,
+        0.9,
+        -0.793
+      ],
+      "toaster_pos": [
+        -1.821,
+        0.9,
+        -0.353
+      ],
+      "drawer_q": 0.0,
+      "poured_ml": 0.0,
+      "reward": 1.2566,
+      "done": false,
+      "success": false,
+      "goal_distance_m": 0.0,
+      "safety_violations": 0
+    },
+    {
+      "step": 44,
+      "phase": "approach_lever",
+      "base_pos": [
+        -1.14,
+        0.0,
+        -0.353
+      ],
+      "base_yaw": -2.0533,
+      "arm_q": [
+        0.0418,
+        -0.378,
+        -1.0297,
+        -1.8839,
+        -0.298,
+        2.055,
+        0.7854
+      ],
+      "ee_pos": [
+        -1.7028,
+        0.9724,
+        -0.3861
+      ],
+      "gripper_width": 0.016,
+      "grasped_prop": "black_toaster",
+      "grasped_joint": null,
+      "kettle_pos": [
+        -1.821,
+        0.9,
+        -0.793
+      ],
+      "toaster_pos": [
+        -1.82202,
+        0.89856,
+        -0.35617
+      ],
+      "drawer_q": 0.0,
+      "poured_ml": 0.0,
+      "reward": 6.4,
+      "done": true,
+      "success": true,
+      "goal_distance_m": 0.00363,
+      "safety_violations": 0
+    }
+  ]
+}

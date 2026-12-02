@@ -1,0 +1,1051 @@
+{
+  "run_dir": "track1_simready_scene\\runs\\v6_omni_simready",
+  "runtime_s": 2.832,
+  "verifier_physics_runtime_s": 2.832,
+  "sim_env_moderngl_runtime_s": 7.1304,
+  "total_runtime_s": 15.1295,
+  "runtime_budget_5s_pass": true,
+  "timings_s": {
+    "level_a": 0.1135,
+    "b1_drop": 1.1016,
+    "b2_sweep": 0.2748,
+    "b3_grasp": 0.1228,
+    "roc": 0.2892,
+    "usd_mesh": 0.9302,
+    "verifier_physics_subtotal": 2.832,
+    "sim_env_moderngl": 7.1304,
+    "compliance": 5.1653
+  },
+  "r1_simready_pass": true,
+  "r2_asset_physics_pass": true,
+  "simready_pass": true,
+  "level_a_static": {
+    "pass": true,
+    "checks": {
+      "required_files_present": true,
+      "asset_hash_verified": true,
+      "openusd_schemas": {
+        "usda_header": true,
+        "meters_per_unit": true,
+        "up_axis": true,
+        "physics_scene": true,
+        "rigid_body_api": true,
+        "mass_api": true,
+        "collision_api": true,
+        "material_api": true,
+        "articulation_root_api": true,
+        "revolute_joint": true,
+        "prismatic_joint": true,
+        "drive_api": true,
+        "semantic_class": true,
+        "nonvisual_lidar": true,
+        "visual_collision_split": true
+      },
+      "usd_zero_nonuniform_body_scale": true,
+      "mjcf_well_formed": true,
+      "mjcf_counts": {
+        "free_rigid_props": 15,
+        "articulated_links": 12,
+        "actuators": 12,
+        "total_collision_geoms": 105,
+        "total_visual_geoms": 84
+      },
+      "inertia_positive_definite": true,
+      "visual_collision_geom_separation": true,
+      "joint_tree_and_actuators_valid": true,
+      "apertures": [
+        {
+          "aperture_id": "burgundy_vase:mouth_cavity",
+          "asset_id": "burgundy_vase",
+          "purpose": "hollow_vase_mouth_and_floral_stem_cavity",
+          "occlusion_ratio": 0.0,
+          "blocking_geoms": [],
+          "preserved": true
+        },
+        {
+          "aperture_id": "black_kettle:handle_aperture",
+          "asset_id": "black_kettle",
+          "purpose": "parallel_jaw_finger_pass_through_kettle_handle_hole",
+          "occlusion_ratio": 0.0,
+          "blocking_geoms": [],
+          "preserved": true
+        }
+      ],
+      "all_apertures_preserved": true,
+      "annotations_completeness": {
+        "grasp_affordances": 30,
+        "allowed_grasp_zones": 2,
+        "forbidden_contact_zones": 2,
+        "articulation_trajectories": 12,
+        "pass": true
+      }
+    },
+    "issues": []
+  },
+  "level_b_dynamic": {
+    "pass": true,
+    "b1_gravity_drop": {
+      "pass": true,
+      "steps": 240,
+      "hz": 120,
+      "drop_height_m": 0.05,
+      "perturbation_deg": 1.8,
+      "passed_count": 15,
+      "total_count": 15,
+      "props": [
+        {
+          "prop_id": "chair_front_head",
+          "mass_kg": 5.4,
+          "expected_support_z_m": 0.0,
+          "initial_min_z_m": 0.0,
+          "initial_gap_mm": 0.0,
+          "final_min_z_m": -0.0,
+          "tunnel_depth_mm": 0.05,
+          "max_contact_penetration_mm": 1.77,
+          "final_vz_mps": 1e-05,
+          "final_tilt_deg": 0.0,
+          "com_in_support_polygon": true,
+          "tipped_over": false,
+          "pass": true
+        },
+        {
+          "prop_id": "chair_back_head",
+          "mass_kg": 5.4,
+          "expected_support_z_m": 0.0,
+          "initial_min_z_m": 0.0,
+          "initial_gap_mm": 0.0,
+          "final_min_z_m": -0.0,
+          "tunnel_depth_mm": 0.04,
+          "max_contact_penetration_mm": 1.61,
+          "final_vz_mps": 1e-05,
+          "final_tilt_deg": 0.0,
+          "com_in_support_polygon": true,
+          "tipped_over": false,
+          "pass": true
+        },
+        {
+          "prop_id": "chair_left_front",
+          "mass_kg": 5.4,
+          "expected_support_z_m": 0.0,
+          "initial_min_z_m": 0.0,
+          "initial_gap_mm": 0.0,
+          "final_min_z_m": -0.0002,
+          "tunnel_depth_mm": 0.19,
+          "max_contact_penetration_mm": 3.01,
+          "final_vz_mps": 0.00045,
+          "final_tilt_deg": 0.03,
+          "com_in_support_polygon": true,
+          "tipped_over": false,
+          "pass": true
+        },
+        {
+          "prop_id": "chair_left_back",
+          "mass_kg": 5.4,
+          "expected_support_z_m": 0.0,
+          "initial_min_z_m": 0.0,
+          "initial_gap_mm": 0.0,
+          "final_min_z_m": -0.0002,
+          "tunnel_depth_mm": 0.2,
+          "max_contact_penetration_mm": 3.24,
+          "final_vz_mps": 0.00051,
+          "final_tilt_deg": 0.02,
+          "com_in_support_polygon": true,
+          "tipped_over": false,
+          "pass": true
+        },
+        {
+          "prop_id": "chair_right_front",
+          "mass_kg": 5.4,
+          "expected_support_z_m": 0.0,
+          "initial_min_z_m": 0.0,
+          "initial_gap_mm": 0.0,
+          "final_min_z_m": -0.0002,
+          "tunnel_depth_mm": 0.17,
+          "max_contact_penetration_mm": 2.99,
+          "final_vz_mps": 0.00015,
+          "final_tilt_deg": 0.02,
+          "com_in_support_polygon": true,
+          "tipped_over": false,
+          "pass": true
+        },
+        {
+          "prop_id": "chair_right_back",
+          "mass_kg": 5.4,
+          "expected_support_z_m": 0.0,
+          "initial_min_z_m": 0.0,
+          "initial_gap_mm": 0.0,
+          "final_min_z_m": -0.0002,
+          "tunnel_depth_mm": 0.21,
+          "max_contact_penetration_mm": 3.23,
+          "final_vz_mps": 0.00037,
+          "final_tilt_deg": 0.02,
+          "com_in_support_polygon": true,
+          "tipped_over": false,
+          "pass": true
+        },
+        {
+          "prop_id": "folded_throw_blanket",
+          "mass_kg": 0.85,
+          "expected_support_z_m": 0.43,
+          "initial_min_z_m": 0.43,
+          "initial_gap_mm": 0.0,
+          "final_min_z_m": 0.4298,
+          "tunnel_depth_mm": 0.16,
+          "max_contact_penetration_mm": 5.72,
+          "final_vz_mps": 9e-05,
+          "final_tilt_deg": 0.02,
+          "com_in_support_polygon": true,
+          "tipped_over": false,
+          "pass": true
+        },
+        {
+          "prop_id": "sofa_cushion_dark",
+          "mass_kg": 0.72,
+          "expected_support_z_m": 0.43,
+          "initial_min_z_m": 0.43,
+          "initial_gap_mm": 0.0,
+          "final_min_z_m": 0.4298,
+          "tunnel_depth_mm": 0.18,
+          "max_contact_penetration_mm": 5.58,
+          "final_vz_mps": 0.00014,
+          "final_tilt_deg": 0.02,
+          "com_in_support_polygon": true,
+          "tipped_over": false,
+          "pass": true
+        },
+        {
+          "prop_id": "woven_placemat",
+          "mass_kg": 0.24,
+          "expected_support_z_m": 0.75,
+          "initial_min_z_m": 0.75,
+          "initial_gap_mm": 0.0,
+          "final_min_z_m": 0.7498,
+          "tunnel_depth_mm": 0.17,
+          "max_contact_penetration_mm": 0.88,
+          "final_vz_mps": 0.00023,
+          "final_tilt_deg": 0.0,
+          "com_in_support_polygon": true,
+          "tipped_over": false,
+          "pass": true
+        },
+        {
+          "prop_id": "burgundy_vase",
+          "mass_kg": 1.38,
+          "expected_support_z_m": 0.762,
+          "initial_min_z_m": 0.762,
+          "initial_gap_mm": 0.0,
+          "final_min_z_m": 0.7617,
+          "tunnel_depth_mm": 0.32,
+          "max_contact_penetration_mm": 4.77,
+          "final_vz_mps": 0.00013,
+          "final_tilt_deg": 0.03,
+          "com_in_support_polygon": true,
+          "tipped_over": false,
+          "pass": true
+        },
+        {
+          "prop_id": "black_toaster",
+          "mass_kg": 1.48,
+          "expected_support_z_m": 0.9,
+          "initial_min_z_m": 0.9,
+          "initial_gap_mm": 0.0,
+          "final_min_z_m": 0.8998,
+          "tunnel_depth_mm": 0.17,
+          "max_contact_penetration_mm": 4.75,
+          "final_vz_mps": 0.0001,
+          "final_tilt_deg": 0.02,
+          "com_in_support_polygon": true,
+          "tipped_over": false,
+          "pass": true
+        },
+        {
+          "prop_id": "black_kettle",
+          "mass_kg": 1.15,
+          "expected_support_z_m": 0.9,
+          "initial_min_z_m": 0.9,
+          "initial_gap_mm": 0.0,
+          "final_min_z_m": 0.8998,
+          "tunnel_depth_mm": 0.17,
+          "max_contact_penetration_mm": 4.54,
+          "final_vz_mps": 0.00031,
+          "final_tilt_deg": 0.04,
+          "com_in_support_polygon": true,
+          "tipped_over": false,
+          "pass": true
+        },
+        {
+          "prop_id": "glass_candy_jar",
+          "mass_kg": 0.62,
+          "expected_support_z_m": 0.9,
+          "initial_min_z_m": 0.9,
+          "initial_gap_mm": 0.0,
+          "final_min_z_m": 0.8998,
+          "tunnel_depth_mm": 0.16,
+          "max_contact_penetration_mm": 3.79,
+          "final_vz_mps": 0.00026,
+          "final_tilt_deg": 0.02,
+          "com_in_support_polygon": true,
+          "tipped_over": false,
+          "pass": true
+        },
+        {
+          "prop_id": "succulent_pot_L",
+          "mass_kg": 0.24,
+          "expected_support_z_m": 1.279,
+          "initial_min_z_m": 1.279,
+          "initial_gap_mm": 0.0,
+          "final_min_z_m": 1.2788,
+          "tunnel_depth_mm": 0.16,
+          "max_contact_penetration_mm": 3.29,
+          "final_vz_mps": 0.00014,
+          "final_tilt_deg": 0.01,
+          "com_in_support_polygon": true,
+          "tipped_over": false,
+          "pass": true
+        },
+        {
+          "prop_id": "succulent_pot_R",
+          "mass_kg": 0.24,
+          "expected_support_z_m": 1.279,
+          "initial_min_z_m": 1.279,
+          "initial_gap_mm": 0.0,
+          "final_min_z_m": 1.2788,
+          "tunnel_depth_mm": 0.16,
+          "max_contact_penetration_mm": 3.29,
+          "final_vz_mps": 0.00014,
+          "final_tilt_deg": 0.01,
+          "com_in_support_polygon": true,
+          "tipped_over": false,
+          "pass": true
+        }
+      ]
+    },
+    "b2_articulation_sweep": {
+      "pass": true,
+      "passed_count": 12,
+      "total_count": 12,
+      "joints": [
+        {
+          "link_id": "fridge_door_upper",
+          "joint_name": "j_fridge_door_upper",
+          "joint_type": "hinge",
+          "range": [
+            0.0,
+            1.45
+          ],
+          "reached_q": 1.45,
+          "achieved_fraction": 1.0,
+          "jammed": false,
+          "jam_obstacle": "",
+          "jam_penetration_mm": 0.0,
+          "pass": true
+        },
+        {
+          "link_id": "glass_cabinet_door_L",
+          "joint_name": "j_glass_cabinet_door_L",
+          "joint_type": "hinge",
+          "range": [
+            0.0,
+            1.48
+          ],
+          "reached_q": 1.48,
+          "achieved_fraction": 1.0,
+          "jammed": false,
+          "jam_obstacle": "",
+          "jam_penetration_mm": 0.0,
+          "pass": true
+        },
+        {
+          "link_id": "glass_cabinet_door_R",
+          "joint_name": "j_glass_cabinet_door_R",
+          "joint_type": "hinge",
+          "range": [
+            0.0,
+            1.48
+          ],
+          "reached_q": 1.48,
+          "achieved_fraction": 1.0,
+          "jammed": false,
+          "jam_obstacle": "",
+          "jam_penetration_mm": 0.0,
+          "pass": true
+        },
+        {
+          "link_id": "under_sink_door_L",
+          "joint_name": "j_under_sink_door_L",
+          "joint_type": "hinge",
+          "range": [
+            0.0,
+            1.5
+          ],
+          "reached_q": 1.5,
+          "achieved_fraction": 1.0,
+          "jammed": false,
+          "jam_obstacle": "",
+          "jam_penetration_mm": 0.0,
+          "pass": true
+        },
+        {
+          "link_id": "kitchen_drawer_upper",
+          "joint_name": "j_kitchen_drawer_upper",
+          "joint_type": "slide",
+          "range": [
+            0.0,
+            0.36
+          ],
+          "reached_q": 0.36,
+          "achieved_fraction": 1.0,
+          "jammed": false,
+          "jam_obstacle": "",
+          "jam_penetration_mm": 0.0,
+          "pass": true
+        },
+        {
+          "link_id": "kitchen_drawer_lower",
+          "joint_name": "j_kitchen_drawer_lower",
+          "joint_type": "slide",
+          "range": [
+            0.0,
+            0.36
+          ],
+          "reached_q": 0.36,
+          "achieved_fraction": 1.0,
+          "jammed": false,
+          "jam_obstacle": "",
+          "jam_penetration_mm": 0.0,
+          "pass": true
+        },
+        {
+          "link_id": "oven_door",
+          "joint_name": "j_oven_door",
+          "joint_type": "hinge",
+          "range": [
+            0.0,
+            1.42
+          ],
+          "reached_q": 1.42,
+          "achieved_fraction": 1.0,
+          "jammed": false,
+          "jam_obstacle": "",
+          "jam_penetration_mm": 0.0,
+          "pass": true
+        },
+        {
+          "link_id": "faucet_lever",
+          "joint_name": "j_faucet_lever",
+          "joint_type": "hinge",
+          "range": [
+            0.0,
+            0.95
+          ],
+          "reached_q": 0.9495,
+          "achieved_fraction": 0.9994,
+          "jammed": false,
+          "jam_obstacle": "",
+          "jam_penetration_mm": 0.0,
+          "pass": true
+        },
+        {
+          "link_id": "trash_bin_lid",
+          "joint_name": "j_trash_bin_lid",
+          "joint_type": "hinge",
+          "range": [
+            0.0,
+            1.38
+          ],
+          "reached_q": 1.3798,
+          "achieved_fraction": 0.9998,
+          "jammed": false,
+          "jam_obstacle": "",
+          "jam_penetration_mm": 0.0,
+          "pass": true
+        },
+        {
+          "link_id": "window_sash",
+          "joint_name": "j_window_sash",
+          "joint_type": "hinge",
+          "range": [
+            0.0,
+            1.15
+          ],
+          "reached_q": 1.15,
+          "achieved_fraction": 1.0,
+          "jammed": false,
+          "jam_obstacle": "",
+          "jam_penetration_mm": 0.0,
+          "pass": true
+        },
+        {
+          "link_id": "roller_shutter",
+          "joint_name": "j_roller_shutter",
+          "joint_type": "slide",
+          "range": [
+            0.0,
+            0.34
+          ],
+          "reached_q": 0.34,
+          "achieved_fraction": 1.0,
+          "jammed": false,
+          "jam_obstacle": "",
+          "jam_penetration_mm": 0.0,
+          "pass": true
+        },
+        {
+          "link_id": "ac_louver",
+          "joint_name": "j_ac_louver",
+          "joint_type": "hinge",
+          "range": [
+            0.0,
+            1.12
+          ],
+          "reached_q": 1.1195,
+          "achieved_fraction": 0.9995,
+          "jammed": false,
+          "jam_obstacle": "",
+          "jam_penetration_mm": 0.0,
+          "pass": true
+        }
+      ]
+    },
+    "b3_gripper_affordance": {
+      "pass": true,
+      "passed_count": 30,
+      "total_count": 30,
+      "adversarial_forbidden_probes": 48,
+      "adversarial_forbidden_rejected": 48,
+      "forbidden_zone_rejection_rate": 1.0,
+      "grasps": [
+        {
+          "grasp_id": "fridge_door_upper:fridge_pull",
+          "grasp_type": "pull_handle",
+          "approach_clear": true,
+          "approach_blocker": "",
+          "antipodal_contact": true,
+          "friction_mu": 0.5,
+          "force_closure": true,
+          "forbidden_zone_hit": "",
+          "pass": true
+        },
+        {
+          "grasp_id": "glass_cabinet_door_L:glass_L_pull",
+          "grasp_type": "pull_handle",
+          "approach_clear": true,
+          "approach_blocker": "",
+          "antipodal_contact": true,
+          "friction_mu": 0.48,
+          "force_closure": true,
+          "forbidden_zone_hit": "",
+          "pass": true
+        },
+        {
+          "grasp_id": "glass_cabinet_door_R:glass_R_pull",
+          "grasp_type": "pull_handle",
+          "approach_clear": true,
+          "approach_blocker": "",
+          "antipodal_contact": true,
+          "friction_mu": 0.48,
+          "force_closure": true,
+          "forbidden_zone_hit": "",
+          "pass": true
+        },
+        {
+          "grasp_id": "under_sink_door_L:sink_door_grasp",
+          "grasp_type": "pull_handle",
+          "approach_clear": true,
+          "approach_blocker": "",
+          "antipodal_contact": true,
+          "friction_mu": 0.5,
+          "force_closure": true,
+          "forbidden_zone_hit": "",
+          "pass": true
+        },
+        {
+          "grasp_id": "kitchen_drawer_upper:drawer_u_grasp",
+          "grasp_type": "pull_handle",
+          "approach_clear": true,
+          "approach_blocker": "",
+          "antipodal_contact": true,
+          "friction_mu": 0.493,
+          "force_closure": true,
+          "forbidden_zone_hit": "",
+          "pass": true
+        },
+        {
+          "grasp_id": "kitchen_drawer_lower:drawer_l_grasp",
+          "grasp_type": "pull_handle",
+          "approach_clear": true,
+          "approach_blocker": "",
+          "antipodal_contact": true,
+          "friction_mu": 0.493,
+          "force_closure": true,
+          "forbidden_zone_hit": "",
+          "pass": true
+        },
+        {
+          "grasp_id": "oven_door:oven_handle_grasp",
+          "grasp_type": "pull_handle",
+          "approach_clear": true,
+          "approach_blocker": "",
+          "antipodal_contact": true,
+          "friction_mu": 0.48,
+          "force_closure": true,
+          "forbidden_zone_hit": "",
+          "pass": true
+        },
+        {
+          "grasp_id": "faucet_lever:faucet_lever_grasp",
+          "grasp_type": "power_lever",
+          "approach_clear": true,
+          "approach_blocker": "",
+          "antipodal_contact": true,
+          "friction_mu": 0.52,
+          "force_closure": true,
+          "forbidden_zone_hit": "",
+          "pass": true
+        },
+        {
+          "grasp_id": "trash_bin_lid:lid_tab_grasp",
+          "grasp_type": "pinch_knob",
+          "approach_clear": true,
+          "approach_blocker": "",
+          "antipodal_contact": true,
+          "friction_mu": 0.62,
+          "force_closure": true,
+          "forbidden_zone_hit": "",
+          "pass": true
+        },
+        {
+          "grasp_id": "window_sash:sash_handle_grasp",
+          "grasp_type": "pull_handle",
+          "approach_clear": true,
+          "approach_blocker": "",
+          "antipodal_contact": true,
+          "friction_mu": 0.52,
+          "force_closure": true,
+          "forbidden_zone_hit": "",
+          "pass": true
+        },
+        {
+          "grasp_id": "ac_louver:louver_edge_grasp",
+          "grasp_type": "pinch_knob",
+          "approach_clear": true,
+          "approach_blocker": "",
+          "antipodal_contact": true,
+          "friction_mu": 0.48,
+          "force_closure": true,
+          "forbidden_zone_hit": "",
+          "pass": true
+        },
+        {
+          "grasp_id": "chair_front_head:backrest_top_grasp",
+          "grasp_type": "antipodal_rim",
+          "approach_clear": true,
+          "approach_blocker": "",
+          "antipodal_contact": true,
+          "friction_mu": 0.67,
+          "force_closure": true,
+          "forbidden_zone_hit": "",
+          "pass": true
+        },
+        {
+          "grasp_id": "chair_back_head:backrest_top_grasp",
+          "grasp_type": "antipodal_rim",
+          "approach_clear": true,
+          "approach_blocker": "",
+          "antipodal_contact": true,
+          "friction_mu": 0.67,
+          "force_closure": true,
+          "forbidden_zone_hit": "",
+          "pass": true
+        },
+        {
+          "grasp_id": "chair_left_front:backrest_top_grasp",
+          "grasp_type": "antipodal_rim",
+          "approach_clear": true,
+          "approach_blocker": "",
+          "antipodal_contact": true,
+          "friction_mu": 0.67,
+          "force_closure": true,
+          "forbidden_zone_hit": "",
+          "pass": true
+        },
+        {
+          "grasp_id": "chair_left_back:backrest_top_grasp",
+          "grasp_type": "antipodal_rim",
+          "approach_clear": true,
+          "approach_blocker": "",
+          "antipodal_contact": true,
+          "friction_mu": 0.67,
+          "force_closure": true,
+          "forbidden_zone_hit": "",
+          "pass": true
+        },
+        {
+          "grasp_id": "chair_right_front:backrest_top_grasp",
+          "grasp_type": "antipodal_rim",
+          "approach_clear": true,
+          "approach_blocker": "",
+          "antipodal_contact": true,
+          "friction_mu": 0.67,
+          "force_closure": true,
+          "forbidden_zone_hit": "",
+          "pass": true
+        },
+        {
+          "grasp_id": "chair_right_back:backrest_top_grasp",
+          "grasp_type": "antipodal_rim",
+          "approach_clear": true,
+          "approach_blocker": "",
+          "antipodal_contact": true,
+          "friction_mu": 0.67,
+          "force_closure": true,
+          "forbidden_zone_hit": "",
+          "pass": true
+        },
+        {
+          "grasp_id": "woven_placemat:placemat_rim_grasp",
+          "grasp_type": "antipodal_rim",
+          "approach_clear": true,
+          "approach_blocker": "",
+          "antipodal_contact": true,
+          "friction_mu": 0.84,
+          "force_closure": true,
+          "forbidden_zone_hit": "",
+          "pass": true
+        },
+        {
+          "grasp_id": "burgundy_vase:rim_front_grasp",
+          "grasp_type": "antipodal_rim",
+          "approach_clear": true,
+          "approach_blocker": "",
+          "antipodal_contact": true,
+          "friction_mu": 0.48,
+          "force_closure": true,
+          "forbidden_zone_hit": "",
+          "pass": true
+        },
+        {
+          "grasp_id": "burgundy_vase:rim_left_grasp",
+          "grasp_type": "antipodal_rim",
+          "approach_clear": true,
+          "approach_blocker": "",
+          "antipodal_contact": true,
+          "friction_mu": 0.48,
+          "force_closure": true,
+          "forbidden_zone_hit": "",
+          "pass": true
+        },
+        {
+          "grasp_id": "black_toaster:body_front_grasp",
+          "grasp_type": "antipodal_body",
+          "approach_clear": true,
+          "approach_blocker": "",
+          "antipodal_contact": true,
+          "friction_mu": 0.62,
+          "force_closure": true,
+          "forbidden_zone_hit": "",
+          "pass": true
+        },
+        {
+          "grasp_id": "black_toaster:lever_pinch_grasp",
+          "grasp_type": "pinch_knob",
+          "approach_clear": true,
+          "approach_blocker": "",
+          "antipodal_contact": true,
+          "friction_mu": 0.62,
+          "force_closure": true,
+          "forbidden_zone_hit": "",
+          "pass": true
+        },
+        {
+          "grasp_id": "black_kettle:handle_antipodal",
+          "grasp_type": "antipodal_handle",
+          "approach_clear": true,
+          "approach_blocker": "",
+          "antipodal_contact": true,
+          "friction_mu": 0.62,
+          "force_closure": true,
+          "forbidden_zone_hit": "",
+          "pass": true
+        },
+        {
+          "grasp_id": "black_kettle:lid_knob_pinch",
+          "grasp_type": "pinch_knob",
+          "approach_clear": true,
+          "approach_blocker": "",
+          "antipodal_contact": true,
+          "friction_mu": 0.62,
+          "force_closure": true,
+          "forbidden_zone_hit": "",
+          "pass": true
+        },
+        {
+          "grasp_id": "glass_candy_jar:jar_body_grasp",
+          "grasp_type": "antipodal_body",
+          "approach_clear": true,
+          "approach_blocker": "",
+          "antipodal_contact": true,
+          "friction_mu": 0.44,
+          "force_closure": true,
+          "forbidden_zone_hit": "",
+          "pass": true
+        },
+        {
+          "grasp_id": "glass_candy_jar:jar_lid_pinch",
+          "grasp_type": "pinch_knob",
+          "approach_clear": true,
+          "approach_blocker": "",
+          "antipodal_contact": true,
+          "friction_mu": 0.44,
+          "force_closure": true,
+          "forbidden_zone_hit": "",
+          "pass": true
+        },
+        {
+          "grasp_id": "succulent_pot_L:pot_L_grasp",
+          "grasp_type": "antipodal_body",
+          "approach_clear": true,
+          "approach_blocker": "",
+          "antipodal_contact": true,
+          "friction_mu": 0.56,
+          "force_closure": true,
+          "forbidden_zone_hit": "",
+          "pass": true
+        },
+        {
+          "grasp_id": "succulent_pot_R:pot_R_grasp",
+          "grasp_type": "antipodal_body",
+          "approach_clear": true,
+          "approach_blocker": "",
+          "antipodal_contact": true,
+          "friction_mu": 0.56,
+          "force_closure": true,
+          "forbidden_zone_hit": "",
+          "pass": true
+        },
+        {
+          "grasp_id": "folded_throw_blanket:blanket_top_grasp",
+          "grasp_type": "antipodal_body",
+          "approach_clear": true,
+          "approach_blocker": "",
+          "antipodal_contact": true,
+          "friction_mu": 0.86,
+          "force_closure": true,
+          "forbidden_zone_hit": "",
+          "pass": true
+        },
+        {
+          "grasp_id": "sofa_cushion_dark:cushion_top_grasp",
+          "grasp_type": "antipodal_body",
+          "approach_clear": true,
+          "approach_blocker": "",
+          "antipodal_contact": true,
+          "friction_mu": 0.82,
+          "force_closure": true,
+          "forbidden_zone_hit": "",
+          "pass": true
+        }
+      ]
+    }
+  },
+  "roc_audit": {
+    "pass": true,
+    "leaf_voxels": 571674,
+    "roc_tokens": 863720,
+    "voxel_size_mm": 3.9062,
+    "octree_depth": 11,
+    "lossless_roundtrip": true,
+    "all_apertures_preserved": true,
+    "aperture_checks": [
+      {
+        "aperture_id": "burgundy_vase:mouth_cavity",
+        "slots": 9720,
+        "blocked": 0,
+        "preserved": true
+      },
+      {
+        "aperture_id": "black_kettle:handle_aperture",
+        "slots": 1840,
+        "blocked": 0,
+        "preserved": true
+      }
+    ],
+    "mobility_counts": {
+      "static": 318982,
+      "articulated": 90503,
+      "free_rigid": 162189
+    },
+    "safety_counts": {
+      "neutral": 563848,
+      "allowed_grasp": 4674,
+      "forbidden_hazard": 3152
+    }
+  },
+  "usd_geom_mesh_audit": {
+    "pass": true,
+    "mesh_prim_count": 84,
+    "valid_meshes": 84,
+    "invalid_meshes": [],
+    "total_triangles": 8690,
+    "primitive_counts": {
+      "Cube": 93,
+      "Cylinder": 12,
+      "Sphere": 0
+    },
+    "usd_mjcf_parity": true,
+    "missing_usd_bodies": [],
+    "bodies_without_visual_mesh": [],
+    "sample_meshes": [
+      {
+        "mesh": "room_floor_glossy_marble_floor_vis",
+        "vertices": 24,
+        "triangles": 12
+      },
+      {
+        "mesh": "room_shell_walls_matte_plaster_wall_vis",
+        "vertices": 168,
+        "triangles": 84
+      },
+      {
+        "mesh": "room_shell_walls_matte_black_steel_vis",
+        "vertices": 144,
+        "triangles": 72
+      },
+      {
+        "mesh": "room_shell_walls_grey_veined_marble_vis",
+        "vertices": 168,
+        "triangles": 84
+      },
+      {
+        "mesh": "room_shell_walls_matte_ceiling_vis",
+        "vertices": 24,
+        "triangles": 12
+      },
+      {
+        "mesh": "room_shell_walls_chrome_metal_vis",
+        "vertices": 78,
+        "triangles": 60
+      },
+      {
+        "mesh": "room_shell_walls_glossy_white_lacquer_vis",
+        "vertices": 204,
+        "triangles": 264
+      },
+      {
+        "mesh": "room_shell_walls_warm_wood_vis",
+        "vertices": 144,
+        "triangles": 72
+      },
+      {
+        "mesh": "room_shell_walls_socket_white_vis",
+        "vertices": 72,
+        "triangles": 36
+      },
+      {
+        "mesh": "room_shell_walls_matte_black_sconce_vis",
+        "vertices": 24,
+        "triangles": 12
+      },
+      {
+        "mesh": "dining_table_white_carrara_marble_vis",
+        "vertices": 24,
+        "triangles": 12
+      },
+      {
+        "mesh": "dining_table_matte_black_steel_vis",
+        "vertices": 144,
+        "triangles": 108
+      }
+    ],
+    "reason": "OK"
+  },
+  "sim_env_audit": {
+    "pass": true,
+    "physics_sensitivity_pass": true,
+    "sensors_pass": true,
+    "invalid_input_rejected": true,
+    "joint_ode_responsive": true,
+    "gravity_settling_ok": true,
+    "gravity_accel_ok": true,
+    "gravity_dt_scaled_ok": true,
+    "resting_equilibrium_ok": true,
+    "gravity_delta_y_m": -0.24811,
+    "set_object_physics_sensitivity_ok": true,
+    "set_object_physics_traj_diff": 0.78411,
+    "mocked_or_kinematic_step": false,
+    "so3_rot_updated": true,
+    "wall_containment_ok": true,
+    "safety_shield_ok": true,
+    "done_termination_observed": false,
+    "sensor_audit": {
+      "pass": true,
+      "present": true,
+      "uses_moderngl": true,
+      "moderngl_evidence": "live_Context:env.renderer.ctx",
+      "missing_sensors": [],
+      "rgb_shape": [
+        240,
+        320,
+        3
+      ],
+      "rgb_entropy": 3.623,
+      "depth_finite": true,
+      "depth_non_planar_std_m": 0.8984,
+      "depth_min_m": 1.6611,
+      "depth_max_m": 5.9181,
+      "normals_unit_ok": true,
+      "normals_dir_std": 1.5571,
+      "unique_semantic_ids": 37,
+      "wrist_vs_rgb_diff": 26.198,
+      "wrist_vs_inv_rgb_diff": 999.0,
+      "wrist_abs_corr": 0.0,
+      "step_render_diff": 0.633,
+      "reason": "OK"
+    },
+    "moderngl_gpu_probe": {
+      "pass": true,
+      "gl_renderer": "NVIDIA GeForce RTX 3070 Laptop GPU/PCIe/SSE2",
+      "unique_seg_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "rgb_std": 32.04,
+      "unit_norm_ok": true,
+      "runtime_s": 0.9009
+    }
+  },
+  "compliance_audit": {
+    "pass": true,
+    "html": {
+      "checked": true,
+      "path": "track1_simready_scene\\runs\\v6_omni_simready\\index.html",
+      "external_urls": [],
+      "forbidden_tokens": [],
+      "secret_hits": [],
+      "pass": true
+    },
+    "jsonl": {
+      "checked": true,
+      "path": "track1_simready_scene\\data\\track1_simready_dataset.jsonl",
+      "record_count": 64,
+      "parse_errors": 0,
+      "base64_js_hits": 0,
+      "truncated_preview_hits": 0,
+      "external_urls": [],
+      "forbidden_tokens": [],
+      "secret_hits": [],
+      "record_types": {
+        "sft_distillation": 24,
+        "agentic_rsi_trajectory": 3,
+        "dpo_rlvr_pair": 7,
+        "agentic_multiturn_rsi": 7,
+        "dpo_rlvr_preference": 11,
+        "rlvr_episode": 12
+      },
+      "pass": true
+    }
+  }
+}

@@ -1,0 +1,5214 @@
+{
+  "schema_version": "simready.blueprint.v1",
+  "scene_id": "v6_omni_simready",
+  "title": "Omni-SimReady 3D Reconstruction (v6 Photo-to-IR)",
+  "theme": "Open-plan kitchen, marble dining ensemble, and lounge reconstructed via deterministic CV photo_to_ir",
+  "profile": "Mobile-Manipulation-Room",
+  "units": {
+    "meters_per_unit": 1.0,
+    "gravity_mps2": [
+      0.0,
+      -9.81,
+      0.0
+    ]
+  },
+  "coordinate_system": {
+    "up_axis": "Y",
+    "handedness": "right",
+    "front_axis": "+Z",
+    "mjcf_conversion": "Rx(+90deg): (x, y, z)_Yup -> (x, -z, y)_Zup"
+  },
+  "materials": {
+    "glossy_marble_floor": {
+      "base_color": "#58554f",
+      "roughness": 0.14,
+      "metalness": 0.02,
+      "clearcoat": 0.42,
+      "clearcoat_roughness": 0.24,
+      "ssr_weight": 0.38,
+      "density_kg_m3": 2450.0,
+      "static_friction": 0.56,
+      "dynamic_friction": 0.44,
+      "restitution": 0.16,
+      "nonvisual": {
+        "lidar_reflectivity": 0.68,
+        "radar_rcs_dbsm": -8.0,
+        "thermal_conductivity_w_mk": 1.6,
+        "surface_class": "glazed_porcelain_tile"
+      },
+      "texture_graph": {
+        "recipe": "marble_tile",
+        "scale_uv": [
+          4.3,
+          5.1
+        ],
+        "seed": 43,
+        "primary_hex": "#58554f",
+        "vein_hex": "#5e5b55",
+        "bump_strength": 0.002,
+        "roughness_variance": 0.18,
+        "grout_width": 0.004
+      }
+    },
+    "matte_plaster_wall": {
+      "base_color": "#b7b3a8",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "ssr_weight": 0.0,
+      "density_kg_m3": 1650.0,
+      "static_friction": 0.72,
+      "dynamic_friction": 0.58,
+      "restitution": 0.08,
+      "nonvisual": {
+        "lidar_reflectivity": 0.84,
+        "radar_rcs_dbsm": -10.5,
+        "thermal_conductivity_w_mk": 0.55,
+        "surface_class": "matte_gypsum_plaster"
+      },
+      "texture_graph": {
+        "recipe": "plaster",
+        "scale_uv": [
+          3.0,
+          2.0
+        ],
+        "seed": 44,
+        "primary_hex": "#b7b3a8",
+        "bump_strength": 0.001,
+        "roughness_variance": 0.06
+      }
+    },
+    "matte_ceiling": {
+      "base_color": "#b9b6aa",
+      "roughness": 0.95,
+      "metalness": 0.0,
+      "ssr_weight": 0.0,
+      "density_kg_m3": 1650.0,
+      "static_friction": 0.72,
+      "dynamic_friction": 0.58,
+      "restitution": 0.08,
+      "nonvisual": {
+        "lidar_reflectivity": 0.84,
+        "radar_rcs_dbsm": -10.5,
+        "thermal_conductivity_w_mk": 0.55,
+        "surface_class": "matte_gypsum_plaster"
+      },
+      "texture_graph": {
+        "recipe": "ceiling_ao",
+        "scale_uv": [
+          1.0,
+          1.0
+        ],
+        "seed": 45,
+        "primary_hex": "#b9b6aa",
+        "bump_strength": 0.0,
+        "roughness_variance": 0.04
+      }
+    },
+    "glossy_white_lacquer": {
+      "base_color": "#b2b1a9",
+      "roughness": 0.15,
+      "metalness": 0.03,
+      "clearcoat": 0.78,
+      "clearcoat_roughness": 0.12,
+      "ssr_weight": 0.34,
+      "density_kg_m3": 780.0,
+      "static_friction": 0.48,
+      "dynamic_friction": 0.36,
+      "restitution": 0.14,
+      "nonvisual": {
+        "lidar_reflectivity": 0.82,
+        "radar_rcs_dbsm": -9.2,
+        "thermal_conductivity_w_mk": 0.18,
+        "surface_class": "lacquered_mdf_cabinetry"
+      },
+      "texture_graph": {
+        "recipe": "white_lacquer",
+        "scale_uv": [
+          1.0,
+          1.0
+        ],
+        "seed": 46,
+        "primary_hex": "#b2b1a9",
+        "bump_strength": 0.0,
+        "roughness_variance": 0.04
+      }
+    },
+    "cabinet_back_panel": {
+      "base_color": "#e2e0d9",
+      "roughness": 0.24,
+      "metalness": 0.02,
+      "clearcoat": 0.45,
+      "clearcoat_roughness": 0.2,
+      "ssr_weight": 0.15,
+      "density_kg_m3": 780.0,
+      "static_friction": 0.5,
+      "dynamic_friction": 0.38,
+      "restitution": 0.14,
+      "nonvisual": {
+        "lidar_reflectivity": 0.8,
+        "radar_rcs_dbsm": -9.4,
+        "thermal_conductivity_w_mk": 0.18,
+        "surface_class": "lacquered_cabinet_back"
+      },
+      "texture_graph": {
+        "recipe": "cabinet_back",
+        "scale_uv": [
+          2.0,
+          1.0
+        ],
+        "seed": 47,
+        "primary_hex": "#e2e0d9",
+        "bump_strength": 0.0,
+        "roughness_variance": 0.05
+      }
+    },
+    "white_interior": {
+      "base_color": "#dad8d2",
+      "roughness": 0.5,
+      "metalness": 0.02,
+      "density_kg_m3": 760.0,
+      "static_friction": 0.52,
+      "dynamic_friction": 0.4,
+      "restitution": 0.12,
+      "nonvisual": {
+        "lidar_reflectivity": 0.76,
+        "radar_rcs_dbsm": -9.5,
+        "thermal_conductivity_w_mk": 0.18,
+        "surface_class": "melamine_carcass"
+      },
+      "texture_graph": {
+        "recipe": "solid",
+        "scale_uv": [
+          1.0,
+          1.0
+        ],
+        "seed": 48,
+        "primary_hex": "#dad8d2"
+      }
+    },
+    "vitrine_interior": {
+      "base_color": "#8e8c86",
+      "roughness": 0.62,
+      "metalness": 0.02,
+      "density_kg_m3": 760.0,
+      "static_friction": 0.54,
+      "dynamic_friction": 0.42,
+      "restitution": 0.12,
+      "nonvisual": {
+        "lidar_reflectivity": 0.52,
+        "radar_rcs_dbsm": -10.0,
+        "thermal_conductivity_w_mk": 0.18,
+        "surface_class": "matte_vitrine_lining"
+      },
+      "texture_graph": {
+        "recipe": "solid",
+        "scale_uv": [
+          1.0,
+          1.0
+        ],
+        "seed": 49,
+        "primary_hex": "#8e8c86"
+      }
+    },
+    "gola_channel": {
+      "base_color": "#22252a",
+      "roughness": 0.56,
+      "metalness": 0.18,
+      "density_kg_m3": 2700.0,
+      "static_friction": 0.48,
+      "dynamic_friction": 0.36,
+      "restitution": 0.18,
+      "nonvisual": {
+        "lidar_reflectivity": 0.2,
+        "radar_rcs_dbsm": 1.0,
+        "thermal_conductivity_w_mk": 120.0,
+        "surface_class": "anodized_aluminum_trim"
+      },
+      "texture_graph": {
+        "recipe": "solid",
+        "scale_uv": [
+          1.0,
+          1.0
+        ],
+        "seed": 50,
+        "primary_hex": "#22252a"
+      }
+    },
+    "grey_veined_marble": {
+      "base_color": "#7c7769",
+      "roughness": 0.3,
+      "metalness": 0.02,
+      "clearcoat": 0.28,
+      "clearcoat_roughness": 0.25,
+      "ssr_weight": 0.22,
+      "density_kg_m3": 2700.0,
+      "static_friction": 0.6,
+      "dynamic_friction": 0.48,
+      "restitution": 0.15,
+      "nonvisual": {
+        "lidar_reflectivity": 0.64,
+        "radar_rcs_dbsm": -7.8,
+        "thermal_conductivity_w_mk": 2.4,
+        "surface_class": "honed_marble_backsplash"
+      },
+      "texture_graph": {
+        "recipe": "grey_veined_marble",
+        "scale_uv": [
+          1.5,
+          1.0
+        ],
+        "seed": 51,
+        "primary_hex": "#7c7769",
+        "vein_hex": "#666258",
+        "bump_strength": 0.002,
+        "roughness_variance": 0.08
+      }
+    },
+    "white_carrara_marble": {
+      "base_color": "#a4a197",
+      "roughness": 0.2,
+      "metalness": 0.02,
+      "clearcoat": 0.48,
+      "clearcoat_roughness": 0.18,
+      "ssr_weight": 0.35,
+      "density_kg_m3": 2710.0,
+      "static_friction": 0.58,
+      "dynamic_friction": 0.45,
+      "restitution": 0.14,
+      "nonvisual": {
+        "lidar_reflectivity": 0.78,
+        "radar_rcs_dbsm": -7.5,
+        "thermal_conductivity_w_mk": 2.6,
+        "surface_class": "polished_carrara_marble"
+      },
+      "texture_graph": {
+        "recipe": "carrara_marble",
+        "scale_uv": [
+          1.0,
+          1.0
+        ],
+        "seed": 52,
+        "primary_hex": "#a4a197",
+        "vein_hex": "#8a8c90",
+        "bump_strength": 0.001,
+        "roughness_variance": 0.06
+      }
+    },
+    "charcoal_stone_counter": {
+      "base_color": "#22201c",
+      "roughness": 0.44,
+      "metalness": 0.04,
+      "ssr_weight": 0.14,
+      "density_kg_m3": 2680.0,
+      "static_friction": 0.64,
+      "dynamic_friction": 0.52,
+      "restitution": 0.12,
+      "nonvisual": {
+        "lidar_reflectivity": 0.24,
+        "radar_rcs_dbsm": -6.5,
+        "thermal_conductivity_w_mk": 2.1,
+        "surface_class": "matte_anthracite_quartz"
+      },
+      "texture_graph": {
+        "recipe": "charcoal_stone",
+        "scale_uv": [
+          3.0,
+          1.0
+        ],
+        "seed": 53,
+        "primary_hex": "#22201c",
+        "bump_strength": 0.002,
+        "roughness_variance": 0.1
+      }
+    },
+    "matte_black_steel": {
+      "base_color": "#24282e",
+      "roughness": 0.44,
+      "metalness": 0.38,
+      "density_kg_m3": 7850.0,
+      "static_friction": 0.52,
+      "dynamic_friction": 0.4,
+      "restitution": 0.04,
+      "nonvisual": {
+        "lidar_reflectivity": 0.22,
+        "radar_rcs_dbsm": 3.5,
+        "thermal_conductivity_w_mk": 45.0,
+        "surface_class": "powder_coated_steel"
+      },
+      "texture_graph": {
+        "recipe": "brushed_metal",
+        "scale_uv": [
+          1.0,
+          1.0
+        ],
+        "seed": 54,
+        "primary_hex": "#24282e"
+      }
+    },
+    "chrome_metal": {
+      "base_color": "#e8ecf2",
+      "roughness": 0.12,
+      "metalness": 0.94,
+      "ssr_weight": 0.55,
+      "density_kg_m3": 7900.0,
+      "static_friction": 0.42,
+      "dynamic_friction": 0.32,
+      "restitution": 0.04,
+      "nonvisual": {
+        "lidar_reflectivity": 0.9,
+        "radar_rcs_dbsm": 5.0,
+        "thermal_conductivity_w_mk": 48.0,
+        "surface_class": "polished_chrome_steel"
+      },
+      "texture_graph": {
+        "recipe": "brushed_metal",
+        "scale_uv": [
+          1.0,
+          1.0
+        ],
+        "seed": 55,
+        "primary_hex": "#e8ecf2"
+      }
+    },
+    "matte_black_sconce": {
+      "base_color": "#1b1e24",
+      "roughness": 0.72,
+      "metalness": 0.1,
+      "density_kg_m3": 2700.0,
+      "static_friction": 0.6,
+      "dynamic_friction": 0.48,
+      "restitution": 0.04,
+      "nonvisual": {
+        "lidar_reflectivity": 0.18,
+        "radar_rcs_dbsm": -2.0,
+        "thermal_conductivity_w_mk": 110.0,
+        "surface_class": "matte_anodized_housing"
+      },
+      "texture_graph": {
+        "recipe": "solid",
+        "scale_uv": [
+          1.0,
+          1.0
+        ],
+        "seed": 56,
+        "primary_hex": "#1b1e24"
+      }
+    },
+    "matte_black_polymer": {
+      "base_color": "#23262c",
+      "roughness": 0.46,
+      "metalness": 0.08,
+      "density_kg_m3": 1180.0,
+      "static_friction": 0.62,
+      "dynamic_friction": 0.5,
+      "restitution": 0.04,
+      "nonvisual": {
+        "lidar_reflectivity": 0.18,
+        "radar_rcs_dbsm": -12.0,
+        "thermal_conductivity_w_mk": 0.22,
+        "surface_class": "appliance_abs_polymer"
+      },
+      "texture_graph": {
+        "recipe": "solid",
+        "scale_uv": [
+          1.0,
+          1.0
+        ],
+        "seed": 57,
+        "primary_hex": "#23262c"
+      }
+    },
+    "glossy_black_glass": {
+      "base_color": "#191d22",
+      "roughness": 0.12,
+      "metalness": 0.1,
+      "clearcoat": 0.75,
+      "clearcoat_roughness": 0.1,
+      "ssr_weight": 0.45,
+      "density_kg_m3": 2500.0,
+      "static_friction": 0.46,
+      "dynamic_friction": 0.35,
+      "restitution": 0.16,
+      "nonvisual": {
+        "lidar_reflectivity": 0.14,
+        "radar_rcs_dbsm": -13.0,
+        "thermal_conductivity_w_mk": 1.05,
+        "surface_class": "black_tempered_glass"
+      },
+      "texture_graph": {
+        "recipe": "solid",
+        "scale_uv": [
+          1.0,
+          1.0
+        ],
+        "seed": 58,
+        "primary_hex": "#191d22"
+      }
+    },
+    "cooktop_glass": {
+      "base_color": "#191c20",
+      "roughness": 0.1,
+      "metalness": 0.08,
+      "clearcoat": 0.85,
+      "clearcoat_roughness": 0.08,
+      "ssr_weight": 0.48,
+      "density_kg_m3": 2520.0,
+      "static_friction": 0.46,
+      "dynamic_friction": 0.36,
+      "restitution": 0.15,
+      "nonvisual": {
+        "lidar_reflectivity": 0.12,
+        "radar_rcs_dbsm": -12.5,
+        "thermal_conductivity_w_mk": 1.4,
+        "surface_class": "ceramic_induction_glass"
+      },
+      "texture_graph": {
+        "recipe": "cooktop_rings",
+        "scale_uv": [
+          1.0,
+          1.0
+        ],
+        "seed": 59,
+        "primary_hex": "#191c20"
+      }
+    },
+    "smoked_glass": {
+      "base_color": "#1c2024",
+      "roughness": 0.16,
+      "metalness": 0.08,
+      "transmission": 0.56,
+      "opacity": 0.44,
+      "ior": 1.52,
+      "clearcoat": 0.32,
+      "density_kg_m3": 2500.0,
+      "static_friction": 0.44,
+      "dynamic_friction": 0.34,
+      "restitution": 0.16,
+      "nonvisual": {
+        "lidar_reflectivity": 0.1,
+        "radar_rcs_dbsm": -14.0,
+        "thermal_conductivity_w_mk": 1.05,
+        "surface_class": "tinted_tempered_glass"
+      },
+      "texture_graph": {
+        "recipe": "solid",
+        "scale_uv": [
+          1.0,
+          1.0
+        ],
+        "seed": 60,
+        "primary_hex": "#1c2024"
+      }
+    },
+    "window_glass": {
+      "base_color": "#f0f6fa",
+      "roughness": 0.08,
+      "metalness": 0.02,
+      "transmission": 0.88,
+      "opacity": 0.12,
+      "ior": 1.5,
+      "density_kg_m3": 2500.0,
+      "static_friction": 0.4,
+      "dynamic_friction": 0.3,
+      "restitution": 0.15,
+      "nonvisual": {
+        "lidar_reflectivity": 0.05,
+        "radar_rcs_dbsm": -16.0,
+        "thermal_conductivity_w_mk": 1.0,
+        "surface_class": "clear_float_glass"
+      },
+      "texture_graph": {
+        "recipe": "solid",
+        "scale_uv": [
+          1.0,
+          1.0
+        ],
+        "seed": 61,
+        "primary_hex": "#f0f6fa"
+      }
+    },
+    "clear_glass": {
+      "base_color": "#eef7fa",
+      "roughness": 0.06,
+      "metalness": 0.02,
+      "transmission": 0.66,
+      "opacity": 0.34,
+      "ior": 1.48,
+      "clearcoat": 1.0,
+      "clearcoat_roughness": 0.05,
+      "density_kg_m3": 2450.0,
+      "static_friction": 0.44,
+      "dynamic_friction": 0.34,
+      "restitution": 0.04,
+      "nonvisual": {
+        "lidar_reflectivity": 0.08,
+        "radar_rcs_dbsm": -16.0,
+        "thermal_conductivity_w_mk": 1.12,
+        "surface_class": "borosilicate_jar_glass"
+      },
+      "texture_graph": {
+        "recipe": "solid",
+        "scale_uv": [
+          1.0,
+          1.0
+        ],
+        "seed": 62,
+        "primary_hex": "#eef7fa"
+      }
+    },
+    "burgundy_glass": {
+      "base_color": "#330c17",
+      "roughness": 0.1,
+      "metalness": 0.04,
+      "transmission": 0.36,
+      "ior": 1.52,
+      "clearcoat": 1.0,
+      "clearcoat_roughness": 0.06,
+      "sheen": 0.22,
+      "sheen_color": "#8a0d38",
+      "density_kg_m3": 2520.0,
+      "static_friction": 0.48,
+      "dynamic_friction": 0.36,
+      "restitution": 0.04,
+      "nonvisual": {
+        "lidar_reflectivity": 0.16,
+        "radar_rcs_dbsm": -13.5,
+        "thermal_conductivity_w_mk": 1.08,
+        "surface_class": "ribbed_tinted_glass"
+      },
+      "texture_graph": {
+        "recipe": "glass_ribbed",
+        "scale_uv": [
+          1.0,
+          1.0
+        ],
+        "seed": 63,
+        "primary_hex": "#330c17"
+      }
+    },
+    "charcoal_velvet": {
+      "base_color": "#201f1b",
+      "roughness": 0.86,
+      "metalness": 0.02,
+      "sheen": 0.55,
+      "sheen_color": "#6a6c72",
+      "density_kg_m3": 420.0,
+      "static_friction": 0.82,
+      "dynamic_friction": 0.7,
+      "restitution": 0.04,
+      "nonvisual": {
+        "lidar_reflectivity": 0.34,
+        "radar_rcs_dbsm": -15.5,
+        "thermal_conductivity_w_mk": 0.08,
+        "surface_class": "upholstered_velvet_fabric"
+      },
+      "texture_graph": {
+        "recipe": "tufted_velvet",
+        "scale_uv": [
+          1.0,
+          1.0
+        ],
+        "seed": 64,
+        "primary_hex": "#201f1b",
+        "bump_strength": 0.014,
+        "roughness_variance": 0.1
+      }
+    },
+    "cream_leather": {
+      "base_color": "#858277",
+      "roughness": 0.45,
+      "metalness": 0.02,
+      "clearcoat": 0.1,
+      "clearcoat_roughness": 0.46,
+      "density_kg_m3": 680.0,
+      "static_friction": 0.68,
+      "dynamic_friction": 0.54,
+      "restitution": 0.08,
+      "nonvisual": {
+        "lidar_reflectivity": 0.74,
+        "radar_rcs_dbsm": -13.0,
+        "thermal_conductivity_w_mk": 0.14,
+        "surface_class": "upholstered_grain_leather"
+      },
+      "texture_graph": {
+        "recipe": "cream_leather",
+        "scale_uv": [
+          2.0,
+          2.0
+        ],
+        "seed": 65,
+        "primary_hex": "#858277",
+        "bump_strength": 0.0045,
+        "roughness_variance": 0.08
+      }
+    },
+    "sofa_piping": {
+      "base_color": "#8f887a",
+      "roughness": 0.65,
+      "metalness": 0.02,
+      "density_kg_m3": 680.0,
+      "static_friction": 0.68,
+      "dynamic_friction": 0.54,
+      "restitution": 0.08,
+      "nonvisual": {
+        "lidar_reflectivity": 0.52,
+        "radar_rcs_dbsm": -14.0,
+        "thermal_conductivity_w_mk": 0.14,
+        "surface_class": "leather_piping_trim"
+      },
+      "texture_graph": {
+        "recipe": "solid",
+        "scale_uv": [
+          1.0,
+          1.0
+        ],
+        "seed": 66,
+        "primary_hex": "#8f887a"
+      }
+    },
+    "woven_jute_mat": {
+      "base_color": "#4f4843",
+      "roughness": 0.88,
+      "metalness": 0.04,
+      "density_kg_m3": 520.0,
+      "static_friction": 0.84,
+      "dynamic_friction": 0.72,
+      "restitution": 0.04,
+      "nonvisual": {
+        "lidar_reflectivity": 0.42,
+        "radar_rcs_dbsm": -16.0,
+        "thermal_conductivity_w_mk": 0.12,
+        "surface_class": "woven_fiber_mat"
+      },
+      "texture_graph": {
+        "recipe": "woven_jute",
+        "scale_uv": [
+          1.0,
+          1.0
+        ],
+        "seed": 67,
+        "primary_hex": "#4f4843"
+      }
+    },
+    "matte_ceramic_white": {
+      "base_color": "#efeee9",
+      "roughness": 0.34,
+      "metalness": 0.02,
+      "density_kg_m3": 2350.0,
+      "static_friction": 0.56,
+      "dynamic_friction": 0.44,
+      "restitution": 0.04,
+      "nonvisual": {
+        "lidar_reflectivity": 0.79,
+        "radar_rcs_dbsm": -10.0,
+        "thermal_conductivity_w_mk": 1.3,
+        "surface_class": "glazed_ceramic_planter"
+      },
+      "texture_graph": {
+        "recipe": "ceramic",
+        "scale_uv": [
+          1.0,
+          1.0
+        ],
+        "seed": 68,
+        "primary_hex": "#efeee9"
+      }
+    },
+    "dark_wool_throw": {
+      "base_color": "#25282e",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "density_kg_m3": 320.0,
+      "static_friction": 0.86,
+      "dynamic_friction": 0.74,
+      "restitution": 0.04,
+      "nonvisual": {
+        "lidar_reflectivity": 0.22,
+        "radar_rcs_dbsm": -17.0,
+        "thermal_conductivity_w_mk": 0.06,
+        "surface_class": "folded_knit_textile"
+      },
+      "texture_graph": {
+        "recipe": "wool_knit",
+        "scale_uv": [
+          2.0,
+          2.0
+        ],
+        "seed": 69,
+        "primary_hex": "#25282e",
+        "bump_strength": 0.005
+      }
+    },
+    "brushed_shutter_alu": {
+      "base_color": "#4e5154",
+      "roughness": 0.5,
+      "metalness": 0.34,
+      "density_kg_m3": 2700.0,
+      "static_friction": 0.45,
+      "dynamic_friction": 0.35,
+      "restitution": 0.18,
+      "nonvisual": {
+        "lidar_reflectivity": 0.46,
+        "radar_rcs_dbsm": 2.2,
+        "thermal_conductivity_w_mk": 160.0,
+        "surface_class": "anodized_aluminum_shutter"
+      },
+      "texture_graph": {
+        "recipe": "shutter_slats",
+        "scale_uv": [
+          1.0,
+          1.0
+        ],
+        "seed": 70,
+        "primary_hex": "#4e5154"
+      }
+    },
+    "foliage_dark": {
+      "base_color": "#31341c",
+      "roughness": 0.64,
+      "metalness": 0.0,
+      "double_sided": true,
+      "density_kg_m3": 600.0,
+      "static_friction": 0.72,
+      "dynamic_friction": 0.6,
+      "restitution": 0.05,
+      "nonvisual": {
+        "lidar_reflectivity": 0.48,
+        "radar_rcs_dbsm": -15.0,
+        "thermal_conductivity_w_mk": 0.35,
+        "surface_class": "botanical_stems"
+      },
+      "texture_graph": {
+        "recipe": "solid",
+        "scale_uv": [
+          1.0,
+          1.0
+        ],
+        "seed": 71,
+        "primary_hex": "#31341c"
+      }
+    },
+    "foliage_inst": {
+      "base_color": "#ffffff",
+      "roughness": 0.6,
+      "metalness": 0.0,
+      "double_sided": true,
+      "density_kg_m3": 480.0,
+      "static_friction": 0.72,
+      "dynamic_friction": 0.6,
+      "restitution": 0.05,
+      "nonvisual": {
+        "lidar_reflectivity": 0.5,
+        "radar_rcs_dbsm": -15.0,
+        "thermal_conductivity_w_mk": 0.35,
+        "surface_class": "botanical_foliage"
+      },
+      "texture_graph": {
+        "recipe": "solid",
+        "scale_uv": [
+          1.0,
+          1.0
+        ],
+        "seed": 72,
+        "primary_hex": "#31341c"
+      }
+    },
+    "blossom_white": {
+      "base_color": "#f4f2e6",
+      "roughness": 0.44,
+      "metalness": 0.0,
+      "density_kg_m3": 380.0,
+      "static_friction": 0.65,
+      "dynamic_friction": 0.52,
+      "restitution": 0.04,
+      "nonvisual": {
+        "lidar_reflectivity": 0.72,
+        "radar_rcs_dbsm": -16.0,
+        "thermal_conductivity_w_mk": 0.25,
+        "surface_class": "floral_petals"
+      },
+      "texture_graph": {
+        "recipe": "solid",
+        "scale_uv": [
+          1.0,
+          1.0
+        ],
+        "seed": 73,
+        "primary_hex": "#f4f2e6"
+      }
+    },
+    "candy_inst": {
+      "base_color": "#ffffff",
+      "roughness": 0.3,
+      "metalness": 0.02,
+      "density_kg_m3": 1250.0,
+      "static_friction": 0.52,
+      "dynamic_friction": 0.4,
+      "restitution": 0.14,
+      "nonvisual": {
+        "lidar_reflectivity": 0.55,
+        "radar_rcs_dbsm": -14.0,
+        "thermal_conductivity_w_mk": 0.22,
+        "surface_class": "confection_beans"
+      },
+      "texture_graph": {
+        "recipe": "solid",
+        "scale_uv": [
+          1.0,
+          1.0
+        ],
+        "seed": 74,
+        "primary_hex": "#8c6d56"
+      }
+    },
+    "succulent_inst": {
+      "base_color": "#ffffff",
+      "roughness": 0.54,
+      "metalness": 0.0,
+      "density_kg_m3": 720.0,
+      "static_friction": 0.68,
+      "dynamic_friction": 0.56,
+      "restitution": 0.06,
+      "nonvisual": {
+        "lidar_reflectivity": 0.52,
+        "radar_rcs_dbsm": -15.0,
+        "thermal_conductivity_w_mk": 0.42,
+        "surface_class": "succulent_leaves"
+      },
+      "texture_graph": {
+        "recipe": "solid",
+        "scale_uv": [
+          1.0,
+          1.0
+        ],
+        "seed": 75,
+        "primary_hex": "#2c4a1f"
+      }
+    },
+    "socket_white": {
+      "base_color": "#e6e6e1",
+      "roughness": 0.3,
+      "metalness": 0.02,
+      "density_kg_m3": 1350.0,
+      "static_friction": 0.5,
+      "dynamic_friction": 0.38,
+      "restitution": 0.12,
+      "nonvisual": {
+        "lidar_reflectivity": 0.8,
+        "radar_rcs_dbsm": -11.0,
+        "thermal_conductivity_w_mk": 0.2,
+        "surface_class": "polycarbonate_wall_plate"
+      },
+      "texture_graph": {
+        "recipe": "solid",
+        "scale_uv": [
+          1.0,
+          1.0
+        ],
+        "seed": 76,
+        "primary_hex": "#e6e6e1"
+      }
+    },
+    "rear_art": {
+      "base_color": "#d4cec2",
+      "roughness": 0.55,
+      "metalness": 0.02,
+      "density_kg_m3": 550.0,
+      "static_friction": 0.6,
+      "dynamic_friction": 0.48,
+      "restitution": 0.08,
+      "nonvisual": {
+        "lidar_reflectivity": 0.72,
+        "radar_rcs_dbsm": -12.0,
+        "thermal_conductivity_w_mk": 0.16,
+        "surface_class": "canvas_artwork"
+      },
+      "texture_graph": {
+        "recipe": "framed_art",
+        "scale_uv": [
+          1.0,
+          1.0
+        ],
+        "seed": 77,
+        "primary_hex": "#d4cec2"
+      }
+    },
+    "warm_wood": {
+      "base_color": "#8c6d52",
+      "roughness": 0.58,
+      "metalness": 0.04,
+      "density_kg_m3": 680.0,
+      "static_friction": 0.62,
+      "dynamic_friction": 0.5,
+      "restitution": 0.12,
+      "nonvisual": {
+        "lidar_reflectivity": 0.55,
+        "radar_rcs_dbsm": -12.5,
+        "thermal_conductivity_w_mk": 0.14,
+        "surface_class": "walnut_wood_slat"
+      },
+      "texture_graph": {
+        "recipe": "wood_slat",
+        "scale_uv": [
+          1.0,
+          2.0
+        ],
+        "seed": 78,
+        "primary_hex": "#8c6d52"
+      }
+    },
+    "ac_led_face": {
+      "base_color": "#f2f3f0",
+      "roughness": 0.28,
+      "metalness": 0.02,
+      "density_kg_m3": 1200.0,
+      "static_friction": 0.48,
+      "dynamic_friction": 0.36,
+      "restitution": 0.12,
+      "nonvisual": {
+        "lidar_reflectivity": 0.8,
+        "radar_rcs_dbsm": -10.5,
+        "thermal_conductivity_w_mk": 0.22,
+        "surface_class": "led_display_bezel"
+      },
+      "texture_graph": {
+        "recipe": "ac_led",
+        "scale_uv": [
+          1.0,
+          1.0
+        ],
+        "seed": 79,
+        "primary_hex": "#f2f3f0"
+      }
+    }
+  },
+  "lighting": {
+    "exposure": 0.955,
+    "bloom_strength": 0.04,
+    "bloom_threshold": 1.48,
+    "bloom_radius": 0.24,
+    "bloom_clamp_max": 6.5,
+    "env_intensity": 0.62,
+    "sky_gradient": [
+      "#d8d7cf",
+      "#c8c6bd",
+      "#b5b2a8",
+      "#9d9a90"
+    ],
+    "volumetric_shafts": [
+      {
+        "source_opening_id": "rear_window_opening",
+        "direction": [
+          0.22,
+          -0.58,
+          0.78
+        ],
+        "color_hex": "#fff9ec",
+        "density": 0.08,
+        "intensity": 0.45
+      }
+    ],
+    "lights": [
+      {
+        "id": "hemi_fill",
+        "type": "hemisphere",
+        "color_hex": "#fbf6ec",
+        "ground_color_hex": "#8e8679",
+        "intensity": 0.74,
+        "cast_shadow": false
+      },
+      {
+        "id": "win_key",
+        "type": "directional",
+        "color_hex": "#fff9ec",
+        "intensity": 1.069,
+        "position": [
+          -0.126,
+          2.881,
+          -2.463
+        ],
+        "target": [
+          0.336,
+          0.55,
+          0.574
+        ],
+        "cast_shadow": true
+      },
+      {
+        "id": "side_fill",
+        "type": "directional",
+        "color_hex": "#f4efe6",
+        "intensity": 0.58,
+        "position": [
+          -4.461,
+          2.2,
+          0.8
+        ],
+        "target": [
+          0.0,
+          0.8,
+          0.0
+        ],
+        "cast_shadow": false
+      },
+      {
+        "id": "ceil_point",
+        "type": "point",
+        "color_hex": "#fff1dc",
+        "intensity": 1.32,
+        "position": [
+          0.711,
+          2.201,
+          -0.86
+        ],
+        "distance": 10.5,
+        "decay": 1.35,
+        "cast_shadow": false
+      },
+      {
+        "id": "kitchen_fill",
+        "type": "point",
+        "color_hex": "#f6efe4",
+        "intensity": 0.48,
+        "position": [
+          -1.031,
+          1.82,
+          -0.363
+        ],
+        "distance": 4.8,
+        "decay": 1.65,
+        "cast_shadow": false
+      },
+      {
+        "id": "lounge_bounce",
+        "type": "directional",
+        "color_hex": "#f4eadb",
+        "intensity": 0.4,
+        "position": [
+          2.2,
+          1.8,
+          2.5
+        ],
+        "target": [
+          0.0,
+          0.8,
+          0.0
+        ],
+        "cast_shadow": false
+      },
+      {
+        "id": "vitrine_fill",
+        "type": "point",
+        "color_hex": "#fff3dc",
+        "intensity": 0.24,
+        "position": [
+          -1.881,
+          2.02,
+          0.007
+        ],
+        "distance": 1.25,
+        "decay": 1.8,
+        "cast_shadow": false
+      },
+      {
+        "id": "sconce_glow",
+        "type": "point",
+        "color_hex": "#ffe2ba",
+        "intensity": 0.08,
+        "position": [
+          1.76,
+          1.88,
+          -2.503
+        ],
+        "distance": 1.2,
+        "decay": 2.2,
+        "cast_shadow": false
+      }
+    ]
+  },
+  "camera_presets": {
+    "hero": {
+      "position": [
+        0.165,
+        1.346,
+        2.481
+      ],
+      "target": [
+        -0.11,
+        1.194,
+        -1.663
+      ],
+      "fov": 55.38
+    },
+    "front": {
+      "position": [
+        0.355,
+        1.466,
+        2.711
+      ],
+      "target": [
+        0.136,
+        1.05,
+        -0.813
+      ],
+      "fov": 50.0
+    },
+    "side": {
+      "position": [
+        1.562,
+        1.4,
+        0.624
+      ],
+      "target": [
+        -1.231,
+        1.08,
+        -0.763
+      ],
+      "fov": 52.0
+    },
+    "rear": {
+      "position": [
+        -0.284,
+        1.5,
+        -2.113
+      ],
+      "target": [
+        0.316,
+        1.02,
+        0.561
+      ],
+      "fov": 54.0
+    },
+    "top": {
+      "position": [
+        0.236,
+        4.651,
+        0.124
+      ],
+      "target": [
+        0.136,
+        0.72,
+        -0.546
+      ],
+      "fov": 52.0
+    },
+    "closeup": {
+      "position": [
+        -0.531,
+        1.24,
+        0.067
+      ],
+      "target": [
+        -1.821,
+        1.02,
+        -0.693
+      ],
+      "fov": 44.0
+    }
+  },
+  "static_facility": [
+    {
+      "id": "room_floor",
+      "semantic_class": "floor",
+      "world_pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "world_rot_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "colliders": [
+        {
+          "id": "floor_slab",
+          "shape": "box",
+          "local_pos": [
+            0.33550000000000013,
+            -0.02,
+            0.32399999999999984
+          ],
+          "size": [
+            5.213,
+            0.04,
+            6.194
+          ],
+          "material_ref": "glossy_marble_floor",
+          "part_role": "floor"
+        }
+      ],
+      "support_surfaces": [
+        {
+          "id": "floor_top",
+          "top_y": 0.0,
+          "x_range": [
+            -2.061,
+            2.732
+          ],
+          "z_range": [
+            -2.563,
+            3.211
+          ]
+        }
+      ]
+    },
+    {
+      "id": "room_shell_walls",
+      "semantic_class": "architectural_wall",
+      "world_pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "world_rot_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "colliders": [
+        {
+          "id": "north_L",
+          "shape": "box",
+          "local_pos": [
+            -1.3835000000000002,
+            1.3405,
+            -2.6430000000000002
+          ],
+          "size": [
+            1.675,
+            2.681,
+            0.16
+          ],
+          "material_ref": "matte_plaster_wall",
+          "part_role": "wall"
+        },
+        {
+          "id": "north_R",
+          "shape": "box",
+          "local_pos": [
+            1.5930000000000002,
+            1.3405,
+            -2.6430000000000002
+          ],
+          "size": [
+            2.5980000000000003,
+            2.681,
+            0.16
+          ],
+          "material_ref": "matte_plaster_wall",
+          "part_role": "wall"
+        },
+        {
+          "id": "north_bot",
+          "shape": "box",
+          "local_pos": [
+            -0.126,
+            0.6395000000000001,
+            -2.6430000000000002
+          ],
+          "size": [
+            0.84,
+            1.2790000000000001,
+            0.16
+          ],
+          "material_ref": "matte_plaster_wall",
+          "part_role": "wall"
+        },
+        {
+          "id": "north_top",
+          "shape": "box",
+          "local_pos": [
+            -0.126,
+            2.561,
+            -2.6430000000000002
+          ],
+          "size": [
+            0.84,
+            0.2400000000000002,
+            0.16
+          ],
+          "material_ref": "matte_plaster_wall",
+          "part_role": "wall"
+        },
+        {
+          "id": "windowsill_shelf",
+          "shape": "box",
+          "local_pos": [
+            -0.126,
+            1.2640000000000002,
+            -2.4955000000000003
+          ],
+          "size": [
+            0.88,
+            0.03,
+            0.155
+          ],
+          "material_ref": "matte_black_steel",
+          "part_role": "windowsill"
+        },
+        {
+          "id": "wall_south",
+          "shape": "box",
+          "local_pos": [
+            0.33550000000000013,
+            1.3405,
+            3.291
+          ],
+          "size": [
+            5.113,
+            2.681,
+            0.16
+          ],
+          "material_ref": "matte_plaster_wall",
+          "part_role": "wall"
+        },
+        {
+          "id": "wall_west",
+          "shape": "box",
+          "local_pos": [
+            -2.141,
+            1.3405,
+            0.32399999999999984
+          ],
+          "size": [
+            0.16,
+            2.681,
+            5.774
+          ],
+          "material_ref": "matte_plaster_wall",
+          "part_role": "wall"
+        },
+        {
+          "id": "wall_east",
+          "shape": "box",
+          "local_pos": [
+            2.8120000000000003,
+            1.3405,
+            0.32399999999999984
+          ],
+          "size": [
+            0.16,
+            2.681,
+            5.774
+          ],
+          "material_ref": "matte_plaster_wall",
+          "part_role": "wall"
+        },
+        {
+          "id": "ceiling_slab",
+          "shape": "box",
+          "local_pos": [
+            0.33550000000000013,
+            2.721,
+            0.32399999999999984
+          ],
+          "size": [
+            5.113,
+            0.08,
+            6.094
+          ],
+          "material_ref": "matte_ceiling",
+          "part_role": "ceiling"
+        }
+      ],
+      "support_surfaces": [
+        {
+          "id": "windowsill_top",
+          "top_y": 1.2790000000000001,
+          "x_range": [
+            -0.546,
+            0.294
+          ],
+          "z_range": [
+            -2.5730000000000004,
+            -2.418
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dining_table",
+      "semantic_class": "dining_table",
+      "world_pos": [
+        0.456,
+        0.0,
+        -0.373
+      ],
+      "world_rot_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "colliders": [
+        {
+          "id": "marble_tabletop",
+          "shape": "box",
+          "local_pos": [
+            0.0,
+            0.734,
+            0.0
+          ],
+          "size": [
+            0.9,
+            0.032,
+            1.62
+          ],
+          "material_ref": "white_carrara_marble",
+          "part_role": "tabletop"
+        },
+        {
+          "id": "table_leg_fl",
+          "shape": "box",
+          "local_pos": [
+            -0.39,
+            0.359,
+            0.72
+          ],
+          "size": [
+            0.044,
+            0.718,
+            0.044
+          ],
+          "material_ref": "matte_black_steel",
+          "part_role": "leg"
+        },
+        {
+          "id": "table_leg_fr",
+          "shape": "box",
+          "local_pos": [
+            0.39,
+            0.359,
+            0.72
+          ],
+          "size": [
+            0.044,
+            0.718,
+            0.044
+          ],
+          "material_ref": "matte_black_steel",
+          "part_role": "leg"
+        },
+        {
+          "id": "table_leg_bl",
+          "shape": "box",
+          "local_pos": [
+            -0.39,
+            0.359,
+            -0.72
+          ],
+          "size": [
+            0.044,
+            0.718,
+            0.044
+          ],
+          "material_ref": "matte_black_steel",
+          "part_role": "leg"
+        },
+        {
+          "id": "table_leg_br",
+          "shape": "box",
+          "local_pos": [
+            0.39,
+            0.359,
+            -0.72
+          ],
+          "size": [
+            0.044,
+            0.718,
+            0.044
+          ],
+          "material_ref": "matte_black_steel",
+          "part_role": "leg"
+        }
+      ],
+      "support_surfaces": [
+        {
+          "id": "tabletop_top",
+          "top_y": 0.75,
+          "x_range": [
+            0.006,
+            0.906
+          ],
+          "z_range": [
+            -1.183,
+            0.437
+          ],
+          "local_space": false
+        }
+      ]
+    },
+    {
+      "id": "cream_sectional_sofa",
+      "semantic_class": "sectional_sofa",
+      "world_pos": [
+        1.972,
+        0.0,
+        0.194
+      ],
+      "world_rot_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "colliders": [
+        {
+          "id": "sofa_seat_deck",
+          "shape": "box",
+          "local_pos": [
+            0.06,
+            0.215,
+            0.0
+          ],
+          "size": [
+            1.14,
+            0.43,
+            3.36
+          ],
+          "material_ref": "cream_leather",
+          "part_role": "seat_deck"
+        },
+        {
+          "id": "sofa_armrest",
+          "shape": "box",
+          "local_pos": [
+            -0.5,
+            0.3,
+            0.15
+          ],
+          "size": [
+            0.18,
+            0.6,
+            1.6
+          ],
+          "material_ref": "cream_leather",
+          "part_role": "armrest"
+        },
+        {
+          "id": "sofa_backrest",
+          "shape": "box",
+          "local_pos": [
+            0.5,
+            0.66,
+            0.0
+          ],
+          "size": [
+            0.34,
+            0.46,
+            3.36
+          ],
+          "material_ref": "cream_leather",
+          "part_role": "backrest"
+        }
+      ],
+      "support_surfaces": [
+        {
+          "id": "sofa_seat_top",
+          "top_y": 0.43,
+          "x_range": [
+            1.472,
+            2.352
+          ],
+          "z_range": [
+            -1.476,
+            1.824
+          ],
+          "local_space": false
+        }
+      ]
+    }
+  ],
+  "articulated_assets": [
+    {
+      "id": "kitchen_cabinet_system",
+      "semantic_class": "kitchen_cabinetry",
+      "root_world_pos": [
+        -1.751,
+        0.0,
+        -0.513
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "base_colliders": [
+        {
+          "id": "fridge_carcass",
+          "shape": "box",
+          "local_pos": [
+            -0.015,
+            1.33,
+            1.59
+          ],
+          "size": [
+            0.58,
+            2.66,
+            0.78
+          ],
+          "material_ref": "glossy_white_lacquer",
+          "part_role": "fridge_tower"
+        },
+        {
+          "id": "countertop_slab",
+          "shape": "box",
+          "local_pos": [
+            0.005,
+            0.88,
+            -0.43
+          ],
+          "size": [
+            0.62,
+            0.04,
+            3.22
+          ],
+          "material_ref": "charcoal_stone_counter",
+          "part_role": "countertop"
+        },
+        {
+          "id": "base_sink_carcass",
+          "shape": "box",
+          "local_pos": [
+            -0.025,
+            0.43,
+            0.29
+          ],
+          "size": [
+            0.56,
+            0.86,
+            1.76
+          ],
+          "material_ref": "glossy_white_lacquer",
+          "part_role": "base_carcass"
+        },
+        {
+          "id": "base_drawer_back",
+          "shape": "box",
+          "local_pos": [
+            -0.24,
+            0.43,
+            -1.0
+          ],
+          "size": [
+            0.12,
+            0.86,
+            0.76
+          ],
+          "material_ref": "glossy_white_lacquer",
+          "part_role": "drawer_cavity_back"
+        },
+        {
+          "id": "base_oven_divider",
+          "shape": "box",
+          "local_pos": [
+            -0.025,
+            0.43,
+            -1.39
+          ],
+          "size": [
+            0.56,
+            0.86,
+            0.04
+          ],
+          "material_ref": "glossy_white_lacquer",
+          "part_role": "divider"
+        },
+        {
+          "id": "base_oven_carcass",
+          "shape": "box",
+          "local_pos": [
+            -0.025,
+            0.17,
+            -1.72
+          ],
+          "size": [
+            0.56,
+            0.34,
+            0.62
+          ],
+          "material_ref": "glossy_white_lacquer",
+          "part_role": "oven_plinth"
+        },
+        {
+          "id": "base_oven_back",
+          "shape": "box",
+          "local_pos": [
+            -0.22,
+            0.59,
+            -1.72
+          ],
+          "size": [
+            0.16,
+            0.52,
+            0.62
+          ],
+          "material_ref": "matte_black_steel",
+          "part_role": "oven_cavity"
+        },
+        {
+          "id": "upper_vitrine_back",
+          "shape": "box",
+          "local_pos": [
+            -0.145,
+            1.84,
+            0.52
+          ],
+          "size": [
+            0.31,
+            0.68,
+            1.24
+          ],
+          "material_ref": "glossy_white_lacquer",
+          "part_role": "vitrine_carcass"
+        },
+        {
+          "id": "upper_soffit_front",
+          "shape": "box",
+          "local_pos": [
+            -0.135,
+            2.43,
+            0.52
+          ],
+          "size": [
+            0.34,
+            0.46,
+            1.26
+          ],
+          "material_ref": "glossy_white_lacquer",
+          "part_role": "upper_soffit"
+        },
+        {
+          "id": "upper_microwave_bay",
+          "shape": "box",
+          "local_pos": [
+            -0.135,
+            2.09,
+            -0.52
+          ],
+          "size": [
+            0.34,
+            1.14,
+            0.8
+          ],
+          "material_ref": "glossy_white_lacquer",
+          "part_role": "microwave_bay"
+        },
+        {
+          "id": "upper_hood_bay",
+          "shape": "box",
+          "local_pos": [
+            -0.135,
+            2.11,
+            -1.48
+          ],
+          "size": [
+            0.34,
+            1.1,
+            1.1
+          ],
+          "material_ref": "glossy_white_lacquer",
+          "part_role": "hood_bay"
+        },
+        {
+          "id": "faucet_stem",
+          "shape": "cylinder",
+          "local_pos": [
+            -0.23,
+            1.03,
+            0.94
+          ],
+          "radius": 0.018,
+          "height": 0.26,
+          "material_ref": "matte_black_steel",
+          "part_role": "faucet_body"
+        }
+      ],
+      "links": [
+        {
+          "id": "fridge_door_upper",
+          "parent_id": "kitchen_cabinet_system",
+          "semantic_class": "refrigerator_door",
+          "link_origin_world": [
+            -1.441,
+            1.78,
+            1.447
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "joint": {
+            "name": "j_fridge_door_upper",
+            "type": "revolute",
+            "anchor_world": [
+              -1.441,
+              1.78,
+              1.447
+            ],
+            "axis": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "lower": 0.0,
+            "upper": 1.45,
+            "unit": "rad",
+            "stiffness": 18.0,
+            "damping": 3.2,
+            "friction": 0.25,
+            "max_effort": 28.0,
+            "manipulation_dir": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "mass_kg": 14.5,
+          "com_local": [
+            0.0,
+            0.0,
+            -0.37
+          ],
+          "inertia_diag": [
+            4.153767,
+            0.662631,
+            3.493031
+          ],
+          "colliders": [
+            {
+              "id": "fridge_panel",
+              "shape": "box",
+              "local_pos": [
+                0.0,
+                0.0,
+                -0.375
+              ],
+              "size": [
+                0.026,
+                1.7,
+                0.73
+              ],
+              "material_ref": "glossy_white_lacquer",
+              "part_role": "door_panel"
+            },
+            {
+              "id": "fridge_pull_lip",
+              "shape": "box",
+              "local_pos": [
+                0.022,
+                -0.45,
+                -0.715
+              ],
+              "size": [
+                0.018,
+                0.16,
+                0.018
+              ],
+              "material_ref": "matte_black_steel",
+              "part_role": "handle"
+            }
+          ],
+          "grasp_frames": [
+            {
+              "id": "fridge_pull",
+              "part_id": "fridge_pull_lip",
+              "grasp_type": "pull_handle",
+              "local_pos": [
+                0.028,
+                -0.45,
+                -0.715
+              ],
+              "approach_dir": [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              "closing_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "jaw_width_m": 0.018,
+              "max_open_m": 0.044,
+              "quality_score": 0.96
+            }
+          ]
+        },
+        {
+          "id": "glass_cabinet_door_L",
+          "parent_id": "kitchen_cabinet_system",
+          "semantic_class": "cabinet_door",
+          "link_origin_world": [
+            -1.701,
+            1.84,
+            0.617
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "joint": {
+            "name": "j_glass_cabinet_door_L",
+            "type": "revolute",
+            "anchor_world": [
+              -1.701,
+              1.84,
+              0.617
+            ],
+            "axis": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "lower": 0.0,
+            "upper": 1.48,
+            "unit": "rad",
+            "stiffness": 14.0,
+            "damping": 2.4,
+            "friction": 0.18,
+            "max_effort": 18.0,
+            "manipulation_dir": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "mass_kg": 4.2,
+          "com_local": [
+            0.0,
+            0.0,
+            -0.295
+          ],
+          "inertia_diag": [
+            0.274295,
+            0.122037,
+            0.152662
+          ],
+          "colliders": [
+            {
+              "id": "glass_door_L_panel",
+              "shape": "box",
+              "local_pos": [
+                0.0,
+                0.0,
+                -0.295
+              ],
+              "size": [
+                0.022,
+                0.66,
+                0.58
+              ],
+              "material_ref": "smoked_glass",
+              "part_role": "glass_door"
+            },
+            {
+              "id": "glass_door_L_handle",
+              "shape": "box",
+              "local_pos": [
+                0.02,
+                -0.22,
+                -0.56
+              ],
+              "size": [
+                0.018,
+                0.11,
+                0.016
+              ],
+              "material_ref": "matte_black_steel",
+              "part_role": "handle"
+            }
+          ],
+          "grasp_frames": [
+            {
+              "id": "glass_L_pull",
+              "part_id": "glass_door_L_handle",
+              "grasp_type": "pull_handle",
+              "local_pos": [
+                0.026,
+                -0.22,
+                -0.56
+              ],
+              "approach_dir": [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              "closing_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "jaw_width_m": 0.016,
+              "max_open_m": 0.042,
+              "quality_score": 0.95
+            }
+          ]
+        },
+        {
+          "id": "glass_cabinet_door_R",
+          "parent_id": "kitchen_cabinet_system",
+          "semantic_class": "cabinet_door",
+          "link_origin_world": [
+            -1.701,
+            1.84,
+            -0.603
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "joint": {
+            "name": "j_glass_cabinet_door_R",
+            "type": "revolute",
+            "anchor_world": [
+              -1.701,
+              1.84,
+              -0.603
+            ],
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "lower": 0.0,
+            "upper": 1.48,
+            "unit": "rad",
+            "stiffness": 14.0,
+            "damping": 2.4,
+            "friction": 0.18,
+            "max_effort": 18.0,
+            "manipulation_dir": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "mass_kg": 4.2,
+          "com_local": [
+            0.0,
+            0.0,
+            0.295
+          ],
+          "inertia_diag": [
+            0.274295,
+            0.122037,
+            0.152662
+          ],
+          "colliders": [
+            {
+              "id": "glass_door_R_panel",
+              "shape": "box",
+              "local_pos": [
+                0.0,
+                0.0,
+                0.295
+              ],
+              "size": [
+                0.022,
+                0.66,
+                0.58
+              ],
+              "material_ref": "smoked_glass",
+              "part_role": "glass_door"
+            },
+            {
+              "id": "glass_door_R_handle",
+              "shape": "box",
+              "local_pos": [
+                0.02,
+                -0.22,
+                0.56
+              ],
+              "size": [
+                0.018,
+                0.11,
+                0.016
+              ],
+              "material_ref": "matte_black_steel",
+              "part_role": "handle"
+            }
+          ],
+          "grasp_frames": [
+            {
+              "id": "glass_R_pull",
+              "part_id": "glass_door_R_handle",
+              "grasp_type": "pull_handle",
+              "local_pos": [
+                0.026,
+                -0.22,
+                0.56
+              ],
+              "approach_dir": [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              "closing_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "jaw_width_m": 0.016,
+              "max_open_m": 0.042,
+              "quality_score": 0.95
+            }
+          ]
+        },
+        {
+          "id": "under_sink_door_L",
+          "parent_id": "kitchen_cabinet_system",
+          "semantic_class": "cabinet_door",
+          "link_origin_world": [
+            -1.441,
+            0.47,
+            0.647
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "joint": {
+            "name": "j_under_sink_door_L",
+            "type": "revolute",
+            "anchor_world": [
+              -1.441,
+              0.47,
+              0.647
+            ],
+            "axis": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "lower": 0.0,
+            "upper": 1.5,
+            "unit": "rad",
+            "stiffness": 15.0,
+            "damping": 2.6,
+            "friction": 0.2,
+            "max_effort": 20.0,
+            "manipulation_dir": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "mass_kg": 4.6,
+          "com_local": [
+            0.0,
+            0.0,
+            -0.28
+          ],
+          "inertia_diag": [
+            0.314678,
+            0.116144,
+            0.198906
+          ],
+          "colliders": [
+            {
+              "id": "sink_door_panel",
+              "shape": "box",
+              "local_pos": [
+                0.0,
+                0.0,
+                -0.28
+              ],
+              "size": [
+                0.022,
+                0.72,
+                0.54
+              ],
+              "material_ref": "glossy_white_lacquer",
+              "part_role": "door_panel"
+            },
+            {
+              "id": "sink_door_pull",
+              "shape": "box",
+              "local_pos": [
+                0.02,
+                0.3,
+                -0.52
+              ],
+              "size": [
+                0.018,
+                0.02,
+                0.06
+              ],
+              "material_ref": "matte_black_steel",
+              "part_role": "gola_pull"
+            }
+          ],
+          "grasp_frames": [
+            {
+              "id": "sink_door_grasp",
+              "part_id": "sink_door_pull",
+              "grasp_type": "pull_handle",
+              "local_pos": [
+                0.026,
+                0.3,
+                -0.52
+              ],
+              "approach_dir": [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              "closing_axis": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "jaw_width_m": 0.02,
+              "max_open_m": 0.046,
+              "quality_score": 0.94
+            }
+          ]
+        },
+        {
+          "id": "kitchen_drawer_upper",
+          "parent_id": "kitchen_cabinet_system",
+          "semantic_class": "cabinet_drawer",
+          "link_origin_world": [
+            -1.441,
+            0.655,
+            -1.513
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "joint": {
+            "name": "j_kitchen_drawer_upper",
+            "type": "prismatic",
+            "anchor_world": [
+              -1.441,
+              0.655,
+              -1.513
+            ],
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "lower": 0.0,
+            "upper": 0.36,
+            "unit": "m",
+            "stiffness": 22.0,
+            "damping": 5.5,
+            "friction": 0.45,
+            "max_effort": 35.0,
+            "manipulation_dir": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "mass_kg": 6.4,
+          "com_local": [
+            -0.18,
+            0.0,
+            0.0
+          ],
+          "inertia_diag": [
+            0.297867,
+            0.349867,
+            0.154507
+          ],
+          "colliders": [
+            {
+              "id": "drawer_u_front",
+              "shape": "box",
+              "local_pos": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "size": [
+                0.022,
+                0.31,
+                0.68
+              ],
+              "material_ref": "glossy_white_lacquer",
+              "part_role": "drawer_front"
+            },
+            {
+              "id": "drawer_u_tray",
+              "shape": "box",
+              "local_pos": [
+                -0.21,
+                -0.06,
+                0.0
+              ],
+              "size": [
+                0.38,
+                0.14,
+                0.62
+              ],
+              "material_ref": "glossy_white_lacquer",
+              "part_role": "drawer_box"
+            },
+            {
+              "id": "drawer_u_pull",
+              "shape": "box",
+              "local_pos": [
+                0.02,
+                0.125,
+                0.0
+              ],
+              "size": [
+                0.018,
+                0.02,
+                0.18
+              ],
+              "material_ref": "matte_black_steel",
+              "part_role": "pull_rail"
+            }
+          ],
+          "grasp_frames": [
+            {
+              "id": "drawer_u_grasp",
+              "part_id": "drawer_u_pull",
+              "grasp_type": "pull_handle",
+              "local_pos": [
+                0.026,
+                0.125,
+                0.0
+              ],
+              "approach_dir": [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              "closing_axis": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "jaw_width_m": 0.02,
+              "max_open_m": 0.048,
+              "quality_score": 0.98
+            }
+          ]
+        },
+        {
+          "id": "kitchen_drawer_lower",
+          "parent_id": "kitchen_cabinet_system",
+          "semantic_class": "cabinet_drawer",
+          "link_origin_world": [
+            -1.441,
+            0.285,
+            -1.513
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "joint": {
+            "name": "j_kitchen_drawer_lower",
+            "type": "prismatic",
+            "anchor_world": [
+              -1.441,
+              0.285,
+              -1.513
+            ],
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "lower": 0.0,
+            "upper": 0.36,
+            "unit": "m",
+            "stiffness": 24.0,
+            "damping": 6.0,
+            "friction": 0.5,
+            "max_effort": 38.0,
+            "manipulation_dir": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "mass_kg": 7.8,
+          "com_local": [
+            -0.18,
+            0.0,
+            0.0
+          ],
+          "inertia_diag": [
+            0.36712,
+            0.4264,
+            0.1924
+          ],
+          "colliders": [
+            {
+              "id": "drawer_l_front",
+              "shape": "box",
+              "local_pos": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "size": [
+                0.022,
+                0.32,
+                0.68
+              ],
+              "material_ref": "glossy_white_lacquer",
+              "part_role": "drawer_front"
+            },
+            {
+              "id": "drawer_l_tray",
+              "shape": "box",
+              "local_pos": [
+                -0.21,
+                -0.05,
+                0.0
+              ],
+              "size": [
+                0.38,
+                0.16,
+                0.62
+              ],
+              "material_ref": "glossy_white_lacquer",
+              "part_role": "drawer_box"
+            },
+            {
+              "id": "drawer_l_pull",
+              "shape": "box",
+              "local_pos": [
+                0.02,
+                0.13,
+                0.0
+              ],
+              "size": [
+                0.018,
+                0.02,
+                0.18
+              ],
+              "material_ref": "matte_black_steel",
+              "part_role": "pull_rail"
+            }
+          ],
+          "grasp_frames": [
+            {
+              "id": "drawer_l_grasp",
+              "part_id": "drawer_l_pull",
+              "grasp_type": "pull_handle",
+              "local_pos": [
+                0.026,
+                0.13,
+                0.0
+              ],
+              "approach_dir": [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              "closing_axis": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "jaw_width_m": 0.02,
+              "max_open_m": 0.048,
+              "quality_score": 0.98
+            }
+          ]
+        },
+        {
+          "id": "oven_door",
+          "parent_id": "kitchen_cabinet_system",
+          "semantic_class": "oven_door",
+          "link_origin_world": [
+            -1.441,
+            0.355,
+            -2.223
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "joint": {
+            "name": "j_oven_door",
+            "type": "revolute",
+            "anchor_world": [
+              -1.441,
+              0.355,
+              -2.223
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "lower": 0.0,
+            "upper": 1.42,
+            "unit": "rad",
+            "stiffness": 20.0,
+            "damping": 3.8,
+            "friction": 0.3,
+            "max_effort": 30.0,
+            "manipulation_dir": [
+              1.0,
+              -0.3,
+              0.0
+            ]
+          },
+          "mass_kg": 5.8,
+          "com_local": [
+            0.0,
+            0.24,
+            0.0
+          ],
+          "inertia_diag": [
+            0.269362,
+            0.163088,
+            0.107263
+          ],
+          "colliders": [
+            {
+              "id": "oven_glass_panel",
+              "shape": "box",
+              "local_pos": [
+                0.0,
+                0.245,
+                0.0
+              ],
+              "size": [
+                0.028,
+                0.47,
+                0.58
+              ],
+              "material_ref": "smoked_glass",
+              "part_role": "oven_door"
+            },
+            {
+              "id": "oven_bar_handle",
+              "shape": "box",
+              "local_pos": [
+                0.038,
+                0.42,
+                0.0
+              ],
+              "size": [
+                0.018,
+                0.02,
+                0.44
+              ],
+              "material_ref": "matte_black_steel",
+              "part_role": "handle"
+            }
+          ],
+          "grasp_frames": [
+            {
+              "id": "oven_handle_grasp",
+              "part_id": "oven_bar_handle",
+              "grasp_type": "pull_handle",
+              "local_pos": [
+                0.042,
+                0.42,
+                0.0
+              ],
+              "approach_dir": [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              "closing_axis": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "jaw_width_m": 0.02,
+              "max_open_m": 0.048,
+              "quality_score": 0.97
+            }
+          ]
+        },
+        {
+          "id": "faucet_lever",
+          "parent_id": "kitchen_cabinet_system",
+          "semantic_class": "faucet_handle",
+          "link_origin_world": [
+            -1.941,
+            1.01,
+            0.427
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "joint": {
+            "name": "j_faucet_lever",
+            "type": "revolute",
+            "anchor_world": [
+              -1.941,
+              1.01,
+              0.427
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "lower": 0.0,
+            "upper": 0.95,
+            "unit": "rad",
+            "stiffness": 6.0,
+            "damping": 0.8,
+            "friction": 0.06,
+            "max_effort": 5.0,
+            "manipulation_dir": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          },
+          "mass_kg": 0.16,
+          "com_local": [
+            0.04,
+            0.0,
+            0.0
+          ],
+          "inertia_diag": [
+            0.00018,
+            0.00022,
+            0.00022
+          ],
+          "colliders": [
+            {
+              "id": "lever_arm",
+              "shape": "box",
+              "local_pos": [
+                0.042,
+                0.0,
+                0.0
+              ],
+              "size": [
+                0.072,
+                0.014,
+                0.014
+              ],
+              "material_ref": "matte_black_steel",
+              "part_role": "lever"
+            }
+          ],
+          "grasp_frames": [
+            {
+              "id": "faucet_lever_grasp",
+              "part_id": "lever_arm",
+              "grasp_type": "power_lever",
+              "local_pos": [
+                0.064,
+                0.0,
+                0.0
+              ],
+              "approach_dir": [
+                0.0,
+                -1.0,
+                0.0
+              ],
+              "closing_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "jaw_width_m": 0.014,
+              "max_open_m": 0.04,
+              "quality_score": 0.92
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pedal_trash_bin",
+      "semantic_class": "trash_bin",
+      "root_world_pos": [
+        -1.161,
+        0.0,
+        -2.333
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "base_colliders": [
+        {
+          "id": "bin_cylinder",
+          "shape": "cylinder",
+          "local_pos": [
+            0.0,
+            0.13,
+            0.0
+          ],
+          "radius": 0.115,
+          "height": 0.26,
+          "material_ref": "glossy_white_lacquer",
+          "part_role": "bin_body"
+        },
+        {
+          "id": "bin_pedal",
+          "shape": "box",
+          "local_pos": [
+            0.0,
+            0.02,
+            0.132
+          ],
+          "size": [
+            0.062,
+            0.02,
+            0.038
+          ],
+          "material_ref": "matte_black_polymer",
+          "part_role": "step_pedal"
+        }
+      ],
+      "links": [
+        {
+          "id": "trash_bin_lid",
+          "parent_id": "pedal_trash_bin",
+          "semantic_class": "trash_bin_lid",
+          "link_origin_world": [
+            -1.161,
+            0.272,
+            -2.448
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "joint": {
+            "name": "j_trash_bin_lid",
+            "type": "revolute",
+            "anchor_world": [
+              -1.161,
+              0.272,
+              -2.448
+            ],
+            "axis": [
+              -1.0,
+              0.0,
+              0.0
+            ],
+            "lower": 0.0,
+            "upper": 1.38,
+            "unit": "rad",
+            "stiffness": 8.0,
+            "damping": 1.2,
+            "friction": 0.08,
+            "max_effort": 8.0,
+            "manipulation_dir": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          },
+          "mass_kg": 0.34,
+          "com_local": [
+            0.0,
+            0.008,
+            0.115
+          ],
+          "inertia_diag": [
+            0.001138,
+            0.002248,
+            0.001138
+          ],
+          "colliders": [
+            {
+              "id": "lid_disk",
+              "shape": "cylinder",
+              "local_pos": [
+                0.0,
+                0.008,
+                0.115
+              ],
+              "radius": 0.115,
+              "height": 0.02,
+              "material_ref": "matte_black_polymer",
+              "part_role": "lid"
+            },
+            {
+              "id": "lid_tab",
+              "shape": "box",
+              "local_pos": [
+                0.0,
+                0.01,
+                0.244
+              ],
+              "size": [
+                0.032,
+                0.014,
+                0.022
+              ],
+              "material_ref": "matte_black_polymer",
+              "part_role": "lift_tab"
+            }
+          ],
+          "grasp_frames": [
+            {
+              "id": "lid_tab_grasp",
+              "part_id": "lid_tab",
+              "grasp_type": "pinch_knob",
+              "local_pos": [
+                0.0,
+                0.012,
+                0.246
+              ],
+              "approach_dir": [
+                0.0,
+                -1.0,
+                0.0
+              ],
+              "closing_axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "jaw_width_m": 0.032,
+              "max_open_m": 0.058,
+              "quality_score": 0.94
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rear_window_assembly",
+      "semantic_class": "window",
+      "root_world_pos": [
+        -0.126,
+        1.279,
+        -2.623
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "base_colliders": [
+        {
+          "id": "win_frame_L",
+          "shape": "box",
+          "local_pos": [
+            -0.395,
+            0.581,
+            0.01
+          ],
+          "size": [
+            0.055,
+            1.142,
+            0.09
+          ],
+          "material_ref": "matte_black_steel",
+          "part_role": "jamb"
+        },
+        {
+          "id": "win_frame_R",
+          "shape": "box",
+          "local_pos": [
+            0.395,
+            0.581,
+            0.01
+          ],
+          "size": [
+            0.055,
+            1.142,
+            0.09
+          ],
+          "material_ref": "matte_black_steel",
+          "part_role": "jamb"
+        },
+        {
+          "id": "win_shutter_box",
+          "shape": "box",
+          "local_pos": [
+            0.0,
+            1.042,
+            0.02
+          ],
+          "size": [
+            0.85,
+            0.22,
+            0.07
+          ],
+          "material_ref": "matte_black_steel",
+          "part_role": "shutter_box"
+        }
+      ],
+      "links": [
+        {
+          "id": "window_sash",
+          "parent_id": "rear_window_assembly",
+          "semantic_class": "window_sash",
+          "link_origin_world": [
+            -0.474,
+            1.799,
+            -2.588
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "joint": {
+            "name": "j_window_sash",
+            "type": "revolute",
+            "anchor_world": [
+              -0.474,
+              1.799,
+              -2.588
+            ],
+            "axis": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "lower": 0.0,
+            "upper": 1.15,
+            "unit": "rad",
+            "stiffness": 18.0,
+            "damping": 3.4,
+            "friction": 0.28,
+            "max_effort": 26.0,
+            "manipulation_dir": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "mass_kg": 9.8,
+          "com_local": [
+            0.349,
+            0.0,
+            0.0
+          ],
+          "inertia_diag": [
+            0.539771,
+            0.390122,
+            0.927279
+          ],
+          "colliders": [
+            {
+              "id": "sash_frame",
+              "shape": "box",
+              "local_pos": [
+                0.349,
+                0.0,
+                0.0
+              ],
+              "size": [
+                0.69,
+                0.812,
+                0.034
+              ],
+              "material_ref": "matte_black_steel",
+              "part_role": "sash"
+            },
+            {
+              "id": "sash_handle",
+              "shape": "box",
+              "local_pos": [
+                0.665,
+                -0.04,
+                0.034
+              ],
+              "size": [
+                0.018,
+                0.11,
+                0.022
+              ],
+              "material_ref": "matte_black_steel",
+              "part_role": "window_handle"
+            }
+          ],
+          "grasp_frames": [
+            {
+              "id": "sash_handle_grasp",
+              "part_id": "sash_handle",
+              "grasp_type": "pull_handle",
+              "local_pos": [
+                0.665,
+                -0.04,
+                0.042
+              ],
+              "approach_dir": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "closing_axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "jaw_width_m": 0.018,
+              "max_open_m": 0.044,
+              "quality_score": 0.95
+            }
+          ]
+        },
+        {
+          "id": "roller_shutter",
+          "parent_id": "rear_window_assembly",
+          "semantic_class": "window_shutter",
+          "link_origin_world": [
+            -0.126,
+            1.816,
+            -2.655
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "joint": {
+            "name": "j_roller_shutter",
+            "type": "prismatic",
+            "anchor_world": [
+              -0.126,
+              1.816,
+              -2.655
+            ],
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "lower": 0.0,
+            "upper": 0.34,
+            "unit": "m",
+            "stiffness": 24.0,
+            "damping": 5.0,
+            "friction": 0.35,
+            "max_effort": 30.0,
+            "manipulation_dir": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          },
+          "mass_kg": 4.5,
+          "com_local": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "inertia_diag": [
+            0.08655,
+            0.1839,
+            0.27015
+          ],
+          "colliders": [
+            {
+              "id": "shutter_curtain",
+              "shape": "box",
+              "local_pos": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "size": [
+                0.7,
+                0.48,
+                0.018
+              ],
+              "material_ref": "brushed_shutter_alu",
+              "part_role": "slatted_shutter"
+            }
+          ],
+          "grasp_frames": []
+        }
+      ]
+    },
+    {
+      "id": "wall_ac_unit",
+      "semantic_class": "air_conditioner",
+      "root_world_pos": [
+        1.18,
+        2.2,
+        -2.453
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "base_colliders": [
+        {
+          "id": "ac_chassis",
+          "shape": "box",
+          "local_pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size": [
+            0.86,
+            0.27,
+            0.2
+          ],
+          "material_ref": "glossy_white_lacquer",
+          "part_role": "ac_body"
+        }
+      ],
+      "links": [
+        {
+          "id": "ac_louver",
+          "parent_id": "wall_ac_unit",
+          "semantic_class": "ac_louver",
+          "link_origin_world": [
+            1.18,
+            2.045,
+            -2.373
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "joint": {
+            "name": "j_ac_louver",
+            "type": "revolute",
+            "anchor_world": [
+              1.18,
+              2.045,
+              -2.373
+            ],
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "lower": 0.0,
+            "upper": 1.12,
+            "unit": "rad",
+            "stiffness": 6.0,
+            "damping": 0.9,
+            "friction": 0.06,
+            "max_effort": 6.0,
+            "manipulation_dir": [
+              0.0,
+              -0.5,
+              0.86
+            ]
+          },
+          "mass_kg": 0.28,
+          "com_local": [
+            0.0,
+            -0.012,
+            0.018
+          ],
+          "inertia_diag": [
+            5e-05,
+            0.012823,
+            0.012782
+          ],
+          "colliders": [
+            {
+              "id": "louver_blade",
+              "shape": "box",
+              "local_pos": [
+                0.0,
+                -0.012,
+                0.018
+              ],
+              "size": [
+                0.74,
+                0.012,
+                0.042
+              ],
+              "material_ref": "glossy_white_lacquer",
+              "part_role": "vane"
+            }
+          ],
+          "grasp_frames": [
+            {
+              "id": "louver_edge_grasp",
+              "part_id": "louver_blade",
+              "grasp_type": "pinch_knob",
+              "local_pos": [
+                0.0,
+                -0.012,
+                0.034
+              ],
+              "approach_dir": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "closing_axis": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "jaw_width_m": 0.012,
+              "max_open_m": 0.038,
+              "quality_score": 0.88
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "manipulable_props": [
+    {
+      "id": "chair_front_head",
+      "semantic_class": "dining_chair",
+      "world_pos": [
+        0.476,
+        0.0,
+        0.627
+      ],
+      "world_rot_deg": [
+        0.0,
+        180.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "primary_material": "charcoal_velvet",
+      "volume_m3": 0.024,
+      "mass_kg": 5.4,
+      "com_local": [
+        0.0,
+        0.36,
+        -0.02
+      ],
+      "inertia_diag": [
+        0.28,
+        0.22,
+        0.28
+      ],
+      "support_radius_m": 0.2,
+      "colliders": [
+        {
+          "id": "leg_frame_L",
+          "shape": "box",
+          "local_pos": [
+            -0.185,
+            0.21,
+            0.0
+          ],
+          "size": [
+            0.036,
+            0.42,
+            0.406
+          ],
+          "material_ref": "matte_black_steel",
+          "part_role": "leg"
+        },
+        {
+          "id": "leg_frame_R",
+          "shape": "box",
+          "local_pos": [
+            0.185,
+            0.21,
+            0.0
+          ],
+          "size": [
+            0.036,
+            0.42,
+            0.406
+          ],
+          "material_ref": "matte_black_steel",
+          "part_role": "leg"
+        },
+        {
+          "id": "seat_cushion",
+          "shape": "box",
+          "local_pos": [
+            0.0,
+            0.448,
+            0.005
+          ],
+          "size": [
+            0.44,
+            0.056,
+            0.43
+          ],
+          "material_ref": "charcoal_velvet",
+          "part_role": "seat"
+        },
+        {
+          "id": "backrest_shell",
+          "shape": "box",
+          "local_pos": [
+            0.0,
+            0.666,
+            -0.195
+          ],
+          "size": [
+            0.43,
+            0.38,
+            0.044
+          ],
+          "material_ref": "charcoal_velvet",
+          "part_role": "backrest"
+        }
+      ],
+      "grasp_frames": [
+        {
+          "id": "backrest_top_grasp",
+          "part_id": "backrest_shell",
+          "grasp_type": "antipodal_rim",
+          "local_pos": [
+            0.0,
+            0.838,
+            -0.195
+          ],
+          "approach_dir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "closing_axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "jaw_width_m": 0.044,
+          "max_open_m": 0.072,
+          "quality_score": 0.96
+        }
+      ]
+    },
+    {
+      "id": "chair_back_head",
+      "semantic_class": "dining_chair",
+      "world_pos": [
+        0.236,
+        0.0,
+        -1.373
+      ],
+      "world_rot_deg": [
+        0.0,
+        8.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "primary_material": "charcoal_velvet",
+      "volume_m3": 0.024,
+      "mass_kg": 5.4,
+      "com_local": [
+        0.0,
+        0.36,
+        -0.02
+      ],
+      "inertia_diag": [
+        0.28,
+        0.22,
+        0.28
+      ],
+      "support_radius_m": 0.2,
+      "colliders": [
+        {
+          "id": "leg_frame_L",
+          "shape": "box",
+          "local_pos": [
+            -0.185,
+            0.21,
+            0.0
+          ],
+          "size": [
+            0.036,
+            0.42,
+            0.406
+          ],
+          "material_ref": "matte_black_steel",
+          "part_role": "leg"
+        },
+        {
+          "id": "leg_frame_R",
+          "shape": "box",
+          "local_pos": [
+            0.185,
+            0.21,
+            0.0
+          ],
+          "size": [
+            0.036,
+            0.42,
+            0.406
+          ],
+          "material_ref": "matte_black_steel",
+          "part_role": "leg"
+        },
+        {
+          "id": "seat_cushion",
+          "shape": "box",
+          "local_pos": [
+            0.0,
+            0.448,
+            0.005
+          ],
+          "size": [
+            0.44,
+            0.056,
+            0.43
+          ],
+          "material_ref": "charcoal_velvet",
+          "part_role": "seat"
+        },
+        {
+          "id": "backrest_shell",
+          "shape": "box",
+          "local_pos": [
+            0.0,
+            0.666,
+            -0.195
+          ],
+          "size": [
+            0.43,
+            0.38,
+            0.044
+          ],
+          "material_ref": "charcoal_velvet",
+          "part_role": "backrest"
+        }
+      ],
+      "grasp_frames": [
+        {
+          "id": "backrest_top_grasp",
+          "part_id": "backrest_shell",
+          "grasp_type": "antipodal_rim",
+          "local_pos": [
+            0.0,
+            0.838,
+            -0.195
+          ],
+          "approach_dir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "closing_axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "jaw_width_m": 0.044,
+          "max_open_m": 0.072,
+          "quality_score": 0.96
+        }
+      ]
+    },
+    {
+      "id": "chair_left_front",
+      "semantic_class": "dining_chair",
+      "world_pos": [
+        -0.204,
+        0.0,
+        -0.033
+      ],
+      "world_rot_deg": [
+        0.0,
+        86.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "primary_material": "charcoal_velvet",
+      "volume_m3": 0.024,
+      "mass_kg": 5.4,
+      "com_local": [
+        0.0,
+        0.36,
+        -0.02
+      ],
+      "inertia_diag": [
+        0.28,
+        0.22,
+        0.28
+      ],
+      "support_radius_m": 0.2,
+      "colliders": [
+        {
+          "id": "leg_frame_L",
+          "shape": "box",
+          "local_pos": [
+            -0.185,
+            0.21,
+            0.0
+          ],
+          "size": [
+            0.036,
+            0.42,
+            0.406
+          ],
+          "material_ref": "matte_black_steel",
+          "part_role": "leg"
+        },
+        {
+          "id": "leg_frame_R",
+          "shape": "box",
+          "local_pos": [
+            0.185,
+            0.21,
+            0.0
+          ],
+          "size": [
+            0.036,
+            0.42,
+            0.406
+          ],
+          "material_ref": "matte_black_steel",
+          "part_role": "leg"
+        },
+        {
+          "id": "seat_cushion",
+          "shape": "box",
+          "local_pos": [
+            0.0,
+            0.448,
+            0.005
+          ],
+          "size": [
+            0.44,
+            0.056,
+            0.43
+          ],
+          "material_ref": "charcoal_velvet",
+          "part_role": "seat"
+        },
+        {
+          "id": "backrest_shell",
+          "shape": "box",
+          "local_pos": [
+            0.0,
+            0.666,
+            -0.195
+          ],
+          "size": [
+            0.43,
+            0.38,
+            0.044
+          ],
+          "material_ref": "charcoal_velvet",
+          "part_role": "backrest"
+        }
+      ],
+      "grasp_frames": [
+        {
+          "id": "backrest_top_grasp",
+          "part_id": "backrest_shell",
+          "grasp_type": "antipodal_rim",
+          "local_pos": [
+            0.0,
+            0.838,
+            -0.195
+          ],
+          "approach_dir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "closing_axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "jaw_width_m": 0.044,
+          "max_open_m": 0.072,
+          "quality_score": 0.96
+        }
+      ]
+    },
+    {
+      "id": "chair_left_back",
+      "semantic_class": "dining_chair",
+      "world_pos": [
+        -0.224,
+        0.0,
+        -0.693
+      ],
+      "world_rot_deg": [
+        0.0,
+        93.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "primary_material": "charcoal_velvet",
+      "volume_m3": 0.024,
+      "mass_kg": 5.4,
+      "com_local": [
+        0.0,
+        0.36,
+        -0.02
+      ],
+      "inertia_diag": [
+        0.28,
+        0.22,
+        0.28
+      ],
+      "support_radius_m": 0.2,
+      "colliders": [
+        {
+          "id": "leg_frame_L",
+          "shape": "box",
+          "local_pos": [
+            -0.185,
+            0.21,
+            0.0
+          ],
+          "size": [
+            0.036,
+            0.42,
+            0.406
+          ],
+          "material_ref": "matte_black_steel",
+          "part_role": "leg"
+        },
+        {
+          "id": "leg_frame_R",
+          "shape": "box",
+          "local_pos": [
+            0.185,
+            0.21,
+            0.0
+          ],
+          "size": [
+            0.036,
+            0.42,
+            0.406
+          ],
+          "material_ref": "matte_black_steel",
+          "part_role": "leg"
+        },
+        {
+          "id": "seat_cushion",
+          "shape": "box",
+          "local_pos": [
+            0.0,
+            0.448,
+            0.005
+          ],
+          "size": [
+            0.44,
+            0.056,
+            0.43
+          ],
+          "material_ref": "charcoal_velvet",
+          "part_role": "seat"
+        },
+        {
+          "id": "backrest_shell",
+          "shape": "box",
+          "local_pos": [
+            0.0,
+            0.666,
+            -0.195
+          ],
+          "size": [
+            0.43,
+            0.38,
+            0.044
+          ],
+          "material_ref": "charcoal_velvet",
+          "part_role": "backrest"
+        }
+      ],
+      "grasp_frames": [
+        {
+          "id": "backrest_top_grasp",
+          "part_id": "backrest_shell",
+          "grasp_type": "antipodal_rim",
+          "local_pos": [
+            0.0,
+            0.838,
+            -0.195
+          ],
+          "approach_dir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "closing_axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "jaw_width_m": 0.044,
+          "max_open_m": 0.072,
+          "quality_score": 0.96
+        }
+      ]
+    },
+    {
+      "id": "chair_right_front",
+      "semantic_class": "dining_chair",
+      "world_pos": [
+        1.096,
+        0.0,
+        -0.053
+      ],
+      "world_rot_deg": [
+        0.0,
+        -84.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "primary_material": "charcoal_velvet",
+      "volume_m3": 0.024,
+      "mass_kg": 5.4,
+      "com_local": [
+        0.0,
+        0.36,
+        -0.02
+      ],
+      "inertia_diag": [
+        0.28,
+        0.22,
+        0.28
+      ],
+      "support_radius_m": 0.2,
+      "colliders": [
+        {
+          "id": "leg_frame_L",
+          "shape": "box",
+          "local_pos": [
+            -0.185,
+            0.21,
+            0.0
+          ],
+          "size": [
+            0.036,
+            0.42,
+            0.406
+          ],
+          "material_ref": "matte_black_steel",
+          "part_role": "leg"
+        },
+        {
+          "id": "leg_frame_R",
+          "shape": "box",
+          "local_pos": [
+            0.185,
+            0.21,
+            0.0
+          ],
+          "size": [
+            0.036,
+            0.42,
+            0.406
+          ],
+          "material_ref": "matte_black_steel",
+          "part_role": "leg"
+        },
+        {
+          "id": "seat_cushion",
+          "shape": "box",
+          "local_pos": [
+            0.0,
+            0.448,
+            0.005
+          ],
+          "size": [
+            0.44,
+            0.056,
+            0.43
+          ],
+          "material_ref": "charcoal_velvet",
+          "part_role": "seat"
+        },
+        {
+          "id": "backrest_shell",
+          "shape": "box",
+          "local_pos": [
+            0.0,
+            0.666,
+            -0.195
+          ],
+          "size": [
+            0.43,
+            0.38,
+            0.044
+          ],
+          "material_ref": "charcoal_velvet",
+          "part_role": "backrest"
+        }
+      ],
+      "grasp_frames": [
+        {
+          "id": "backrest_top_grasp",
+          "part_id": "backrest_shell",
+          "grasp_type": "antipodal_rim",
+          "local_pos": [
+            0.0,
+            0.838,
+            -0.195
+          ],
+          "approach_dir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "closing_axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "jaw_width_m": 0.044,
+          "max_open_m": 0.072,
+          "quality_score": 0.96
+        }
+      ]
+    },
+    {
+      "id": "chair_right_back",
+      "semantic_class": "dining_chair",
+      "world_pos": [
+        1.086,
+        0.0,
+        -0.693
+      ],
+      "world_rot_deg": [
+        0.0,
+        -92.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "primary_material": "charcoal_velvet",
+      "volume_m3": 0.024,
+      "mass_kg": 5.4,
+      "com_local": [
+        0.0,
+        0.36,
+        -0.02
+      ],
+      "inertia_diag": [
+        0.28,
+        0.22,
+        0.28
+      ],
+      "support_radius_m": 0.2,
+      "colliders": [
+        {
+          "id": "leg_frame_L",
+          "shape": "box",
+          "local_pos": [
+            -0.185,
+            0.21,
+            0.0
+          ],
+          "size": [
+            0.036,
+            0.42,
+            0.406
+          ],
+          "material_ref": "matte_black_steel",
+          "part_role": "leg"
+        },
+        {
+          "id": "leg_frame_R",
+          "shape": "box",
+          "local_pos": [
+            0.185,
+            0.21,
+            0.0
+          ],
+          "size": [
+            0.036,
+            0.42,
+            0.406
+          ],
+          "material_ref": "matte_black_steel",
+          "part_role": "leg"
+        },
+        {
+          "id": "seat_cushion",
+          "shape": "box",
+          "local_pos": [
+            0.0,
+            0.448,
+            0.005
+          ],
+          "size": [
+            0.44,
+            0.056,
+            0.43
+          ],
+          "material_ref": "charcoal_velvet",
+          "part_role": "seat"
+        },
+        {
+          "id": "backrest_shell",
+          "shape": "box",
+          "local_pos": [
+            0.0,
+            0.666,
+            -0.195
+          ],
+          "size": [
+            0.43,
+            0.38,
+            0.044
+          ],
+          "material_ref": "charcoal_velvet",
+          "part_role": "backrest"
+        }
+      ],
+      "grasp_frames": [
+        {
+          "id": "backrest_top_grasp",
+          "part_id": "backrest_shell",
+          "grasp_type": "antipodal_rim",
+          "local_pos": [
+            0.0,
+            0.838,
+            -0.195
+          ],
+          "approach_dir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "closing_axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "jaw_width_m": 0.044,
+          "max_open_m": 0.072,
+          "quality_score": 0.96
+        }
+      ]
+    },
+    {
+      "id": "woven_placemat",
+      "semantic_class": "placemat",
+      "world_pos": [
+        0.456,
+        0.75,
+        -0.433
+      ],
+      "world_rot_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "primary_material": "woven_jute_mat",
+      "volume_m3": 0.00136,
+      "mass_kg": 0.24,
+      "com_local": [
+        0.0,
+        0.006,
+        0.0
+      ],
+      "inertia_diag": [
+        0.002169,
+        0.004332,
+        0.002169
+      ],
+      "support_radius_m": 0.19,
+      "colliders": [
+        {
+          "id": "placemat_disk",
+          "shape": "cylinder",
+          "local_pos": [
+            0.0,
+            0.006,
+            0.0
+          ],
+          "radius": 0.19,
+          "height": 0.012,
+          "material_ref": "woven_jute_mat",
+          "part_role": "mat"
+        },
+        {
+          "id": "placemat_edge_tab",
+          "shape": "box",
+          "local_pos": [
+            0.205,
+            0.007,
+            0.0
+          ],
+          "size": [
+            0.028,
+            0.014,
+            0.032
+          ],
+          "material_ref": "woven_jute_mat",
+          "part_role": "pull_tab"
+        }
+      ],
+      "grasp_frames": [
+        {
+          "id": "placemat_rim_grasp",
+          "part_id": "placemat_edge_tab",
+          "grasp_type": "antipodal_rim",
+          "local_pos": [
+            0.208,
+            0.012,
+            0.0
+          ],
+          "approach_dir": [
+            -0.707,
+            -0.707,
+            0.0
+          ],
+          "closing_axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "jaw_width_m": 0.032,
+          "max_open_m": 0.058,
+          "quality_score": 0.91
+        }
+      ],
+      "support_surfaces": [
+        {
+          "id": "placemat_top",
+          "top_y": 0.012,
+          "x_range": [
+            -0.185,
+            0.185
+          ],
+          "z_range": [
+            -0.185,
+            0.185
+          ],
+          "local_space": true
+        }
+      ]
+    },
+    {
+      "id": "burgundy_vase",
+      "semantic_class": "floral_vase",
+      "world_pos": [
+        0.456,
+        0.762,
+        -0.433
+      ],
+      "world_rot_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "primary_material": "burgundy_glass",
+      "volume_m3": 0.00056,
+      "mass_kg": 1.38,
+      "com_local": [
+        0.0,
+        0.072,
+        0.0
+      ],
+      "inertia_diag": [
+        0.006736,
+        0.005343,
+        0.006736
+      ],
+      "support_radius_m": 0.086,
+      "colliders": [
+        {
+          "id": "vase_base",
+          "shape": "cylinder",
+          "local_pos": [
+            0.0,
+            0.012,
+            0.0
+          ],
+          "radius": 0.088,
+          "height": 0.024,
+          "material_ref": "burgundy_glass",
+          "part_role": "base"
+        },
+        {
+          "id": "vase_wall_0",
+          "shape": "box",
+          "local_pos": [
+            0.086,
+            0.106,
+            0.0
+          ],
+          "local_rot_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "size": [
+            0.02,
+            0.164,
+            0.095
+          ],
+          "material_ref": "burgundy_glass",
+          "part_role": "hollow_wall"
+        },
+        {
+          "id": "vase_wall_2",
+          "shape": "box",
+          "local_pos": [
+            0.0,
+            0.106,
+            0.086
+          ],
+          "local_rot_deg": [
+            0.0,
+            -90.0,
+            0.0
+          ],
+          "size": [
+            0.02,
+            0.164,
+            0.095
+          ],
+          "material_ref": "burgundy_glass",
+          "part_role": "hollow_wall"
+        },
+        {
+          "id": "vase_wall_4",
+          "shape": "box",
+          "local_pos": [
+            -0.086,
+            0.106,
+            0.0
+          ],
+          "local_rot_deg": [
+            0.0,
+            -180.0,
+            0.0
+          ],
+          "size": [
+            0.02,
+            0.164,
+            0.095
+          ],
+          "material_ref": "burgundy_glass",
+          "part_role": "hollow_wall"
+        },
+        {
+          "id": "vase_wall_6",
+          "shape": "box",
+          "local_pos": [
+            -0.0,
+            0.106,
+            -0.086
+          ],
+          "local_rot_deg": [
+            0.0,
+            -270.0,
+            0.0
+          ],
+          "size": [
+            0.02,
+            0.164,
+            0.095
+          ],
+          "material_ref": "burgundy_glass",
+          "part_role": "hollow_wall"
+        }
+      ],
+      "grasp_frames": [
+        {
+          "id": "rim_front_grasp",
+          "part_id": "vase_wall_2",
+          "grasp_type": "antipodal_rim",
+          "local_pos": [
+            0.0,
+            0.172,
+            0.086
+          ],
+          "approach_dir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "closing_axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "jaw_width_m": 0.02,
+          "max_open_m": 0.048,
+          "quality_score": 0.94,
+          "requires_aperture_id": "mouth_cavity"
+        },
+        {
+          "id": "rim_left_grasp",
+          "part_id": "vase_wall_4",
+          "grasp_type": "antipodal_rim",
+          "local_pos": [
+            -0.086,
+            0.172,
+            0.0
+          ],
+          "approach_dir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "closing_axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "jaw_width_m": 0.02,
+          "max_open_m": 0.048,
+          "quality_score": 0.93,
+          "requires_aperture_id": "mouth_cavity"
+        }
+      ],
+      "apertures": [
+        {
+          "id": "mouth_cavity",
+          "purpose": "hollow_vase_mouth_and_floral_stem_cavity",
+          "local_center": [
+            0.0,
+            0.112,
+            0.0
+          ],
+          "clear_extents": [
+            0.074,
+            0.12,
+            0.074
+          ],
+          "probe_axis": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "black_toaster",
+      "semantic_class": "toaster",
+      "world_pos": [
+        -1.821,
+        0.9,
+        -0.353
+      ],
+      "world_rot_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "primary_material": "matte_black_polymer",
+      "volume_m3": 0.0068,
+      "mass_kg": 1.48,
+      "com_local": [
+        0.0,
+        0.082,
+        0.0
+      ],
+      "inertia_diag": [
+        0.011704,
+        0.011066,
+        0.007354
+      ],
+      "support_radius_m": 0.082,
+      "colliders": [
+        {
+          "id": "toaster_body",
+          "shape": "box",
+          "local_pos": [
+            0.0,
+            0.09,
+            0.0
+          ],
+          "size": [
+            0.165,
+            0.18,
+            0.25
+          ],
+          "material_ref": "matte_black_polymer",
+          "part_role": "housing"
+        },
+        {
+          "id": "toaster_lever_knob",
+          "shape": "box",
+          "local_pos": [
+            0.095,
+            0.118,
+            0.0
+          ],
+          "size": [
+            0.024,
+            0.018,
+            0.036
+          ],
+          "material_ref": "matte_black_polymer",
+          "part_role": "lever"
+        }
+      ],
+      "grasp_frames": [
+        {
+          "id": "body_front_grasp",
+          "part_id": "toaster_body",
+          "grasp_type": "antipodal_body",
+          "local_pos": [
+            0.0,
+            0.078,
+            0.11
+          ],
+          "approach_dir": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "closing_axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "jaw_width_m": 0.165,
+          "max_open_m": 0.198,
+          "quality_score": 0.92
+        },
+        {
+          "id": "lever_pinch_grasp",
+          "part_id": "toaster_lever_knob",
+          "grasp_type": "pinch_knob",
+          "local_pos": [
+            0.098,
+            0.118,
+            0.0
+          ],
+          "approach_dir": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "closing_axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "jaw_width_m": 0.036,
+          "max_open_m": 0.064,
+          "quality_score": 0.94
+        }
+      ],
+      "allowed_grasp_zones": [
+        {
+          "id": "cool_front_lift_zone",
+          "part_id": "toaster_body",
+          "reason": "Insulated lower side housing & toaster lever",
+          "local_center": [
+            0.0,
+            0.072,
+            0.0
+          ],
+          "size": [
+            0.18,
+            0.09,
+            0.265
+          ]
+        }
+      ],
+      "forbidden_contact_zones": [
+        {
+          "id": "hot_toaster_slots",
+          "part_id": "toaster_body",
+          "reason": "220C heated top bread slots — thermal burn & electrical hazard",
+          "local_center": [
+            0.0,
+            0.192,
+            0.0
+          ],
+          "size": [
+            0.115,
+            0.048,
+            0.21
+          ]
+        }
+      ]
+    },
+    {
+      "id": "black_kettle",
+      "semantic_class": "electric_kettle",
+      "world_pos": [
+        -1.821,
+        0.9,
+        -0.793
+      ],
+      "world_rot_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "primary_material": "matte_black_polymer",
+      "volume_m3": 0.00095,
+      "mass_kg": 1.15,
+      "com_local": [
+        0.0,
+        0.088,
+        0.008
+      ],
+      "inertia_diag": [
+        0.006299,
+        0.003321,
+        0.006299
+      ],
+      "support_radius_m": 0.074,
+      "colliders": [
+        {
+          "id": "kettle_base",
+          "shape": "cylinder",
+          "local_pos": [
+            0.0,
+            0.014,
+            0.0
+          ],
+          "radius": 0.076,
+          "height": 0.028,
+          "material_ref": "matte_black_polymer",
+          "part_role": "base"
+        },
+        {
+          "id": "kettle_body",
+          "shape": "cylinder",
+          "local_pos": [
+            0.0,
+            0.118,
+            0.0
+          ],
+          "radius": 0.068,
+          "height": 0.18,
+          "material_ref": "matte_black_polymer",
+          "part_role": "body"
+        },
+        {
+          "id": "kettle_lid_knob",
+          "shape": "cylinder",
+          "local_pos": [
+            0.0,
+            0.22,
+            0.0
+          ],
+          "radius": 0.02,
+          "height": 0.024,
+          "material_ref": "matte_black_polymer",
+          "part_role": "lid_knob"
+        },
+        {
+          "id": "handle_top",
+          "shape": "box",
+          "local_pos": [
+            0.0,
+            0.184,
+            0.094
+          ],
+          "size": [
+            0.018,
+            0.016,
+            0.056
+          ],
+          "material_ref": "matte_black_polymer",
+          "part_role": "handle"
+        },
+        {
+          "id": "handle_bot",
+          "shape": "box",
+          "local_pos": [
+            0.0,
+            0.052,
+            0.094
+          ],
+          "size": [
+            0.018,
+            0.016,
+            0.056
+          ],
+          "material_ref": "matte_black_polymer",
+          "part_role": "handle"
+        },
+        {
+          "id": "handle_grip",
+          "shape": "box",
+          "local_pos": [
+            0.0,
+            0.118,
+            0.122
+          ],
+          "size": [
+            0.018,
+            0.148,
+            0.018
+          ],
+          "material_ref": "matte_black_polymer",
+          "part_role": "handle_grip"
+        },
+        {
+          "id": "kettle_spout",
+          "shape": "box",
+          "local_pos": [
+            0.0,
+            0.175,
+            -0.078
+          ],
+          "size": [
+            0.024,
+            0.036,
+            0.028
+          ],
+          "material_ref": "matte_black_polymer",
+          "part_role": "spout"
+        }
+      ],
+      "grasp_frames": [
+        {
+          "id": "handle_antipodal",
+          "part_id": "handle_grip",
+          "grasp_type": "antipodal_handle",
+          "local_pos": [
+            0.0,
+            0.118,
+            0.122
+          ],
+          "approach_dir": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "closing_axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "jaw_width_m": 0.018,
+          "max_open_m": 0.044,
+          "quality_score": 0.98,
+          "requires_aperture_id": "handle_aperture"
+        },
+        {
+          "id": "lid_knob_pinch",
+          "part_id": "kettle_lid_knob",
+          "grasp_type": "pinch_knob",
+          "local_pos": [
+            0.0,
+            0.222,
+            0.0
+          ],
+          "approach_dir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "closing_axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "jaw_width_m": 0.04,
+          "max_open_m": 0.068,
+          "quality_score": 0.9
+        }
+      ],
+      "apertures": [
+        {
+          "id": "handle_aperture",
+          "purpose": "parallel_jaw_finger_pass_through_kettle_handle_hole",
+          "local_center": [
+            0.0,
+            0.118,
+            0.09
+          ],
+          "clear_extents": [
+            0.046,
+            0.096,
+            0.036
+          ],
+          "probe_axis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "allowed_grasp_zones": [
+        {
+          "id": "insulated_handle_zone",
+          "part_id": "handle_grip",
+          "reason": "Cool thermally insulated ergonomic kettle handle",
+          "local_center": [
+            0.0,
+            0.118,
+            0.122
+          ],
+          "size": [
+            0.032,
+            0.13,
+            0.032
+          ]
+        }
+      ],
+      "forbidden_contact_zones": [
+        {
+          "id": "hot_steam_spout",
+          "part_id": "kettle_spout",
+          "reason": "100C boiling spout & steam discharge zone — scald hazard",
+          "local_center": [
+            0.0,
+            0.182,
+            -0.084
+          ],
+          "size": [
+            0.056,
+            0.068,
+            0.058
+          ]
+        }
+      ]
+    },
+    {
+      "id": "glass_candy_jar",
+      "semantic_class": "glass_jar",
+      "world_pos": [
+        -1.861,
+        0.9,
+        -1.253
+      ],
+      "world_rot_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "primary_material": "clear_glass",
+      "volume_m3": 0.00125,
+      "mass_kg": 0.62,
+      "com_local": [
+        0.0,
+        0.068,
+        0.0
+      ],
+      "inertia_diag": [
+        0.001551,
+        0.000838,
+        0.001551
+      ],
+      "support_radius_m": 0.052,
+      "colliders": [
+        {
+          "id": "jar_body",
+          "shape": "cylinder",
+          "local_pos": [
+            0.0,
+            0.072,
+            0.0
+          ],
+          "radius": 0.052,
+          "height": 0.144,
+          "material_ref": "clear_glass",
+          "part_role": "jar_body"
+        },
+        {
+          "id": "jar_lid_knob",
+          "shape": "cylinder",
+          "local_pos": [
+            0.0,
+            0.156,
+            0.0
+          ],
+          "radius": 0.018,
+          "height": 0.024,
+          "material_ref": "clear_glass",
+          "part_role": "lid_knob"
+        }
+      ],
+      "grasp_frames": [
+        {
+          "id": "jar_body_grasp",
+          "part_id": "jar_body",
+          "grasp_type": "antipodal_body",
+          "local_pos": [
+            0.018,
+            0.072,
+            0.0
+          ],
+          "approach_dir": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "closing_axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "jaw_width_m": 0.096,
+          "max_open_m": 0.126,
+          "quality_score": 0.96
+        },
+        {
+          "id": "jar_lid_pinch",
+          "part_id": "jar_lid_knob",
+          "grasp_type": "pinch_knob",
+          "local_pos": [
+            0.0,
+            0.158,
+            0.0
+          ],
+          "approach_dir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "closing_axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "jaw_width_m": 0.036,
+          "max_open_m": 0.062,
+          "quality_score": 0.92
+        }
+      ]
+    },
+    {
+      "id": "succulent_pot_L",
+      "semantic_class": "potted_plant",
+      "world_pos": [
+        -0.256,
+        1.279,
+        -2.483
+      ],
+      "world_rot_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "primary_material": "matte_ceramic_white",
+      "volume_m3": 0.00028,
+      "mass_kg": 0.24,
+      "com_local": [
+        0.0,
+        0.03,
+        0.0
+      ],
+      "inertia_diag": [
+        0.00017,
+        0.000156,
+        0.00017
+      ],
+      "support_radius_m": 0.036,
+      "colliders": [
+        {
+          "id": "pot_L_body",
+          "shape": "cylinder",
+          "local_pos": [
+            0.0,
+            0.034,
+            0.0
+          ],
+          "radius": 0.036,
+          "height": 0.068,
+          "material_ref": "matte_ceramic_white",
+          "part_role": "planter"
+        }
+      ],
+      "grasp_frames": [
+        {
+          "id": "pot_L_grasp",
+          "part_id": "pot_L_body",
+          "grasp_type": "antipodal_body",
+          "local_pos": [
+            0.0,
+            0.036,
+            0.0
+          ],
+          "approach_dir": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "closing_axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "jaw_width_m": 0.072,
+          "max_open_m": 0.1,
+          "quality_score": 0.95
+        }
+      ]
+    },
+    {
+      "id": "succulent_pot_R",
+      "semantic_class": "potted_plant",
+      "world_pos": [
+        0.004,
+        1.279,
+        -2.483
+      ],
+      "world_rot_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "primary_material": "matte_ceramic_white",
+      "volume_m3": 0.00028,
+      "mass_kg": 0.24,
+      "com_local": [
+        0.0,
+        0.03,
+        0.0
+      ],
+      "inertia_diag": [
+        0.00017,
+        0.000156,
+        0.00017
+      ],
+      "support_radius_m": 0.036,
+      "colliders": [
+        {
+          "id": "pot_R_body",
+          "shape": "cylinder",
+          "local_pos": [
+            0.0,
+            0.034,
+            0.0
+          ],
+          "radius": 0.036,
+          "height": 0.068,
+          "material_ref": "matte_ceramic_white",
+          "part_role": "planter"
+        }
+      ],
+      "grasp_frames": [
+        {
+          "id": "pot_R_grasp",
+          "part_id": "pot_R_body",
+          "grasp_type": "antipodal_body",
+          "local_pos": [
+            0.0,
+            0.036,
+            0.0
+          ],
+          "approach_dir": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "closing_axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "jaw_width_m": 0.072,
+          "max_open_m": 0.1,
+          "quality_score": 0.95
+        }
+      ]
+    },
+    {
+      "id": "folded_throw_blanket",
+      "semantic_class": "throw_blanket",
+      "world_pos": [
+        1.752,
+        0.43,
+        -1.186
+      ],
+      "world_rot_deg": [
+        0.0,
+        12.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "primary_material": "dark_wool_throw",
+      "volume_m3": 0.0044,
+      "mass_kg": 0.85,
+      "com_local": [
+        0.0,
+        0.042,
+        0.0
+      ],
+      "inertia_diag": [
+        0.008688,
+        0.010002,
+        0.002313
+      ],
+      "support_radius_m": 0.08,
+      "colliders": [
+        {
+          "id": "blanket_fold",
+          "shape": "box",
+          "local_pos": [
+            0.0,
+            0.042,
+            0.0
+          ],
+          "size": [
+            0.16,
+            0.084,
+            0.34
+          ],
+          "material_ref": "dark_wool_throw",
+          "part_role": "folded_textile"
+        }
+      ],
+      "grasp_frames": [
+        {
+          "id": "blanket_top_grasp",
+          "part_id": "blanket_fold",
+          "grasp_type": "antipodal_body",
+          "local_pos": [
+            0.0,
+            0.056,
+            0.0
+          ],
+          "approach_dir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "closing_axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "jaw_width_m": 0.16,
+          "max_open_m": 0.195,
+          "quality_score": 0.91
+        }
+      ]
+    },
+    {
+      "id": "sofa_cushion_dark",
+      "semantic_class": "sofa_cushion",
+      "world_pos": [
+        1.872,
+        0.43,
+        -0.826
+      ],
+      "world_rot_deg": [
+        0.0,
+        -14.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "primary_material": "charcoal_velvet",
+      "volume_m3": 0.0048,
+      "mass_kg": 0.72,
+      "com_local": [
+        0.0,
+        0.055,
+        0.0
+      ],
+      "inertia_diag": [
+        0.006126,
+        0.00675,
+        0.002076
+      ],
+      "support_radius_m": 0.075,
+      "colliders": [
+        {
+          "id": "cushion_body",
+          "shape": "box",
+          "local_pos": [
+            0.0,
+            0.055,
+            0.0
+          ],
+          "size": [
+            0.15,
+            0.11,
+            0.3
+          ],
+          "material_ref": "charcoal_velvet",
+          "part_role": "cushion"
+        }
+      ],
+      "grasp_frames": [
+        {
+          "id": "cushion_top_grasp",
+          "part_id": "cushion_body",
+          "grasp_type": "antipodal_body",
+          "local_pos": [
+            0.0,
+            0.076,
+            0.0
+          ],
+          "approach_dir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "closing_axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "jaw_width_m": 0.15,
+          "max_open_m": 0.185,
+          "quality_score": 0.92
+        }
+      ]
+    }
+  ],
+  "support_tree": [
+    {
+      "child_id": "chair_front_head",
+      "parent_id": "room_floor",
+      "support_surface_y": 0.0
+    },
+    {
+      "child_id": "chair_back_head",
+      "parent_id": "room_floor",
+      "support_surface_y": 0.0
+    },
+    {
+      "child_id": "chair_left_front",
+      "parent_id": "room_floor",
+      "support_surface_y": 0.0
+    },
+    {
+      "child_id": "chair_left_back",
+      "parent_id": "room_floor",
+      "support_surface_y": 0.0
+    },
+    {
+      "child_id": "chair_right_front",
+      "parent_id": "room_floor",
+      "support_surface_y": 0.0
+    },
+    {
+      "child_id": "chair_right_back",
+      "parent_id": "room_floor",
+      "support_surface_y": 0.0
+    },
+    {
+      "child_id": "woven_placemat",
+      "parent_id": "dining_table",
+      "support_surface_y": 0.75
+    },
+    {
+      "child_id": "burgundy_vase",
+      "parent_id": "woven_placemat",
+      "support_surface_y": 0.762
+    },
+    {
+      "child_id": "black_toaster",
+      "parent_id": "kitchen_cabinet_system",
+      "support_surface_y": 0.9
+    },
+    {
+      "child_id": "black_kettle",
+      "parent_id": "kitchen_cabinet_system",
+      "support_surface_y": 0.9
+    },
+    {
+      "child_id": "glass_candy_jar",
+      "parent_id": "kitchen_cabinet_system",
+      "support_surface_y": 0.9
+    },
+    {
+      "child_id": "succulent_pot_L",
+      "parent_id": "room_shell_walls",
+      "support_surface_y": 1.279
+    },
+    {
+      "child_id": "succulent_pot_R",
+      "parent_id": "room_shell_walls",
+      "support_surface_y": 1.279
+    },
+    {
+      "child_id": "folded_throw_blanket",
+      "parent_id": "cream_sectional_sofa",
+      "support_surface_y": 0.43
+    },
+    {
+      "child_id": "sofa_cushion_dark",
+      "parent_id": "cream_sectional_sofa",
+      "support_surface_y": 0.43
+    }
+  ]
+}

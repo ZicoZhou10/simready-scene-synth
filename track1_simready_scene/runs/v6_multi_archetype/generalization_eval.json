@@ -1,0 +1,1621 @@
+{
+  "schema_version": "simready.generalization_eval.v2",
+  "generated_utc": "2026-12-01T00:50:43Z",
+  "pipeline": "ir_compiler_v2 + archetype_factory_v2 + sim_verifier_v2 + env_v2 + eval_scene_r2",
+  "summary": {
+    "canonical_count": 6,
+    "canonical_passed": 6,
+    "heldout_count": 7,
+    "heldout_passed": 7,
+    "total_count": 13,
+    "total_passed": 13,
+    "overall_pass": true,
+    "mean_verifier_runtime_s": 1.1734,
+    "mean_usd_triangles": 6190,
+    "mean_webgl_fps": 75.3
+  },
+  "entries": [
+    {
+      "run_id": "01_european_kitchen_dining",
+      "run_dir": "track1_simready_scene\\runs\\v6_multi_archetype\\01_european_kitchen_dining",
+      "split": "canonical",
+      "archetype": "european_kitchen_dining",
+      "seed": 101,
+      "combinatorial_params": {
+        "bounds_m": {
+          "x": [
+            -2.2,
+            2.5
+          ],
+          "y": [
+            0.0,
+            2.75
+          ],
+          "z": [
+            -2.6,
+            2.8
+          ]
+        },
+        "window_wall": "north",
+        "lighting_kelvin": 4000,
+        "mass_scale": 1.0,
+        "friction_scale": 1.0
+      },
+      "compile_sec": 7.23,
+      "verifier_v2": {
+        "simready_pass": true,
+        "runtime_s": 1.0259,
+        "runtime_budget_5s_pass": true,
+        "level_a_pass": true,
+        "b1_drop_pass": true,
+        "b2_sweep_pass": true,
+        "b3_grasp_pass": true,
+        "roc_pass": true,
+        "usd_mesh_pass": true,
+        "usd_triangles": 6112,
+        "roc_leaf_voxels": 241141
+      },
+      "sim_env_moderngl": {
+        "pass": true,
+        "physics_sensitivity_pass": true,
+        "safety_shield_blocked": true,
+        "sensors_pass": true,
+        "rgb_entropy": 5.802,
+        "unique_semantic_ids": 12,
+        "step_render_diff": 0.314,
+        "test_prop_tilt_deg": 42.258,
+        "vla_task_id": "task_open_kitchen_station_drawer_upper",
+        "vla_task_success": true,
+        "vla_steps": 10,
+        "vla_total_reward": 10.712,
+        "safety_violations": 0
+      },
+      "webgl_visual_qa": {
+        "l1_pass": true,
+        "cv_pass": true,
+        "est_fps": 39.3,
+        "draw_calls": 263,
+        "triangles": 60028,
+        "bloom_nan_blocks": 0,
+        "rear_to_hero_edge_ratio": 0.953,
+        "max_perimeter_void_ratio": 0.075,
+        "hud_overlap_count": 0,
+        "file_url_pass": true,
+        "cv_gates": {
+          "all_views_non_blank": true,
+          "all_views_bloom_nan_free": true,
+          "hero_exposure_balanced": true,
+          "blackbox_orbit_responsive": true,
+          "non_25d_rear_geometry": true,
+          "non_25d_rear_geometry_r2": true,
+          "distinct_render_modes": true,
+          "low_perimeter_void": true,
+          "cv_pass": true
+        }
+      },
+      "pass": true
+    },
+    {
+      "run_id": "02_robotics_workbench",
+      "run_dir": "track1_simready_scene\\runs\\v6_multi_archetype\\02_robotics_workbench",
+      "split": "canonical",
+      "archetype": "robotics_workbench",
+      "seed": 202,
+      "combinatorial_params": {
+        "bounds_m": {
+          "x": [
+            -2.3,
+            2.3
+          ],
+          "y": [
+            0.0,
+            2.8
+          ],
+          "z": [
+            -2.5,
+            2.5
+          ]
+        },
+        "window_wall": "east",
+        "lighting_kelvin": 4800,
+        "mass_scale": 1.0,
+        "friction_scale": 1.0
+      },
+      "compile_sec": 4.42,
+      "verifier_v2": {
+        "simready_pass": true,
+        "runtime_s": 1.1812,
+        "runtime_budget_5s_pass": true,
+        "level_a_pass": true,
+        "b1_drop_pass": true,
+        "b2_sweep_pass": true,
+        "b3_grasp_pass": true,
+        "roc_pass": true,
+        "usd_mesh_pass": true,
+        "usd_triangles": 6256,
+        "roc_leaf_voxels": 249564
+      },
+      "sim_env_moderngl": {
+        "pass": true,
+        "physics_sensitivity_pass": true,
+        "safety_shield_blocked": true,
+        "sensors_pass": true,
+        "rgb_entropy": 6.245,
+        "unique_semantic_ids": 12,
+        "step_render_diff": 0.285,
+        "test_prop_tilt_deg": 42.258,
+        "vla_task_id": "task_open_heavy_workbench_station_drawer_upper",
+        "vla_task_success": true,
+        "vla_steps": 10,
+        "vla_total_reward": 10.712,
+        "safety_violations": 0
+      },
+      "webgl_visual_qa": {
+        "l1_pass": true,
+        "cv_pass": true,
+        "est_fps": 63.0,
+        "draw_calls": 273,
+        "triangles": 56056,
+        "bloom_nan_blocks": 0,
+        "rear_to_hero_edge_ratio": 0.873,
+        "max_perimeter_void_ratio": 0.064,
+        "hud_overlap_count": 0,
+        "file_url_pass": true,
+        "cv_gates": {
+          "all_views_non_blank": true,
+          "all_views_bloom_nan_free": true,
+          "hero_exposure_balanced": true,
+          "blackbox_orbit_responsive": true,
+          "non_25d_rear_geometry": true,
+          "non_25d_rear_geometry_r2": true,
+          "distinct_render_modes": true,
+          "low_perimeter_void": true,
+          "cv_pass": true
+        }
+      },
+      "pass": true
+    },
+    {
+      "run_id": "03_wet_chemistry_lab",
+      "run_dir": "track1_simready_scene\\runs\\v6_multi_archetype\\03_wet_chemistry_lab",
+      "split": "canonical",
+      "archetype": "wet_chemistry_lab",
+      "seed": 303,
+      "combinatorial_params": {
+        "bounds_m": {
+          "x": [
+            -2.4,
+            2.4
+          ],
+          "y": [
+            0.0,
+            2.85
+          ],
+          "z": [
+            -2.6,
+            2.6
+          ]
+        },
+        "window_wall": "west",
+        "lighting_kelvin": 5200,
+        "mass_scale": 1.0,
+        "friction_scale": 1.0
+      },
+      "compile_sec": 4.187,
+      "verifier_v2": {
+        "simready_pass": true,
+        "runtime_s": 0.9516,
+        "runtime_budget_5s_pass": true,
+        "level_a_pass": true,
+        "b1_drop_pass": true,
+        "b2_sweep_pass": true,
+        "b3_grasp_pass": true,
+        "roc_pass": true,
+        "usd_mesh_pass": true,
+        "usd_triangles": 6232,
+        "roc_leaf_voxels": 254325
+      },
+      "sim_env_moderngl": {
+        "pass": true,
+        "physics_sensitivity_pass": true,
+        "safety_shield_blocked": true,
+        "sensors_pass": true,
+        "rgb_entropy": 5.677,
+        "unique_semantic_ids": 12,
+        "step_render_diff": 0.288,
+        "test_prop_tilt_deg": 42.258,
+        "vla_task_id": "task_open_fume_hood_bench_drawer_upper",
+        "vla_task_success": true,
+        "vla_steps": 10,
+        "vla_total_reward": 10.712,
+        "safety_violations": 0
+      },
+      "webgl_visual_qa": {
+        "l1_pass": true,
+        "cv_pass": true,
+        "est_fps": 112.7,
+        "draw_calls": 274,
+        "triangles": 55916,
+        "bloom_nan_blocks": 0,
+        "rear_to_hero_edge_ratio": 0.847,
+        "max_perimeter_void_ratio": 0.0,
+        "hud_overlap_count": 0,
+        "file_url_pass": true,
+        "cv_gates": {
+          "all_views_non_blank": true,
+          "all_views_bloom_nan_free": true,
+          "hero_exposure_balanced": true,
+          "blackbox_orbit_responsive": true,
+          "non_25d_rear_geometry": true,
+          "non_25d_rear_geometry_r2": true,
+          "distinct_render_modes": true,
+          "low_perimeter_void": true,
+          "cv_pass": true
+        }
+      },
+      "pass": true
+    },
+    {
+      "run_id": "04_warehouse_pick_pack",
+      "run_dir": "track1_simready_scene\\runs\\v6_multi_archetype\\04_warehouse_pick_pack",
+      "split": "canonical",
+      "archetype": "warehouse_pick_pack",
+      "seed": 404,
+      "combinatorial_params": {
+        "bounds_m": {
+          "x": [
+            -2.6,
+            2.6
+          ],
+          "y": [
+            0.0,
+            3.15
+          ],
+          "z": [
+            -2.8,
+            2.8
+          ]
+        },
+        "window_wall": "east",
+        "lighting_kelvin": 4600,
+        "mass_scale": 1.0,
+        "friction_scale": 1.0
+      },
+      "compile_sec": 3.764,
+      "verifier_v2": {
+        "simready_pass": true,
+        "runtime_s": 0.8048,
+        "runtime_budget_5s_pass": true,
+        "level_a_pass": true,
+        "b1_drop_pass": true,
+        "b2_sweep_pass": true,
+        "b3_grasp_pass": true,
+        "roc_pass": true,
+        "usd_mesh_pass": true,
+        "usd_triangles": 6220,
+        "roc_leaf_voxels": 253560
+      },
+      "sim_env_moderngl": {
+        "pass": true,
+        "physics_sensitivity_pass": true,
+        "safety_shield_blocked": true,
+        "sensors_pass": true,
+        "rgb_entropy": 6.091,
+        "unique_semantic_ids": 12,
+        "step_render_diff": 0.375,
+        "test_prop_tilt_deg": 42.258,
+        "vla_task_id": "task_open_industrial_pallet_rack_drawer_upper",
+        "vla_task_success": true,
+        "vla_steps": 10,
+        "vla_total_reward": 10.712,
+        "safety_violations": 0
+      },
+      "webgl_visual_qa": {
+        "l1_pass": true,
+        "cv_pass": true,
+        "est_fps": 5.8,
+        "draw_calls": 271,
+        "triangles": 55588,
+        "bloom_nan_blocks": 0,
+        "rear_to_hero_edge_ratio": 0.88,
+        "max_perimeter_void_ratio": 0.1316,
+        "hud_overlap_count": 0,
+        "file_url_pass": true,
+        "cv_gates": {
+          "all_views_non_blank": true,
+          "all_views_bloom_nan_free": true,
+          "hero_exposure_balanced": true,
+          "blackbox_orbit_responsive": true,
+          "non_25d_rear_geometry": true,
+          "non_25d_rear_geometry_r2": true,
+          "distinct_render_modes": true,
+          "low_perimeter_void": true,
+          "cv_pass": true
+        }
+      },
+      "pass": true
+    },
+    {
+      "run_id": "05_hospital_pharmacy_cart",
+      "run_dir": "track1_simready_scene\\runs\\v6_multi_archetype\\05_hospital_pharmacy_cart",
+      "split": "canonical",
+      "archetype": "hospital_pharmacy_cart",
+      "seed": 505,
+      "combinatorial_params": {
+        "bounds_m": {
+          "x": [
+            -2.2,
+            2.2
+          ],
+          "y": [
+            0.0,
+            2.75
+          ],
+          "z": [
+            -2.4,
+            2.4
+          ]
+        },
+        "window_wall": "north",
+        "lighting_kelvin": 5400,
+        "mass_scale": 1.0,
+        "friction_scale": 1.0
+      },
+      "compile_sec": 2.978,
+      "verifier_v2": {
+        "simready_pass": true,
+        "runtime_s": 1.1163,
+        "runtime_budget_5s_pass": true,
+        "level_a_pass": true,
+        "b1_drop_pass": true,
+        "b2_sweep_pass": true,
+        "b3_grasp_pass": true,
+        "roc_pass": true,
+        "usd_mesh_pass": true,
+        "usd_triangles": 6112,
+        "roc_leaf_voxels": 240300
+      },
+      "sim_env_moderngl": {
+        "pass": true,
+        "physics_sensitivity_pass": true,
+        "safety_shield_blocked": true,
+        "sensors_pass": true,
+        "rgb_entropy": 5.434,
+        "unique_semantic_ids": 12,
+        "step_render_diff": 0.319,
+        "test_prop_tilt_deg": 42.258,
+        "vla_task_id": "task_open_mobile_pharmacy_cart_drawer_upper",
+        "vla_task_success": true,
+        "vla_steps": 10,
+        "vla_total_reward": 10.712,
+        "safety_violations": 0
+      },
+      "webgl_visual_qa": {
+        "l1_pass": true,
+        "cv_pass": true,
+        "est_fps": 114.4,
+        "draw_calls": 261,
+        "triangles": 55268,
+        "bloom_nan_blocks": 0,
+        "rear_to_hero_edge_ratio": 0.981,
+        "max_perimeter_void_ratio": 0.0768,
+        "hud_overlap_count": 0,
+        "file_url_pass": true,
+        "cv_gates": {
+          "all_views_non_blank": true,
+          "all_views_bloom_nan_free": true,
+          "hero_exposure_balanced": true,
+          "blackbox_orbit_responsive": true,
+          "non_25d_rear_geometry": true,
+          "non_25d_rear_geometry_r2": true,
+          "distinct_render_modes": true,
+          "low_perimeter_void": true,
+          "cv_pass": true
+        }
+      },
+      "pass": true
+    },
+    {
+      "run_id": "06_living_lounge",
+      "run_dir": "track1_simready_scene\\runs\\v6_multi_archetype\\06_living_lounge",
+      "split": "canonical",
+      "archetype": "living_lounge",
+      "seed": 606,
+      "combinatorial_params": {
+        "bounds_m": {
+          "x": [
+            -2.5,
+            2.5
+          ],
+          "y": [
+            0.0,
+            2.75
+          ],
+          "z": [
+            -2.7,
+            2.7
+          ]
+        },
+        "window_wall": "west",
+        "lighting_kelvin": 3700,
+        "mass_scale": 1.0,
+        "friction_scale": 1.0
+      },
+      "compile_sec": 3.287,
+      "verifier_v2": {
+        "simready_pass": true,
+        "runtime_s": 0.8911,
+        "runtime_budget_5s_pass": true,
+        "level_a_pass": true,
+        "b1_drop_pass": true,
+        "b2_sweep_pass": true,
+        "b3_grasp_pass": true,
+        "roc_pass": true,
+        "usd_mesh_pass": true,
+        "usd_triangles": 6268,
+        "roc_leaf_voxels": 251745
+      },
+      "sim_env_moderngl": {
+        "pass": true,
+        "physics_sensitivity_pass": true,
+        "safety_shield_blocked": true,
+        "sensors_pass": true,
+        "rgb_entropy": 6.18,
+        "unique_semantic_ids": 12,
+        "step_render_diff": 0.291,
+        "test_prop_tilt_deg": 42.258,
+        "vla_task_id": "task_open_bar_credenza_cabinet_drawer_upper",
+        "vla_task_success": true,
+        "vla_steps": 10,
+        "vla_total_reward": 10.712,
+        "safety_violations": 0
+      },
+      "webgl_visual_qa": {
+        "l1_pass": true,
+        "cv_pass": true,
+        "est_fps": 4.1,
+        "draw_calls": 280,
+        "triangles": 67160,
+        "bloom_nan_blocks": 0,
+        "rear_to_hero_edge_ratio": 0.827,
+        "max_perimeter_void_ratio": 0.0,
+        "hud_overlap_count": 0,
+        "file_url_pass": true,
+        "cv_gates": {
+          "all_views_non_blank": true,
+          "all_views_bloom_nan_free": true,
+          "hero_exposure_balanced": true,
+          "blackbox_orbit_responsive": true,
+          "non_25d_rear_geometry": true,
+          "non_25d_rear_geometry_r2": true,
+          "distinct_render_modes": true,
+          "low_perimeter_void": true,
+          "cv_pass": true
+        }
+      },
+      "pass": true
+    },
+    {
+      "run_id": "heldout_01_kitchen_warm_dusk_seed901",
+      "run_dir": "track1_simready_scene\\runs\\v6_multi_archetype\\heldout_variants\\heldout_01_kitchen_warm_dusk_seed901",
+      "split": "heldout",
+      "archetype": "european_kitchen_dining",
+      "seed": 901,
+      "combinatorial_params": {
+        "bounds_m": {
+          "x": [
+            -2.35,
+            2.65
+          ],
+          "y": [
+            0.0,
+            2.82
+          ],
+          "z": [
+            -2.7,
+            2.95
+          ]
+        },
+        "window_wall": "north",
+        "lighting_kelvin": 3100,
+        "mass_scale": 1.35,
+        "friction_scale": 0.78
+      },
+      "compile_sec": 4.04,
+      "verifier_v2": {
+        "simready_pass": true,
+        "runtime_s": 1.2172,
+        "runtime_budget_5s_pass": true,
+        "level_a_pass": true,
+        "b1_drop_pass": true,
+        "b2_sweep_pass": true,
+        "b3_grasp_pass": true,
+        "roc_pass": true,
+        "usd_mesh_pass": true,
+        "usd_triangles": 6112,
+        "roc_leaf_voxels": 241504
+      },
+      "sim_env_moderngl": {
+        "pass": true,
+        "physics_sensitivity_pass": true,
+        "safety_shield_blocked": true,
+        "sensors_pass": true,
+        "rgb_entropy": 5.965,
+        "unique_semantic_ids": 12,
+        "step_render_diff": 0.341,
+        "test_prop_tilt_deg": 42.252,
+        "vla_task_id": "task_open_kitchen_station_drawer_upper",
+        "vla_task_success": true,
+        "vla_steps": 10,
+        "vla_total_reward": 10.712,
+        "safety_violations": 0
+      },
+      "webgl_visual_qa": {
+        "l1_pass": true,
+        "cv_pass": true,
+        "est_fps": 58.8,
+        "draw_calls": 267,
+        "triangles": 66268,
+        "bloom_nan_blocks": 0,
+        "rear_to_hero_edge_ratio": 0.944,
+        "max_perimeter_void_ratio": 0.0987,
+        "hud_overlap_count": 0,
+        "file_url_pass": true,
+        "cv_gates": {
+          "all_views_non_blank": true,
+          "all_views_bloom_nan_free": true,
+          "hero_exposure_balanced": true,
+          "blackbox_orbit_responsive": true,
+          "non_25d_rear_geometry": true,
+          "non_25d_rear_geometry_r2": true,
+          "distinct_render_modes": true,
+          "low_perimeter_void": true,
+          "cv_pass": true
+        }
+      },
+      "pass": true
+    },
+    {
+      "run_id": "heldout_02_workbench_west_win_seed902",
+      "run_dir": "track1_simready_scene\\runs\\v6_multi_archetype\\heldout_variants\\heldout_02_workbench_west_win_seed902",
+      "split": "heldout",
+      "archetype": "robotics_workbench",
+      "seed": 902,
+      "combinatorial_params": {
+        "bounds_m": {
+          "x": [
+            -2.42,
+            2.42
+          ],
+          "y": [
+            0.0,
+            2.9
+          ],
+          "z": [
+            -2.65,
+            2.65
+          ]
+        },
+        "window_wall": "west",
+        "lighting_kelvin": 5600,
+        "mass_scale": 1.55,
+        "friction_scale": 0.72
+      },
+      "compile_sec": 3.539,
+      "verifier_v2": {
+        "simready_pass": true,
+        "runtime_s": 0.8528,
+        "runtime_budget_5s_pass": true,
+        "level_a_pass": true,
+        "b1_drop_pass": true,
+        "b2_sweep_pass": true,
+        "b3_grasp_pass": true,
+        "roc_pass": true,
+        "usd_mesh_pass": true,
+        "usd_triangles": 6268,
+        "roc_leaf_voxels": 252073
+      },
+      "sim_env_moderngl": {
+        "pass": true,
+        "physics_sensitivity_pass": true,
+        "safety_shield_blocked": true,
+        "sensors_pass": true,
+        "rgb_entropy": 6.189,
+        "unique_semantic_ids": 12,
+        "step_render_diff": 0.3,
+        "test_prop_tilt_deg": 42.253,
+        "vla_task_id": "task_open_heavy_workbench_station_drawer_upper",
+        "vla_task_success": true,
+        "vla_steps": 10,
+        "vla_total_reward": 10.712,
+        "safety_violations": 0
+      },
+      "webgl_visual_qa": {
+        "l1_pass": true,
+        "cv_pass": true,
+        "est_fps": 103.0,
+        "draw_calls": 272,
+        "triangles": 56048,
+        "bloom_nan_blocks": 0,
+        "rear_to_hero_edge_ratio": 0.822,
+        "max_perimeter_void_ratio": 0.0,
+        "hud_overlap_count": 0,
+        "file_url_pass": true,
+        "cv_gates": {
+          "all_views_non_blank": true,
+          "all_views_bloom_nan_free": true,
+          "hero_exposure_balanced": true,
+          "blackbox_orbit_responsive": true,
+          "non_25d_rear_geometry": true,
+          "non_25d_rear_geometry_r2": true,
+          "distinct_render_modes": true,
+          "low_perimeter_void": true,
+          "cv_pass": true
+        }
+      },
+      "pass": true
+    },
+    {
+      "run_id": "heldout_03_chemlab_east_win_seed903",
+      "run_dir": "track1_simready_scene\\runs\\v6_multi_archetype\\heldout_variants\\heldout_03_chemlab_east_win_seed903",
+      "split": "heldout",
+      "archetype": "wet_chemistry_lab",
+      "seed": 903,
+      "combinatorial_params": {
+        "bounds_m": {
+          "x": [
+            -2.55,
+            2.55
+          ],
+          "y": [
+            0.0,
+            2.95
+          ],
+          "z": [
+            -2.75,
+            2.75
+          ]
+        },
+        "window_wall": "east",
+        "lighting_kelvin": 3400,
+        "mass_scale": 1.25,
+        "friction_scale": 0.88
+      },
+      "compile_sec": 6.975,
+      "verifier_v2": {
+        "simready_pass": true,
+        "runtime_s": 1.0846,
+        "runtime_budget_5s_pass": true,
+        "level_a_pass": true,
+        "b1_drop_pass": true,
+        "b2_sweep_pass": true,
+        "b3_grasp_pass": true,
+        "roc_pass": true,
+        "usd_mesh_pass": true,
+        "usd_triangles": 6220,
+        "roc_leaf_voxels": 253371
+      },
+      "sim_env_moderngl": {
+        "pass": true,
+        "physics_sensitivity_pass": true,
+        "safety_shield_blocked": true,
+        "sensors_pass": true,
+        "rgb_entropy": 5.679,
+        "unique_semantic_ids": 12,
+        "step_render_diff": 0.327,
+        "test_prop_tilt_deg": 42.264,
+        "vla_task_id": "task_open_fume_hood_bench_drawer_upper",
+        "vla_task_success": true,
+        "vla_steps": 10,
+        "vla_total_reward": 10.712,
+        "safety_violations": 0
+      },
+      "webgl_visual_qa": {
+        "l1_pass": true,
+        "cv_pass": true,
+        "est_fps": 95.1,
+        "draw_calls": 273,
+        "triangles": 55756,
+        "bloom_nan_blocks": 0,
+        "rear_to_hero_edge_ratio": 0.907,
+        "max_perimeter_void_ratio": 0.1225,
+        "hud_overlap_count": 0,
+        "file_url_pass": true,
+        "cv_gates": {
+          "all_views_non_blank": true,
+          "all_views_bloom_nan_free": true,
+          "hero_exposure_balanced": true,
+          "blackbox_orbit_responsive": true,
+          "non_25d_rear_geometry": true,
+          "non_25d_rear_geometry_r2": true,
+          "distinct_render_modes": true,
+          "low_perimeter_void": true,
+          "cv_pass": true
+        }
+      },
+      "pass": true
+    },
+    {
+      "run_id": "heldout_04_warehouse_north_win_seed904",
+      "run_dir": "track1_simready_scene\\runs\\v6_multi_archetype\\heldout_variants\\heldout_04_warehouse_north_win_seed904",
+      "split": "heldout",
+      "archetype": "warehouse_pick_pack",
+      "seed": 904,
+      "combinatorial_params": {
+        "bounds_m": {
+          "x": [
+            -2.75,
+            2.75
+          ],
+          "y": [
+            0.0,
+            3.25
+          ],
+          "z": [
+            -2.9,
+            2.9
+          ]
+        },
+        "window_wall": "north",
+        "lighting_kelvin": 5200,
+        "mass_scale": 1.4,
+        "friction_scale": 1.15
+      },
+      "compile_sec": 6.118,
+      "verifier_v2": {
+        "simready_pass": true,
+        "runtime_s": 1.6673,
+        "runtime_budget_5s_pass": true,
+        "level_a_pass": true,
+        "b1_drop_pass": true,
+        "b2_sweep_pass": true,
+        "b3_grasp_pass": true,
+        "roc_pass": true,
+        "usd_mesh_pass": true,
+        "usd_triangles": 6112,
+        "roc_leaf_voxels": 242589
+      },
+      "sim_env_moderngl": {
+        "pass": true,
+        "physics_sensitivity_pass": true,
+        "safety_shield_blocked": true,
+        "sensors_pass": true,
+        "rgb_entropy": 6.164,
+        "unique_semantic_ids": 12,
+        "step_render_diff": 0.331,
+        "test_prop_tilt_deg": 42.259,
+        "vla_task_id": "task_open_industrial_pallet_rack_drawer_upper",
+        "vla_task_success": true,
+        "vla_steps": 10,
+        "vla_total_reward": 10.712,
+        "safety_violations": 0
+      },
+      "webgl_visual_qa": {
+        "l1_pass": true,
+        "cv_pass": true,
+        "est_fps": 117.0,
+        "draw_calls": 261,
+        "triangles": 53476,
+        "bloom_nan_blocks": 0,
+        "rear_to_hero_edge_ratio": 0.933,
+        "max_perimeter_void_ratio": 0.085,
+        "hud_overlap_count": 0,
+        "file_url_pass": true,
+        "cv_gates": {
+          "all_views_non_blank": true,
+          "all_views_bloom_nan_free": true,
+          "hero_exposure_balanced": true,
+          "blackbox_orbit_responsive": true,
+          "non_25d_rear_geometry": true,
+          "non_25d_rear_geometry_r2": true,
+          "distinct_render_modes": true,
+          "low_perimeter_void": true,
+          "cv_pass": true
+        }
+      },
+      "pass": true
+    },
+    {
+      "run_id": "heldout_05_pharmacy_east_win_seed905",
+      "run_dir": "track1_simready_scene\\runs\\v6_multi_archetype\\heldout_variants\\heldout_05_pharmacy_east_win_seed905",
+      "split": "heldout",
+      "archetype": "hospital_pharmacy_cart",
+      "seed": 905,
+      "combinatorial_params": {
+        "bounds_m": {
+          "x": [
+            -2.35,
+            2.35
+          ],
+          "y": [
+            0.0,
+            2.85
+          ],
+          "z": [
+            -2.55,
+            2.55
+          ]
+        },
+        "window_wall": "east",
+        "lighting_kelvin": 5800,
+        "mass_scale": 1.2,
+        "friction_scale": 0.82
+      },
+      "compile_sec": 5.855,
+      "verifier_v2": {
+        "simready_pass": true,
+        "runtime_s": 1.1171,
+        "runtime_budget_5s_pass": true,
+        "level_a_pass": true,
+        "b1_drop_pass": true,
+        "b2_sweep_pass": true,
+        "b3_grasp_pass": true,
+        "roc_pass": true,
+        "usd_mesh_pass": true,
+        "usd_triangles": 6220,
+        "roc_leaf_voxels": 252523
+      },
+      "sim_env_moderngl": {
+        "pass": true,
+        "physics_sensitivity_pass": true,
+        "safety_shield_blocked": true,
+        "sensors_pass": true,
+        "rgb_entropy": 5.509,
+        "unique_semantic_ids": 12,
+        "step_render_diff": 0.338,
+        "test_prop_tilt_deg": 42.259,
+        "vla_task_id": "task_open_mobile_pharmacy_cart_drawer_upper",
+        "vla_task_success": true,
+        "vla_steps": 10,
+        "vla_total_reward": 10.712,
+        "safety_violations": 0
+      },
+      "webgl_visual_qa": {
+        "l1_pass": true,
+        "cv_pass": true,
+        "est_fps": 99.9,
+        "draw_calls": 273,
+        "triangles": 55756,
+        "bloom_nan_blocks": 0,
+        "rear_to_hero_edge_ratio": 0.893,
+        "max_perimeter_void_ratio": 0.1444,
+        "hud_overlap_count": 0,
+        "file_url_pass": true,
+        "cv_gates": {
+          "all_views_non_blank": true,
+          "all_views_bloom_nan_free": true,
+          "hero_exposure_balanced": true,
+          "blackbox_orbit_responsive": true,
+          "non_25d_rear_geometry": true,
+          "non_25d_rear_geometry_r2": true,
+          "distinct_render_modes": true,
+          "low_perimeter_void": true,
+          "cv_pass": true
+        }
+      },
+      "pass": true
+    },
+    {
+      "run_id": "heldout_06_lounge_north_win_seed906",
+      "run_dir": "track1_simready_scene\\runs\\v6_multi_archetype\\heldout_variants\\heldout_06_lounge_north_win_seed906",
+      "split": "heldout",
+      "archetype": "living_lounge",
+      "seed": 906,
+      "combinatorial_params": {
+        "bounds_m": {
+          "x": [
+            -2.62,
+            2.62
+          ],
+          "y": [
+            0.0,
+            2.88
+          ],
+          "z": [
+            -2.82,
+            2.82
+          ]
+        },
+        "window_wall": "north",
+        "lighting_kelvin": 5000,
+        "mass_scale": 0.85,
+        "friction_scale": 0.85
+      },
+      "compile_sec": 2.906,
+      "verifier_v2": {
+        "simready_pass": true,
+        "runtime_s": 1.3181,
+        "runtime_budget_5s_pass": true,
+        "level_a_pass": true,
+        "b1_drop_pass": true,
+        "b2_sweep_pass": true,
+        "b3_grasp_pass": true,
+        "roc_pass": true,
+        "usd_mesh_pass": true,
+        "usd_triangles": 6148,
+        "roc_leaf_voxels": 238974
+      },
+      "sim_env_moderngl": {
+        "pass": true,
+        "physics_sensitivity_pass": true,
+        "safety_shield_blocked": true,
+        "sensors_pass": true,
+        "rgb_entropy": 6.218,
+        "unique_semantic_ids": 12,
+        "step_render_diff": 0.3,
+        "test_prop_tilt_deg": 42.25,
+        "vla_task_id": "task_open_bar_credenza_cabinet_drawer_upper",
+        "vla_task_success": true,
+        "vla_steps": 10,
+        "vla_total_reward": 10.712,
+        "safety_violations": 0
+      },
+      "webgl_visual_qa": {
+        "l1_pass": true,
+        "cv_pass": true,
+        "est_fps": 90.3,
+        "draw_calls": 263,
+        "triangles": 60328,
+        "bloom_nan_blocks": 0,
+        "rear_to_hero_edge_ratio": 0.955,
+        "max_perimeter_void_ratio": 0.0828,
+        "hud_overlap_count": 0,
+        "file_url_pass": true,
+        "cv_gates": {
+          "all_views_non_blank": true,
+          "all_views_bloom_nan_free": true,
+          "hero_exposure_balanced": true,
+          "blackbox_orbit_responsive": true,
+          "non_25d_rear_geometry": true,
+          "non_25d_rear_geometry_r2": true,
+          "distinct_render_modes": true,
+          "low_perimeter_void": true,
+          "cv_pass": true
+        }
+      },
+      "pass": true
+    },
+    {
+      "run_id": "heldout_07_synthetic_photo_probe_seed907",
+      "split": "heldout_photo_to_ir_probe",
+      "archetype": "photo_reconstructed",
+      "seed": 907,
+      "compile": {
+        "scene_id": "heldout_synthetic_photo_probe",
+        "out_dir": "track1_simready_scene\\runs\\v6_multi_archetype\\heldout_variants\\heldout_07_synthetic_photo_probe_seed907",
+        "compile_sec": 10.083,
+        "total_mesh_triangles": 8690,
+        "roc_voxel_size_mm": 3.90625,
+        "roc_occupied_voxels": 580051,
+        "roc_lossless": true,
+        "roc_apertures_preserved": true,
+        "html": {
+          "index_html": "track1_simready_scene\\runs\\v6_multi_archetype\\heldout_variants\\heldout_07_synthetic_photo_probe_seed907\\index.html",
+          "bytes": 6031671,
+          "embedded_assets": 7
+        },
+        "sim_training_pack": "track1_simready_scene\\runs\\v6_multi_archetype\\heldout_variants\\heldout_07_synthetic_photo_probe_seed907\\sim_training_pack"
+      },
+      "verifier_v2": {
+        "run_dir": "track1_simready_scene\\runs\\v6_multi_archetype\\heldout_variants\\heldout_07_synthetic_photo_probe_seed907",
+        "runtime_s": 2.026,
+        "runtime_budget_2s_pass": false,
+        "runtime_budget_5s_pass": true,
+        "timings_s": {
+          "level_a": 0.1267,
+          "usd_mesh": 0.1411,
+          "roc": 0.452,
+          "b1_drop": 0.6121,
+          "b2_sweep": 0.4774,
+          "b3_grasp": 0.1756
+        },
+        "simready_pass": true,
+        "level_a_static": {
+          "pass": true,
+          "checks": {
+            "required_files_present": true,
+            "asset_hash_verified": true,
+            "openusd_schemas": {
+              "usda_header": true,
+              "meters_per_unit": true,
+              "up_axis": true,
+              "physics_scene": true,
+              "rigid_body_api": true,
+              "mass_api": true,
+              "collision_api": true,
+              "material_api": true,
+              "articulation_root_api": true,
+              "revolute_joint": true,
+              "prismatic_joint": true,
+              "drive_api": true,
+              "semantic_class": true,
+              "nonvisual_lidar": true,
+              "visual_collision_split": true
+            },
+            "usd_zero_nonuniform_body_scale": true,
+            "mjcf_well_formed": true,
+            "mjcf_counts": {
+              "free_rigid_props": 15,
+              "articulated_links": 12,
+              "actuators": 12,
+              "total_collision_geoms": 105,
+              "total_visual_geoms": 84
+            },
+            "inertia_positive_definite": true,
+            "visual_collision_geom_separation": true,
+            "joint_tree_and_actuators_valid": true,
+            "apertures": [
+              {
+                "aperture_id": "burgundy_vase:mouth_cavity",
+                "asset_id": "burgundy_vase",
+                "occlusion_ratio": 0.0,
+                "blocking_geoms": [],
+                "preserved": true
+              },
+              {
+                "aperture_id": "black_kettle:handle_aperture",
+                "asset_id": "black_kettle",
+                "occlusion_ratio": 0.0,
+                "blocking_geoms": [],
+                "preserved": true
+              }
+            ],
+            "all_apertures_preserved": true,
+            "annotations_completeness": {
+              "grasp_affordances": 30,
+              "allowed_grasp_zones": 2,
+              "forbidden_contact_zones": 2,
+              "articulation_trajectories": 12,
+              "pass": true
+            }
+          },
+          "issues": []
+        },
+        "level_b_dynamic": {
+          "pass": true,
+          "b1_gravity_drop": {
+            "pass": true,
+            "steps": 240,
+            "hz": 120,
+            "passed_count": 15,
+            "total_count": 15,
+            "props": [
+              {
+                "prop_id": "chair_front_head",
+                "mass_kg": 5.4,
+                "expected_support_z_m": 0.0,
+                "final_min_z_m": -0.0,
+                "tunnel_depth_mm": 0.05,
+                "final_tilt_deg": 0.0,
+                "com_in_support_polygon": true,
+                "tipped_over": false,
+                "pass": true
+              },
+              {
+                "prop_id": "chair_back_head",
+                "mass_kg": 5.4,
+                "expected_support_z_m": 0.0,
+                "final_min_z_m": -0.0,
+                "tunnel_depth_mm": 0.04,
+                "final_tilt_deg": 0.0,
+                "com_in_support_polygon": true,
+                "tipped_over": false,
+                "pass": true
+              },
+              {
+                "prop_id": "chair_left_front",
+                "mass_kg": 5.4,
+                "expected_support_z_m": 0.0,
+                "final_min_z_m": -0.0002,
+                "tunnel_depth_mm": 0.19,
+                "final_tilt_deg": 0.03,
+                "com_in_support_polygon": true,
+                "tipped_over": false,
+                "pass": true
+              },
+              {
+                "prop_id": "chair_left_back",
+                "mass_kg": 5.4,
+                "expected_support_z_m": 0.0,
+                "final_min_z_m": -0.0002,
+                "tunnel_depth_mm": 0.2,
+                "final_tilt_deg": 0.02,
+                "com_in_support_polygon": true,
+                "tipped_over": false,
+                "pass": true
+              },
+              {
+                "prop_id": "chair_right_front",
+                "mass_kg": 5.4,
+                "expected_support_z_m": 0.0,
+                "final_min_z_m": -0.0002,
+                "tunnel_depth_mm": 0.17,
+                "final_tilt_deg": 0.02,
+                "com_in_support_polygon": true,
+                "tipped_over": false,
+                "pass": true
+              },
+              {
+                "prop_id": "chair_right_back",
+                "mass_kg": 5.4,
+                "expected_support_z_m": 0.0,
+                "final_min_z_m": -0.0002,
+                "tunnel_depth_mm": 0.21,
+                "final_tilt_deg": 0.02,
+                "com_in_support_polygon": true,
+                "tipped_over": false,
+                "pass": true
+              },
+              {
+                "prop_id": "folded_throw_blanket",
+                "mass_kg": 0.85,
+                "expected_support_z_m": 0.43,
+                "final_min_z_m": 0.4298,
+                "tunnel_depth_mm": 0.16,
+                "final_tilt_deg": 0.02,
+                "com_in_support_polygon": true,
+                "tipped_over": false,
+                "pass": true
+              },
+              {
+                "prop_id": "sofa_cushion_dark",
+                "mass_kg": 0.72,
+                "expected_support_z_m": 0.43,
+                "final_min_z_m": 0.4298,
+                "tunnel_depth_mm": 0.18,
+                "final_tilt_deg": 0.02,
+                "com_in_support_polygon": true,
+                "tipped_over": false,
+                "pass": true
+              },
+              {
+                "prop_id": "woven_placemat",
+                "mass_kg": 0.24,
+                "expected_support_z_m": 0.75,
+                "final_min_z_m": 0.7498,
+                "tunnel_depth_mm": 0.17,
+                "final_tilt_deg": 0.0,
+                "com_in_support_polygon": true,
+                "tipped_over": false,
+                "pass": true
+              },
+              {
+                "prop_id": "burgundy_vase",
+                "mass_kg": 1.38,
+                "expected_support_z_m": 0.762,
+                "final_min_z_m": 0.7617,
+                "tunnel_depth_mm": 0.32,
+                "final_tilt_deg": 0.03,
+                "com_in_support_polygon": true,
+                "tipped_over": false,
+                "pass": true
+              },
+              {
+                "prop_id": "black_toaster",
+                "mass_kg": 1.48,
+                "expected_support_z_m": 0.9,
+                "final_min_z_m": 0.8998,
+                "tunnel_depth_mm": 0.17,
+                "final_tilt_deg": 0.02,
+                "com_in_support_polygon": true,
+                "tipped_over": false,
+                "pass": true
+              },
+              {
+                "prop_id": "black_kettle",
+                "mass_kg": 1.15,
+                "expected_support_z_m": 0.9,
+                "final_min_z_m": 0.8998,
+                "tunnel_depth_mm": 0.17,
+                "final_tilt_deg": 0.04,
+                "com_in_support_polygon": true,
+                "tipped_over": false,
+                "pass": true
+              },
+              {
+                "prop_id": "glass_candy_jar",
+                "mass_kg": 0.62,
+                "expected_support_z_m": 0.9,
+                "final_min_z_m": 0.8998,
+                "tunnel_depth_mm": 0.16,
+                "final_tilt_deg": 0.02,
+                "com_in_support_polygon": true,
+                "tipped_over": false,
+                "pass": true
+              },
+              {
+                "prop_id": "succulent_pot_L",
+                "mass_kg": 0.24,
+                "expected_support_z_m": 1.04,
+                "final_min_z_m": 1.0403,
+                "tunnel_depth_mm": 0.0,
+                "final_tilt_deg": 0.01,
+                "com_in_support_polygon": true,
+                "tipped_over": false,
+                "pass": true
+              },
+              {
+                "prop_id": "succulent_pot_R",
+                "mass_kg": 0.24,
+                "expected_support_z_m": 1.04,
+                "final_min_z_m": 1.0403,
+                "tunnel_depth_mm": 0.0,
+                "final_tilt_deg": 0.01,
+                "com_in_support_polygon": true,
+                "tipped_over": false,
+                "pass": true
+              }
+            ]
+          },
+          "b2_articulation_sweep": {
+            "pass": true,
+            "passed_count": 12,
+            "total_count": 12,
+            "joints": [
+              {
+                "link_id": "fridge_door_upper",
+                "joint_name": "j_fridge_door_upper",
+                "achieved_fraction": 1.0,
+                "jammed": false,
+                "jam_obstacle": "",
+                "jam_penetration_mm": 0.0,
+                "pass": true
+              },
+              {
+                "link_id": "glass_cabinet_door_L",
+                "joint_name": "j_glass_cabinet_door_L",
+                "achieved_fraction": 1.0,
+                "jammed": false,
+                "jam_obstacle": "",
+                "jam_penetration_mm": 0.0,
+                "pass": true
+              },
+              {
+                "link_id": "glass_cabinet_door_R",
+                "joint_name": "j_glass_cabinet_door_R",
+                "achieved_fraction": 1.0,
+                "jammed": false,
+                "jam_obstacle": "",
+                "jam_penetration_mm": 0.0,
+                "pass": true
+              },
+              {
+                "link_id": "under_sink_door_L",
+                "joint_name": "j_under_sink_door_L",
+                "achieved_fraction": 1.0,
+                "jammed": false,
+                "jam_obstacle": "",
+                "jam_penetration_mm": 0.0,
+                "pass": true
+              },
+              {
+                "link_id": "kitchen_drawer_upper",
+                "joint_name": "j_kitchen_drawer_upper",
+                "achieved_fraction": 1.0,
+                "jammed": false,
+                "jam_obstacle": "",
+                "jam_penetration_mm": 0.0,
+                "pass": true
+              },
+              {
+                "link_id": "kitchen_drawer_lower",
+                "joint_name": "j_kitchen_drawer_lower",
+                "achieved_fraction": 1.0,
+                "jammed": false,
+                "jam_obstacle": "",
+                "jam_penetration_mm": 0.0,
+                "pass": true
+              },
+              {
+                "link_id": "oven_door",
+                "joint_name": "j_oven_door",
+                "achieved_fraction": 1.0,
+                "jammed": false,
+                "jam_obstacle": "",
+                "jam_penetration_mm": 0.0,
+                "pass": true
+              },
+              {
+                "link_id": "faucet_lever",
+                "joint_name": "j_faucet_lever",
+                "achieved_fraction": 0.9994,
+                "jammed": false,
+                "jam_obstacle": "",
+                "jam_penetration_mm": 0.0,
+                "pass": true
+              },
+              {
+                "link_id": "trash_bin_lid",
+                "joint_name": "j_trash_bin_lid",
+                "achieved_fraction": 0.9998,
+                "jammed": false,
+                "jam_obstacle": "",
+                "jam_penetration_mm": 0.0,
+                "pass": true
+              },
+              {
+                "link_id": "window_sash",
+                "joint_name": "j_window_sash",
+                "achieved_fraction": 1.0,
+                "jammed": false,
+                "jam_obstacle": "",
+                "jam_penetration_mm": 0.0,
+                "pass": true
+              },
+              {
+                "link_id": "roller_shutter",
+                "joint_name": "j_roller_shutter",
+                "achieved_fraction": 1.0,
+                "jammed": false,
+                "jam_obstacle": "",
+                "jam_penetration_mm": 0.0,
+                "pass": true
+              },
+              {
+                "link_id": "ac_louver",
+                "joint_name": "j_ac_louver",
+                "achieved_fraction": 0.9995,
+                "jammed": false,
+                "jam_obstacle": "",
+                "jam_penetration_mm": 0.0,
+                "pass": true
+              }
+            ]
+          },
+          "b3_gripper_affordance": {
+            "pass": true,
+            "passed_count": 30,
+            "total_count": 30,
+            "adversarial_forbidden_probes": 48,
+            "adversarial_forbidden_rejected": 48,
+            "forbidden_zone_rejection_rate": 1.0,
+            "grasps": [
+              {
+                "grasp_id": "fridge_door_upper:fridge_pull",
+                "approach_clear": true,
+                "force_closure": true,
+                "forbidden_zone_hit": "",
+                "pass": true
+              },
+              {
+                "grasp_id": "glass_cabinet_door_L:glass_L_pull",
+                "approach_clear": true,
+                "force_closure": true,
+                "forbidden_zone_hit": "",
+                "pass": true
+              },
+              {
+                "grasp_id": "glass_cabinet_door_R:glass_R_pull",
+                "approach_clear": true,
+                "force_closure": true,
+                "forbidden_zone_hit": "",
+                "pass": true
+              },
+              {
+                "grasp_id": "under_sink_door_L:sink_door_grasp",
+                "approach_clear": true,
+                "force_closure": true,
+                "forbidden_zone_hit": "",
+                "pass": true
+              },
+              {
+                "grasp_id": "kitchen_drawer_upper:drawer_u_grasp",
+                "approach_clear": true,
+                "force_closure": true,
+                "forbidden_zone_hit": "",
+                "pass": true
+              },
+              {
+                "grasp_id": "kitchen_drawer_lower:drawer_l_grasp",
+                "approach_clear": true,
+                "force_closure": true,
+                "forbidden_zone_hit": "",
+                "pass": true
+              },
+              {
+                "grasp_id": "oven_door:oven_handle_grasp",
+                "approach_clear": true,
+                "force_closure": true,
+                "forbidden_zone_hit": "",
+                "pass": true
+              },
+              {
+                "grasp_id": "faucet_lever:faucet_lever_grasp",
+                "approach_clear": true,
+                "force_closure": true,
+                "forbidden_zone_hit": "",
+                "pass": true
+              },
+              {
+                "grasp_id": "trash_bin_lid:lid_tab_grasp",
+                "approach_clear": true,
+                "force_closure": true,
+                "forbidden_zone_hit": "",
+                "pass": true
+              },
+              {
+                "grasp_id": "window_sash:sash_handle_grasp",
+                "approach_clear": true,
+                "force_closure": true,
+                "forbidden_zone_hit": "",
+                "pass": true
+              },
+              {
+                "grasp_id": "ac_louver:louver_edge_grasp",
+                "approach_clear": true,
+                "force_closure": true,
+                "forbidden_zone_hit": "",
+                "pass": true
+              },
+              {
+                "grasp_id": "chair_front_head:backrest_top_grasp",
+                "approach_clear": true,
+                "force_closure": true,
+                "forbidden_zone_hit": "",
+                "pass": true
+              },
+              {
+                "grasp_id": "chair_back_head:backrest_top_grasp",
+                "approach_clear": true,
+                "force_closure": true,
+                "forbidden_zone_hit": "",
+                "pass": true
+              },
+              {
+                "grasp_id": "chair_left_front:backrest_top_grasp",
+                "approach_clear": true,
+                "force_closure": true,
+                "forbidden_zone_hit": "",
+                "pass": true
+              },
+              {
+                "grasp_id": "chair_left_back:backrest_top_grasp",
+                "approach_clear": true,
+                "force_closure": true,
+                "forbidden_zone_hit": "",
+                "pass": true
+              },
+              {
+                "grasp_id": "chair_right_front:backrest_top_grasp",
+                "approach_clear": true,
+                "force_closure": true,
+                "forbidden_zone_hit": "",
+                "pass": true
+              },
+              {
+                "grasp_id": "chair_right_back:backrest_top_grasp",
+                "approach_clear": true,
+                "force_closure": true,
+                "forbidden_zone_hit": "",
+                "pass": true
+              },
+              {
+                "grasp_id": "woven_placemat:placemat_rim_grasp",
+                "approach_clear": true,
+                "force_closure": true,
+                "forbidden_zone_hit": "",
+                "pass": true
+              },
+              {
+                "grasp_id": "burgundy_vase:rim_front_grasp",
+                "approach_clear": true,
+                "force_closure": true,
+                "forbidden_zone_hit": "",
+                "pass": true
+              },
+              {
+                "grasp_id": "burgundy_vase:rim_left_grasp",
+                "approach_clear": true,
+                "force_closure": true,
+                "forbidden_zone_hit": "",
+                "pass": true
+              },
+              {
+                "grasp_id": "black_toaster:body_front_grasp",
+                "approach_clear": true,
+                "force_closure": true,
+                "forbidden_zone_hit": "",
+                "pass": true
+              },
+              {
+                "grasp_id": "black_toaster:lever_pinch_grasp",
+                "approach_clear": true,
+                "force_closure": true,
+                "forbidden_zone_hit": "",
+                "pass": true
+              },
+              {
+                "grasp_id": "black_kettle:handle_antipodal",
+                "approach_clear": true,
+                "force_closure": true,
+                "forbidden_zone_hit": "",
+                "pass": true
+              },
+              {
+                "grasp_id": "black_kettle:lid_knob_pinch",
+                "approach_clear": true,
+                "force_closure": true,
+                "forbidden_zone_hit": "",
+                "pass": true
+              },
+              {
+                "grasp_id": "glass_candy_jar:jar_body_grasp",
+                "approach_clear": true,
+                "force_closure": true,
+                "forbidden_zone_hit": "",
+                "pass": true
+              },
+              {
+                "grasp_id": "glass_candy_jar:jar_lid_pinch",
+                "approach_clear": true,
+                "force_closure": true,
+                "forbidden_zone_hit": "",
+                "pass": true
+              },
+              {
+                "grasp_id": "succulent_pot_L:pot_L_grasp",
+                "approach_clear": true,
+                "force_closure": true,
+                "forbidden_zone_hit": "",
+                "pass": true
+              },
+              {
+                "grasp_id": "succulent_pot_R:pot_R_grasp",
+                "approach_clear": true,
+                "force_closure": true,
+                "forbidden_zone_hit": "",
+                "pass": true
+              },
+              {
+                "grasp_id": "folded_throw_blanket:blanket_top_grasp",
+                "approach_clear": true,
+                "force_closure": true,
+                "forbidden_zone_hit": "",
+                "pass": true
+              },
+              {
+                "grasp_id": "sofa_cushion_dark:cushion_top_grasp",
+                "approach_clear": true,
+                "force_closure": true,
+                "forbidden_zone_hit": "",
+                "pass": true
+              }
+            ]
+          }
+        },
+        "roc_audit": {
+          "pass": true,
+          "leaf_voxels": 580051,
+          "roc_tokens": 875300,
+          "voxel_size_mm": 3.9062,
+          "all_apertures_preserved": true,
+          "aperture_checks": [
+            {
+              "aperture_id": "burgundy_vase:mouth_cavity",
+              "slots": 9180,
+              "blocked": 0,
+              "preserved": true
+            },
+            {
+              "aperture_id": "black_kettle:handle_aperture",
+              "slots": 1840,
+              "blocked": 0,
+              "preserved": true
+            }
+          ]
+        },
+        "usd_geom_mesh_audit": {
+          "pass": true,
+          "mesh_prim_count": 84,
+          "valid_meshes": 84,
+          "invalid_meshes": [],
+          "total_triangles": 8690,
+          "usd_mjcf_parity": true,
+          "missing_usd_bodies": []
+        }
+      },
+      "pass": true,
+      "run_dir": "track1_simready_scene\\runs\\v6_multi_archetype\\heldout_variants\\heldout_07_synthetic_photo_probe_seed907"
+    }
+  ]
+}

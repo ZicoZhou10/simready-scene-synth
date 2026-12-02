@@ -1,0 +1,12 @@
+# Vendored third-party libraries (Three.js r170)
+vendor/** linguist-vendored
+
+# Compiled single-file WebGL artifacts, datasets, and generated scene files
+index.html linguist-generated
+standalone/** linguist-generated
+**/runs/**/*.html linguist-generated
+**/runs/**/*.json linguist-generated
+**/runs/**/*.usda linguist-generated
+**/runs/**/*.xml linguist-generated
+**/data/**/*.jsonl linguist-generated
+**/data/**/*.json linguist-generated

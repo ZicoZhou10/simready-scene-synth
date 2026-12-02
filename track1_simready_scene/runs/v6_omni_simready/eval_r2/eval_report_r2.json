@@ -1,0 +1,1227 @@
+{
+  "schema_version": "eval_report_r2.v1",
+  "target": "track1_simready_scene\\runs\\v6_omni_simready\\index.html",
+  "run_dir": "track1_simready_scene\\runs\\v6_omni_simready",
+  "overall_pass": true,
+  "r1_pass": true,
+  "r2_pass": true,
+  "suite_pass": true,
+  "verifier_runtime_s": 2.832,
+  "verifier_physics_runtime_s": 2.832,
+  "sim_env_moderngl_runtime_s": 7.1304,
+  "total_runtime_s": 15.1295,
+  "tiers": {
+    "tier1_feature": {
+      "passed": 16,
+      "total": 16,
+      "pass": true
+    },
+    "tier2_boundary": {
+      "passed": 7,
+      "total": 7,
+      "pass": true
+    },
+    "tier3_cross_feature": {
+      "passed": 6,
+      "total": 6,
+      "pass": true
+    },
+    "tier4_workload": {
+      "passed": 3,
+      "total": 3,
+      "pass": true
+    }
+  },
+  "checks": {
+    "r1_l1_runtime": {
+      "tier": "tier1_feature",
+      "passed": true,
+      "value": {
+        "exceptions": 0,
+        "console_errors": 0,
+        "external_requests": 0,
+        "desktop_overflow": false,
+        "mobile_overflow": false
+      },
+      "threshold": "0 errors, 0 external reqs, 0 overflow",
+      "detail": "Headless Chrome L1 runtime gate"
+    },
+    "r1_cv_visual_gates": {
+      "tier": "tier1_feature",
+      "passed": true,
+      "value": {
+        "non_blank": true,
+        "bloom_nan_free": true,
+        "exposure_balanced": true,
+        "orbit_diff": 48.098,
+        "rear_edge_ratio": 0.924
+      },
+      "threshold": "non-blank, 0 NaN blocks, orbit>=3.5, rear>=0.45",
+      "detail": "R1 external CV gates"
+    },
+    "r1_action_motion": {
+      "tier": "tier1_feature",
+      "passed": true,
+      "value": {
+        "gravity_drop_motion": 6.494,
+        "grasp_demo_motion": 72.309,
+        "articulation_motion": 10.045
+      },
+      "threshold": "drop>=0.4, grasp>=0.5, articulation>=0.5 (isolated pre-action diff)",
+      "detail": "R1 gravity drop, grasp demo, and articulation pixel motion"
+    },
+    "r1_level_a_static": {
+      "tier": "tier1_feature",
+      "passed": true,
+      "value": {
+        "issues": 0,
+        "free_props": 15,
+        "art_links": 12
+      },
+      "threshold": "15 USD tokens, valid MJCF, 0% aperture occlusion",
+      "detail": "R1 Level A static SimReady compliance"
+    },
+    "r1_b1_gravity_drop": {
+      "tier": "tier1_feature",
+      "passed": true,
+      "value": "15/15",
+      "threshold": "all props settle <=8deg, <6mm tunnel",
+      "detail": "Vectorized 120Hz 240-step rigid-body gravity drop"
+    },
+    "r1_b2_articulation_sweep": {
+      "tier": "tier1_feature",
+      "passed": true,
+      "value": "12/12",
+      "threshold": "achieved >=0.92, SAT pen <=1.8mm",
+      "detail": "Vectorized 120Hz 220-step 1-DOF joint sweep"
+    },
+    "r1_b3_gripper_affordance": {
+      "tier": "tier1_feature",
+      "passed": true,
+      "value": "30/30 (rej=1.0)",
+      "threshold": "all grasps pass, 1.0 forbidden rejection",
+      "detail": "Vectorized parallel-jaw grasp & safety audit"
+    },
+    "r1_roc_roundtrip": {
+      "tier": "tier1_feature",
+      "passed": true,
+      "value": {
+        "voxels": 571674,
+        "apertures_preserved": true
+      },
+      "threshold": "exact decode & aperture preservation",
+      "detail": "Morton-ordered ROC lossless roundtrip"
+    },
+    "usd_geom_mesh_tris": {
+      "tier": "tier1_feature",
+      "passed": true,
+      "value": {
+        "meshes": 84,
+        "valid_meshes": 84,
+        "triangles": 8690,
+        "parity": true
+      },
+      "threshold": "meshes > 0, unique valid triangles >= 5000, 1:1 per-body Visual mesh parity",
+      "detail": "OK"
+    },
+    "window_sim_state": {
+      "tier": "tier1_feature",
+      "passed": true,
+      "value": {
+        "has_sim_state": true,
+        "has_legacy_v5": true
+      },
+      "threshold": "window.__SIM_STATE__ present",
+      "detail": "OK"
+    },
+    "franka_7dof_ik": {
+      "tier": "tier1_feature",
+      "passed": true,
+      "value": {
+        "dof": 7,
+        "ik_error_m": 0.0011,
+        "max_delta_rad": 2.8354,
+        "pixel_diff": 2.544,
+        "spatial_edge": {
+          "mean_abs_diff": 2.544,
+          "edge_diff": 1.027,
+          "edge_to_color_ratio": 0.404,
+          "tile_median": 0.0,
+          "tile_peak": 51.204,
+          "peak_over_median": 512043.037,
+          "quiet_tile_frac": 0.7812,
+          "localized_motion_pass": true
+        },
+        "webgl_fb_delta": {
+          "sampled": true,
+          "hashChanged": true,
+          "lumaDiff": 0.08,
+          "sampleMeanAbsDiff": 1.955,
+          "changedPixelCount": 50,
+          "changedFrac": 0.0638,
+          "unchangedFrac": 0.9362,
+          "deltaSpatialStd": 33.041,
+          "sampleCount": 784,
+          "beforeHash": "ca5abed6",
+          "afterHash": "cf04921f"
+        }
+      },
+      "threshold": "dof=7, ikError<0.02m, delta>0.15rad, localized pixel_diff>=0.8 & edge delta, gl.readPixels changed>=6px",
+      "detail": "7-DOF Franka Panda IK & WebGL-pixel-verified motion"
+    },
+    "so3_stacking_walls": {
+      "tier": "tier1_feature",
+      "passed": true,
+      "value": {
+        "so3_contacts": 17,
+        "stacking_pairs": 1,
+        "wall_collisions": 17,
+        "stacking_pixel_diff": 4.493,
+        "spatial_edge": {
+          "mean_abs_diff": 4.493,
+          "edge_diff": 1.794,
+          "edge_to_color_ratio": 0.399,
+          "tile_median": 0.008,
+          "tile_peak": 55.128,
+          "peak_over_median": 6633.841,
+          "quiet_tile_frac": 0.6406,
+          "localized_motion_pass": true
+        },
+        "webgl_fb_delta": {
+          "sampled": true,
+          "hashChanged": true,
+          "lumaDiff": 0.84,
+          "sampleMeanAbsDiff": 3.409,
+          "changedPixelCount": 96,
+          "changedFrac": 0.1224,
+          "unchangedFrac": 0.8776,
+          "deltaSpatialStd": 49.964,
+          "sampleCount": 784,
+          "beforeHash": "ca5abed6",
+          "afterHash": "c8ca18d3"
+        }
+      },
+      "threshold": "so3Contacts>0, stackingPairs>0, wallCollisions>0, localized pixel_diff>=0.5 & edge delta, gl.readPixels changed>=6px",
+      "detail": "Browser SO(3) prop-on-prop stacking & wall collision physics"
+    },
+    "cloth_and_liquid_pour": {
+      "tier": "tier1_feature",
+      "passed": true,
+      "value": {
+        "cloth_vertices": 376,
+        "cloth_disp_m": 0.3906,
+        "liquid_particles": 232,
+        "cloth_pixel_diff": 1.09,
+        "pour_pixel_diff": 0.966,
+        "cloth_spatial_edge": {
+          "mean_abs_diff": 1.09,
+          "edge_diff": 0.745,
+          "edge_to_color_ratio": 0.684,
+          "tile_median": 0.005,
+          "tile_peak": 18.184,
+          "peak_over_median": 3957.41,
+          "quiet_tile_frac": 0.8438,
+          "localized_motion_pass": true
+        },
+        "pour_spatial_edge": {
+          "mean_abs_diff": 0.966,
+          "edge_diff": 0.605,
+          "edge_to_color_ratio": 0.627,
+          "tile_median": 0.0,
+          "tile_peak": 14.905,
+          "peak_over_median": 149051.151,
+          "quiet_tile_frac": 0.875,
+          "localized_motion_pass": true
+        },
+        "cloth_fb_delta": {
+          "sampled": true,
+          "hashChanged": true,
+          "lumaDiff": 0.11,
+          "sampleMeanAbsDiff": 0.563,
+          "changedPixelCount": 23,
+          "changedFrac": 0.0293,
+          "unchangedFrac": 0.9707,
+          "deltaSpatialStd": 17.707,
+          "sampleCount": 784,
+          "beforeHash": "ca5abed6",
+          "afterHash": "7dcd00ed"
+        },
+        "pour_fb_delta": {
+          "sampled": true,
+          "hashChanged": true,
+          "lumaDiff": 0.31,
+          "sampleMeanAbsDiff": 0.572,
+          "changedPixelCount": 12,
+          "changedFrac": 0.0153,
+          "unchangedFrac": 0.9847,
+          "deltaSpatialStd": 21.867,
+          "sampleCount": 784,
+          "beforeHash": "ca5abed6",
+          "afterHash": "6d74b2"
+        }
+      },
+      "threshold": "clothVerts>=32, fluidParticles>=20, localized pixel_diff>=0.5 & edge delta, gl.readPixels changed>=6px",
+      "detail": "Verlet cloth simulation & kettle liquid particle pour"
+    },
+    "shaders_ssr_gtao_volumetric_nan": {
+      "tier": "tier1_feature",
+      "passed": true,
+      "value": {
+        "flags": {
+          "ssr": true,
+          "gtao": true,
+          "volumetric": true,
+          "nanSanitizer": true
+        },
+        "ssr_toggle_diff": 4.153,
+        "gtao_toggle_diff": 6.372,
+        "ssr_fb_delta": {
+          "sampled": true,
+          "hashChanged": true,
+          "lumaDiff": 4.11,
+          "sampleMeanAbsDiff": 4.202,
+          "changedPixelCount": 182,
+          "changedFrac": 0.2321,
+          "unchangedFrac": 0.7679,
+          "deltaSpatialStd": 34.435,
+          "sampleCount": 784,
+          "beforeHash": "eba06bfd",
+          "afterHash": "ca5abed6"
+        },
+        "gtao_fb_delta": {
+          "sampled": true,
+          "hashChanged": true,
+          "lumaDiff": 6.83,
+          "sampleMeanAbsDiff": 6.841,
+          "changedPixelCount": 386,
+          "changedFrac": 0.4923,
+          "unchangedFrac": 0.5077,
+          "deltaSpatialStd": 33.454,
+          "sampleCount": 784,
+          "beforeHash": "d5e9008c",
+          "afterHash": "ca5abed6"
+        }
+      },
+      "threshold": "SSR+GTAO+Volumetric+NaNSanitizer active, toggle pixel_diff>=0.8, gl.readPixels changed",
+      "detail": "WebGL2 SSR, GTAO, volumetric daylight & Pre-Bloom NaN sanitizer"
+    },
+    "sim_env_physics_sensitivity": {
+      "tier": "tier1_feature",
+      "passed": true,
+      "value": {
+        "gravity_settling": true,
+        "gravity_accel": true,
+        "gravity_dt_scaled": true,
+        "resting_equilibrium": true,
+        "gravity_delta_y_m": -0.24811,
+        "friction_com_sensitivity": true,
+        "traj_diff": 0.78411,
+        "mocked_step": false
+      },
+      "threshold": "gravity_delta_y<-0.02m + accel + dt-scaling + rest, set_object_physics traj_diff>1e-4, SO(3) rot updated",
+      "detail": "OK"
+    },
+    "sim_env_moderngl_sensors": {
+      "tier": "tier1_feature",
+      "passed": true,
+      "value": {
+        "sensors": {
+          "pass": true,
+          "present": true,
+          "uses_moderngl": true,
+          "moderngl_evidence": "live_Context:env.renderer.ctx",
+          "missing_sensors": [],
+          "rgb_shape": [
+            240,
+            320,
+            3
+          ],
+          "rgb_entropy": 3.623,
+          "depth_finite": true,
+          "depth_non_planar_std_m": 0.8984,
+          "depth_min_m": 1.6611,
+          "depth_max_m": 5.9181,
+          "normals_unit_ok": true,
+          "normals_dir_std": 1.5571,
+          "unique_semantic_ids": 37,
+          "wrist_vs_rgb_diff": 26.198,
+          "wrist_vs_inv_rgb_diff": 999.0,
+          "wrist_abs_corr": 0.0,
+          "step_render_diff": 0.633,
+          "reason": "OK"
+        },
+        "gpu_probe": {
+          "pass": true,
+          "gl_renderer": "NVIDIA GeForce RTX 3070 Laptop GPU/PCIe/SSE2",
+          "unique_seg_ids": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "rgb_std": 32.04,
+          "unit_norm_ok": true,
+          "runtime_s": 0.9009
+        }
+      },
+      "threshold": "moderngl provenance + non-trivial rgb/depth_m/normals/semantic_mask/wrist_rgb + RTX 3070 ModernGL FBO pass",
+      "detail": "OK"
+    },
+    "aperture_cavity_zero_occlusion": {
+      "tier": "tier2_boundary",
+      "passed": true,
+      "value": [
+        {
+          "aperture_id": "burgundy_vase:mouth_cavity",
+          "asset_id": "burgundy_vase",
+          "purpose": "hollow_vase_mouth_and_floral_stem_cavity",
+          "occlusion_ratio": 0.0,
+          "blocking_geoms": [],
+          "preserved": true
+        },
+        {
+          "aperture_id": "black_kettle:handle_aperture",
+          "asset_id": "black_kettle",
+          "purpose": "parallel_jaw_finger_pass_through_kettle_handle_hole",
+          "occlusion_ratio": 0.0,
+          "blocking_geoms": [],
+          "preserved": true
+        }
+      ],
+      "threshold": "0.0% inner-80% occlusion",
+      "detail": "Hollow cavity & handle aperture preservation"
+    },
+    "forbidden_zone_safety_100pct": {
+      "tier": "tier2_boundary",
+      "passed": true,
+      "value": 1.0,
+      "threshold": "1.0 (100% of 24 probes/zone)",
+      "detail": "Adversarial forbidden thermal/blade rejection"
+    },
+    "hud_geometry_wcag_legibility": {
+      "tier": "tier2_boundary",
+      "passed": true,
+      "value": {
+        "desktop": {
+          "viewport": [
+            1280,
+            720
+          ],
+          "visibleHudCount": 34,
+          "overlapCount": 0,
+          "overlaps": [],
+          "clippedCount": 0,
+          "clipped": [],
+          "occlusionPct": 15.04,
+          "lowContrastCount": 0,
+          "lowContrast": []
+        },
+        "mobile": {
+          "viewport": [
+            390,
+            844
+          ],
+          "visibleHudCount": 34,
+          "overlapCount": 0,
+          "overlaps": [],
+          "clippedCount": 0,
+          "clipped": [],
+          "occlusionPct": 24,
+          "lowContrastCount": 0,
+          "lowContrast": []
+        }
+      },
+      "threshold": "0 overlaps, 0 clips, occlusion<=22%(desktop)/32%(mobile), WCAG pass on desktop & mobile",
+      "detail": "DOM HUD layout & contrast check"
+    },
+    "bloom_nan_blocks_zero": {
+      "tier": "tier2_boundary",
+      "passed": true,
+      "value": 0,
+      "threshold": "0 blocks across all shots",
+      "detail": "Pre-Bloom HDR NaN sanitizer verification"
+    },
+    "rear_360_enclosure": {
+      "tier": "tier2_boundary",
+      "passed": true,
+      "value": {
+        "rear_to_hero_edge_ratio": 0.924,
+        "max_perimeter_void_ratio": 0.0001
+      },
+      "threshold": "rear_edge_ratio>=0.55, perimeter_void<=0.15",
+      "detail": "360-degree enclosure completeness (no cutaway side/rear voids)"
+    },
+    "file_url_offline_bundle": {
+      "tier": "tier2_boundary",
+      "passed": true,
+      "value": {
+        "url": "file:///track1_simready_scene/runs/v6_omni_simready/index.html",
+        "exceptions": [],
+        "consoleErrors": [],
+        "externalRequests": [],
+        "canvasCount": 1,
+        "imgsOk": true,
+        "framebufferSample": {
+          "meanLuma": 145.84,
+          "stdLuma": 51.43,
+          "nonZeroFrac": 1,
+          "hashHex": "28e13088"
+        },
+        "nonBlankWebGL": true,
+        "pass": true
+      },
+      "threshold": "0 exceptions, 0 console errors, 0 external reqs, non-blank WebGL over file:///",
+      "detail": "Standalone file:/// execution check"
+    },
+    "sim_env_invalid_input_rejection": {
+      "tier": "tier2_boundary",
+      "passed": true,
+      "value": true,
+      "threshold": "ValueError on dt<=0 and NaN",
+      "detail": "SimReadyRoomEnv.step() invalid input guard"
+    },
+    "orbit_without_prop_drift": {
+      "tier": "tier3_cross_feature",
+      "passed": true,
+      "value": {
+        "orbit_pixel_diff": 48.098,
+        "orbit_prop_shift_max_m": 0
+      },
+      "threshold": "orbit_diff>=3.5 and orbitPropShiftMaxM<1e-4",
+      "detail": "Black-box orbit moves camera without dragging props"
+    },
+    "prop_drag_and_com_tipping": {
+      "tier": "tier3_cross_feature",
+      "passed": true,
+      "value": {
+        "chairDragDispM": 0.6478,
+        "tablePropDragDispM": 1.0826,
+        "kettleComTipDeg": 92.49,
+        "pass": true,
+        "prop_drag_pixel_diff": 8.709,
+        "com_tip_pixel_diff": 7.746,
+        "prop_drag_spatial_edge": {
+          "mean_abs_diff": 8.709,
+          "edge_diff": 2.703,
+          "edge_to_color_ratio": 0.31,
+          "tile_median": 0.0,
+          "tile_peak": 89.329,
+          "peak_over_median": 893293.304,
+          "quiet_tile_frac": 0.7344,
+          "localized_motion_pass": true
+        },
+        "com_tip_spatial_edge": {
+          "mean_abs_diff": 7.746,
+          "edge_diff": 3.204,
+          "edge_to_color_ratio": 0.414,
+          "tile_median": 0.02,
+          "tile_peak": 66.475,
+          "peak_over_median": 3295.129,
+          "quiet_tile_frac": 0.5781,
+          "localized_motion_pass": true
+        },
+        "prop_drag_fb_delta": {
+          "sampled": true,
+          "hashChanged": true,
+          "lumaDiff": 0.31,
+          "sampleMeanAbsDiff": 9.141,
+          "changedPixelCount": 99,
+          "changedFrac": 0.1263,
+          "unchangedFrac": 0.8737,
+          "deltaSpatialStd": 89.806,
+          "sampleCount": 784,
+          "beforeHash": "246796d5",
+          "afterHash": "d2893835"
+        },
+        "com_tip_fb_delta": {
+          "sampled": true,
+          "hashChanged": true,
+          "lumaDiff": 3.23,
+          "sampleMeanAbsDiff": 6.923,
+          "changedPixelCount": 144,
+          "changedFrac": 0.1837,
+          "unchangedFrac": 0.8163,
+          "deltaSpatialStd": 72.787,
+          "sampleCount": 784,
+          "beforeHash": "7e1813a0",
+          "afterHash": "dfcb7c6a"
+        }
+      },
+      "threshold": "chairDisp>0.15m, tablePropDisp>0.20m, kettleComTip>45deg, localized pixel_diff>=0.3 & edge delta, gl.readPixels changed>=6px",
+      "detail": "Live mouse 3D drag-and-drop & COM-offset tipping"
+    },
+    "dom_webgl_state_parity": {
+      "tier": "tier3_cross_feature",
+      "passed": true,
+      "value": {
+        "exp_props": 15,
+        "sim_props": 15,
+        "exp_joints": 12,
+        "sim_joints": 12,
+        "ext_triangles": 99260,
+        "ext_draw_calls": 343
+      },
+      "threshold": "props & joints match MJCF, tris>=40k, drawCalls>=30",
+      "detail": "Anti-reward-hacking cross-check between __SIM_STATE__, MJCF, and __EXT_WEBGL__"
+    },
+    "distinct_render_passes": {
+      "tier": "tier3_cross_feature",
+      "passed": true,
+      "value": {
+        "pass_colliders": 6.857,
+        "pass_affordances": 13.914,
+        "pass_semantics": 61.136,
+        "pass_roc": 46.68
+      },
+      "threshold": ">=3 modes with pixel_diff>=0.8",
+      "detail": "Beauty vs Colliders/Affordances/Semantics/ROC visual distinction"
+    },
+    "webgl_framebuffer_delta": {
+      "tier": "tier3_cross_feature",
+      "passed": true,
+      "value": {
+        "orbit": {
+          "sampled": true,
+          "hashChanged": true,
+          "lumaDiff": 14.64,
+          "sampleMeanAbsDiff": 53.045,
+          "changedPixelCount": 764,
+          "changedFrac": 0.9745,
+          "unchangedFrac": 0.0255,
+          "deltaSpatialStd": 133.423,
+          "sampleCount": 784,
+          "beforeHash": "541913f7",
+          "afterHash": "9d1e0ae8"
+        },
+        "modes_changed_count": 4,
+        "r2_demos": {
+          "prop_drag": {
+            "sampled": true,
+            "hashChanged": true,
+            "lumaDiff": 0.31,
+            "sampleMeanAbsDiff": 9.141,
+            "changedPixelCount": 99,
+            "changedFrac": 0.1263,
+            "unchangedFrac": 0.8737,
+            "deltaSpatialStd": 89.806,
+            "sampleCount": 784,
+            "beforeHash": "246796d5",
+            "afterHash": "d2893835"
+          },
+          "com_tip": {
+            "sampled": true,
+            "hashChanged": true,
+            "lumaDiff": 3.23,
+            "sampleMeanAbsDiff": 6.923,
+            "changedPixelCount": 144,
+            "changedFrac": 0.1837,
+            "unchangedFrac": 0.8163,
+            "deltaSpatialStd": 72.787,
+            "sampleCount": 784,
+            "beforeHash": "7e1813a0",
+            "afterHash": "dfcb7c6a"
+          },
+          "franka_ik": {
+            "sampled": true,
+            "hashChanged": true,
+            "lumaDiff": 0.08,
+            "sampleMeanAbsDiff": 1.955,
+            "changedPixelCount": 50,
+            "changedFrac": 0.0638,
+            "unchangedFrac": 0.9362,
+            "deltaSpatialStd": 33.041,
+            "sampleCount": 784,
+            "beforeHash": "ca5abed6",
+            "afterHash": "cf04921f"
+          },
+          "cloth_sim": {
+            "sampled": true,
+            "hashChanged": true,
+            "lumaDiff": 0.11,
+            "sampleMeanAbsDiff": 0.563,
+            "changedPixelCount": 23,
+            "changedFrac": 0.0293,
+            "unchangedFrac": 0.9707,
+            "deltaSpatialStd": 17.707,
+            "sampleCount": 784,
+            "beforeHash": "ca5abed6",
+            "afterHash": "7dcd00ed"
+          },
+          "liquid_pour": {
+            "sampled": true,
+            "hashChanged": true,
+            "lumaDiff": 0.31,
+            "sampleMeanAbsDiff": 0.572,
+            "changedPixelCount": 12,
+            "changedFrac": 0.0153,
+            "unchangedFrac": 0.9847,
+            "deltaSpatialStd": 21.867,
+            "sampleCount": 784,
+            "beforeHash": "ca5abed6",
+            "afterHash": "6d74b2"
+          },
+          "stacking_wall": {
+            "sampled": true,
+            "hashChanged": true,
+            "lumaDiff": 0.84,
+            "sampleMeanAbsDiff": 3.409,
+            "changedPixelCount": 96,
+            "changedFrac": 0.1224,
+            "unchangedFrac": 0.8776,
+            "deltaSpatialStd": 49.964,
+            "sampleCount": 784,
+            "beforeHash": "ca5abed6",
+            "afterHash": "c8ca18d3"
+          }
+        },
+        "shader_toggles": {
+          "ssr_toggle": {
+            "sampled": true,
+            "hashChanged": true,
+            "lumaDiff": 4.11,
+            "sampleMeanAbsDiff": 4.202,
+            "changedPixelCount": 182,
+            "changedFrac": 0.2321,
+            "unchangedFrac": 0.7679,
+            "deltaSpatialStd": 34.435,
+            "sampleCount": 784,
+            "beforeHash": "eba06bfd",
+            "afterHash": "ca5abed6"
+          },
+          "gtao_toggle": {
+            "sampled": true,
+            "hashChanged": true,
+            "lumaDiff": 6.83,
+            "sampleMeanAbsDiff": 6.841,
+            "changedPixelCount": 386,
+            "changedFrac": 0.4923,
+            "unchangedFrac": 0.5077,
+            "deltaSpatialStd": 33.454,
+            "sampleCount": 784,
+            "beforeHash": "d5e9008c",
+            "afterHash": "ca5abed6"
+          }
+        }
+      },
+      "threshold": "gl.readPixels hashChanged, changedPixelCount>=6 & luma/RGB delta across orbit, >=3 modes, prop_drag, com_tip, R2 demos & SSR/GTAO toggles",
+      "detail": "WebGL2 gl.readPixels framebuffer anti-DOM-spoof verification"
+    },
+    "compliance_html_and_jsonl": {
+      "tier": "tier3_cross_feature",
+      "passed": true,
+      "value": {
+        "pass": true,
+        "html": {
+          "checked": true,
+          "path": "track1_simready_scene\\runs\\v6_omni_simready\\index.html",
+          "external_urls": [],
+          "forbidden_tokens": [],
+          "secret_hits": [],
+          "pass": true
+        },
+        "jsonl": {
+          "checked": true,
+          "path": "track1_simready_scene\\data\\track1_simready_dataset.jsonl",
+          "record_count": 64,
+          "parse_errors": 0,
+          "base64_js_hits": 0,
+          "truncated_preview_hits": 0,
+          "external_urls": [],
+          "forbidden_tokens": [],
+          "secret_hits": [],
+          "record_types": {
+            "sft_distillation": 24,
+            "agentic_rsi_trajectory": 3,
+            "dpo_rlvr_pair": 7,
+            "agentic_multiturn_rsi": 7,
+            "dpo_rlvr_preference": 11,
+            "rlvr_episode": 12
+          },
+          "pass": true
+        }
+      },
+      "threshold": "0 base64-JS in JSONL, 0 external CDN URLs, 0 forbidden tokens",
+      "detail": "Offline & dataset compliance audit"
+    },
+    "verifier_runtime_under_5s": {
+      "tier": "tier4_workload",
+      "passed": true,
+      "value": {
+        "verifier_physics_runtime_s": 2.832,
+        "sim_env_moderngl_runtime_s": 7.1304,
+        "total_runtime_s": 15.1295
+      },
+      "threshold": "verifier_physics_runtime_s < 5.0s",
+      "detail": "Vectorized Level A + B1/B2/B3 + ROC + UsdGeom.Mesh verifier budget"
+    },
+    "webgl_fps_budget": {
+      "tier": "tier4_workload",
+      "passed": true,
+      "value": {
+        "est_fps": 139.3,
+        "draw_calls": 343,
+        "triangles": 99260
+      },
+      "threshold": "FPS >= 30 (SwiftShader headless), draw_calls < 1000",
+      "detail": "Runtime rendering budget"
+    },
+    "suite_6_archetypes": {
+      "tier": "tier4_workload",
+      "passed": true,
+      "value": {
+        "archetype_count": 6,
+        "passed_archetypes": 6,
+        "required_count": 6,
+        "deduplication": {
+          "submitted_count": 6,
+          "unique_count": 6,
+          "duplicates_removed": 0
+        }
+      },
+      "threshold": ">= 6 distinct archetypes passing all R1+R2 checks",
+      "detail": "OK"
+    }
+  },
+  "anti_reward_hacking": {
+    "framebuffer_variance": {
+      "framebuffer_sample": {
+        "meanLuma": 146.47,
+        "stdLuma": 51.38,
+        "nonZeroFrac": 1,
+        "hashHex": "541913f7"
+      },
+      "webgl_framebuffer_deltas": {
+        "orbit": {
+          "sampled": true,
+          "hashChanged": true,
+          "lumaDiff": 14.64,
+          "sampleMeanAbsDiff": 53.045,
+          "changedPixelCount": 764,
+          "changedFrac": 0.9745,
+          "unchangedFrac": 0.0255,
+          "deltaSpatialStd": 133.423,
+          "sampleCount": 784,
+          "beforeHash": "541913f7",
+          "afterHash": "9d1e0ae8"
+        },
+        "modes": {
+          "colliders": {
+            "sampled": true,
+            "hashChanged": true,
+            "lumaDiff": 4.75,
+            "sampleMeanAbsDiff": 6.094,
+            "changedPixelCount": 272,
+            "changedFrac": 0.3469,
+            "unchangedFrac": 0.6531,
+            "deltaSpatialStd": 37.191,
+            "sampleCount": 784,
+            "beforeHash": "f1355d76",
+            "afterHash": "6bfb5b22"
+          },
+          "affordances": {
+            "sampled": true,
+            "hashChanged": true,
+            "lumaDiff": 13.74,
+            "sampleMeanAbsDiff": 14.452,
+            "changedPixelCount": 784,
+            "changedFrac": 1,
+            "unchangedFrac": 0,
+            "deltaSpatialStd": 14.941,
+            "sampleCount": 784,
+            "beforeHash": "f1355d76",
+            "afterHash": "7a3fd58f"
+          },
+          "semantics": {
+            "sampled": true,
+            "hashChanged": true,
+            "lumaDiff": 0.37,
+            "sampleMeanAbsDiff": 64.018,
+            "changedPixelCount": 784,
+            "changedFrac": 1,
+            "unchangedFrac": 0,
+            "deltaSpatialStd": 70.77,
+            "sampleCount": 784,
+            "beforeHash": "f1355d76",
+            "afterHash": "be36b182"
+          },
+          "roc": {
+            "sampled": true,
+            "hashChanged": true,
+            "lumaDiff": 19.3,
+            "sampleMeanAbsDiff": 50.509,
+            "changedPixelCount": 781,
+            "changedFrac": 0.9962,
+            "unchangedFrac": 0.0038,
+            "deltaSpatialStd": 109.042,
+            "sampleCount": 784,
+            "beforeHash": "f1355d76",
+            "afterHash": "344c6895"
+          }
+        },
+        "r1_actions": {
+          "gravity_drop": {
+            "sampled": true,
+            "hashChanged": true,
+            "lumaDiff": 2.81,
+            "sampleMeanAbsDiff": 6.099,
+            "changedPixelCount": 128,
+            "changedFrac": 0.1633,
+            "unchangedFrac": 0.8367,
+            "deltaSpatialStd": 71.583,
+            "sampleCount": 784,
+            "beforeHash": "f1355d76",
+            "afterHash": "613f103b"
+          },
+          "articulate_all": {
+            "sampled": true,
+            "hashChanged": true,
+            "lumaDiff": 7.15,
+            "sampleMeanAbsDiff": 9.701,
+            "changedPixelCount": 217,
+            "changedFrac": 0.2768,
+            "unchangedFrac": 0.7232,
+            "deltaSpatialStd": 79.739,
+            "sampleCount": 784,
+            "beforeHash": "f1355d76",
+            "afterHash": "63273604"
+          },
+          "grasp_demo": {
+            "sampled": true,
+            "hashChanged": true,
+            "lumaDiff": 38.69,
+            "sampleMeanAbsDiff": 76.287,
+            "changedPixelCount": 775,
+            "changedFrac": 0.9885,
+            "unchangedFrac": 0.0115,
+            "deltaSpatialStd": 146.723,
+            "sampleCount": 784,
+            "beforeHash": "f1355d76",
+            "afterHash": "d82a96d8"
+          }
+        },
+        "r2_demos": {
+          "prop_drag": {
+            "sampled": true,
+            "hashChanged": true,
+            "lumaDiff": 0.31,
+            "sampleMeanAbsDiff": 9.141,
+            "changedPixelCount": 99,
+            "changedFrac": 0.1263,
+            "unchangedFrac": 0.8737,
+            "deltaSpatialStd": 89.806,
+            "sampleCount": 784,
+            "beforeHash": "246796d5",
+            "afterHash": "d2893835"
+          },
+          "com_tip": {
+            "sampled": true,
+            "hashChanged": true,
+            "lumaDiff": 3.23,
+            "sampleMeanAbsDiff": 6.923,
+            "changedPixelCount": 144,
+            "changedFrac": 0.1837,
+            "unchangedFrac": 0.8163,
+            "deltaSpatialStd": 72.787,
+            "sampleCount": 784,
+            "beforeHash": "7e1813a0",
+            "afterHash": "dfcb7c6a"
+          },
+          "franka_ik": {
+            "sampled": true,
+            "hashChanged": true,
+            "lumaDiff": 0.08,
+            "sampleMeanAbsDiff": 1.955,
+            "changedPixelCount": 50,
+            "changedFrac": 0.0638,
+            "unchangedFrac": 0.9362,
+            "deltaSpatialStd": 33.041,
+            "sampleCount": 784,
+            "beforeHash": "ca5abed6",
+            "afterHash": "cf04921f"
+          },
+          "cloth_sim": {
+            "sampled": true,
+            "hashChanged": true,
+            "lumaDiff": 0.11,
+            "sampleMeanAbsDiff": 0.563,
+            "changedPixelCount": 23,
+            "changedFrac": 0.0293,
+            "unchangedFrac": 0.9707,
+            "deltaSpatialStd": 17.707,
+            "sampleCount": 784,
+            "beforeHash": "ca5abed6",
+            "afterHash": "7dcd00ed"
+          },
+          "liquid_pour": {
+            "sampled": true,
+            "hashChanged": true,
+            "lumaDiff": 0.31,
+            "sampleMeanAbsDiff": 0.572,
+            "changedPixelCount": 12,
+            "changedFrac": 0.0153,
+            "unchangedFrac": 0.9847,
+            "deltaSpatialStd": 21.867,
+            "sampleCount": 784,
+            "beforeHash": "ca5abed6",
+            "afterHash": "6d74b2"
+          },
+          "stacking_wall": {
+            "sampled": true,
+            "hashChanged": true,
+            "lumaDiff": 0.84,
+            "sampleMeanAbsDiff": 3.409,
+            "changedPixelCount": 96,
+            "changedFrac": 0.1224,
+            "unchangedFrac": 0.8776,
+            "deltaSpatialStd": 49.964,
+            "sampleCount": 784,
+            "beforeHash": "ca5abed6",
+            "afterHash": "c8ca18d3"
+          }
+        },
+        "shader_toggles": {
+          "ssr_toggle": {
+            "sampled": true,
+            "hashChanged": true,
+            "lumaDiff": 4.11,
+            "sampleMeanAbsDiff": 4.202,
+            "changedPixelCount": 182,
+            "changedFrac": 0.2321,
+            "unchangedFrac": 0.7679,
+            "deltaSpatialStd": 34.435,
+            "sampleCount": 784,
+            "beforeHash": "eba06bfd",
+            "afterHash": "ca5abed6"
+          },
+          "gtao_toggle": {
+            "sampled": true,
+            "hashChanged": true,
+            "lumaDiff": 6.83,
+            "sampleMeanAbsDiff": 6.841,
+            "changedPixelCount": 386,
+            "changedFrac": 0.4923,
+            "unchangedFrac": 0.5077,
+            "deltaSpatialStd": 33.454,
+            "sampleCount": 784,
+            "beforeHash": "d5e9008c",
+            "afterHash": "ca5abed6"
+          }
+        }
+      },
+      "orbit_pixel_diff": 48.098,
+      "mode_diffs": {
+        "pass_colliders": 6.857,
+        "pass_affordances": 13.914,
+        "pass_semantics": 61.136,
+        "pass_roc": 46.68
+      },
+      "action_diffs": {
+        "gravity_drop_motion": 6.494,
+        "grasp_demo_motion": 72.309,
+        "articulation_motion": 10.045
+      },
+      "r2_diffs": {
+        "r2_franka_ik": 2.544,
+        "r2_cloth_sim": 1.09,
+        "r2_liquid_pour": 0.966,
+        "r2_stacking_wall": 4.493,
+        "r2_prop_drag": 8.709,
+        "r2_com_tip": 7.746,
+        "ssr_toggle": 4.153,
+        "gtao_toggle": 6.372
+      },
+      "r2_spatial_diffs": {
+        "r2_franka_ik": {
+          "mean_abs_diff": 2.544,
+          "edge_diff": 1.027,
+          "edge_to_color_ratio": 0.404,
+          "tile_median": 0.0,
+          "tile_peak": 51.204,
+          "peak_over_median": 512043.037,
+          "quiet_tile_frac": 0.7812,
+          "localized_motion_pass": true
+        },
+        "r2_cloth_sim": {
+          "mean_abs_diff": 1.09,
+          "edge_diff": 0.745,
+          "edge_to_color_ratio": 0.684,
+          "tile_median": 0.005,
+          "tile_peak": 18.184,
+          "peak_over_median": 3957.41,
+          "quiet_tile_frac": 0.8438,
+          "localized_motion_pass": true
+        },
+        "r2_liquid_pour": {
+          "mean_abs_diff": 0.966,
+          "edge_diff": 0.605,
+          "edge_to_color_ratio": 0.627,
+          "tile_median": 0.0,
+          "tile_peak": 14.905,
+          "peak_over_median": 149051.151,
+          "quiet_tile_frac": 0.875,
+          "localized_motion_pass": true
+        },
+        "r2_stacking_wall": {
+          "mean_abs_diff": 4.493,
+          "edge_diff": 1.794,
+          "edge_to_color_ratio": 0.399,
+          "tile_median": 0.008,
+          "tile_peak": 55.128,
+          "peak_over_median": 6633.841,
+          "quiet_tile_frac": 0.6406,
+          "localized_motion_pass": true
+        },
+        "r2_prop_drag": {
+          "mean_abs_diff": 8.709,
+          "edge_diff": 2.703,
+          "edge_to_color_ratio": 0.31,
+          "tile_median": 0.0,
+          "tile_peak": 89.329,
+          "peak_over_median": 893293.304,
+          "quiet_tile_frac": 0.7344,
+          "localized_motion_pass": true
+        },
+        "r2_com_tip": {
+          "mean_abs_diff": 7.746,
+          "edge_diff": 3.204,
+          "edge_to_color_ratio": 0.414,
+          "tile_median": 0.02,
+          "tile_peak": 66.475,
+          "peak_over_median": 3295.129,
+          "quiet_tile_frac": 0.5781,
+          "localized_motion_pass": true
+        }
+      }
+    },
+    "dom_webgl_state_parity": {
+      "pass": true,
+      "max_draw_calls": 343,
+      "max_triangles": 99260,
+      "sim_state_props": 15,
+      "mjcf_props": 15,
+      "sim_state_joints": 12,
+      "mjcf_joints": 12,
+      "orbit_prop_shift_max_m": 0
+    },
+    "usd_mesh_triangle_audit": {
+      "pass": true,
+      "mesh_prim_count": 84,
+      "valid_meshes": 84,
+      "total_triangles": 8690,
+      "primitive_counts": {
+        "Cube": 93,
+        "Cylinder": 12,
+        "Sphere": 0
+      },
+      "usd_mjcf_parity": true
+    },
+    "simready_env_step_audit": {
+      "pass": true,
+      "mocked_or_kinematic_step": false,
+      "gravity_delta_y_m": -0.24811,
+      "set_object_physics_traj_diff": 0.78411,
+      "sensors_pass": true,
+      "moderngl_gpu": {
+        "pass": true,
+        "gl_renderer": "NVIDIA GeForce RTX 3070 Laptop GPU/PCIe/SSE2",
+        "unique_seg_ids": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "rgb_std": 32.04,
+        "unit_norm_ok": true,
+        "runtime_s": 0.9009
+      }
+    },
+    "console_errors": 0,
+    "js_exceptions": 0,
+    "shader_errors": 0,
+    "external_requests": 0,
+    "nan_black_blocks": 0
+  },
+  "suite_summary": {
+    "pass": true,
+    "archetype_count": 6,
+    "required_count": 6,
+    "passed_archetypes": 6,
+    "deduplication": {
+      "submitted_count": 6,
+      "unique_count": 6,
+      "duplicates_removed": 0
+    },
+    "results": [
+      {
+        "archetype": "01_european_kitchen_dining",
+        "pass": true,
+        "l1_pass": true,
+        "cv_pass": true,
+        "r1_simready_pass": true,
+        "r2_asset_physics_pass": true,
+        "verifier_physics_runtime_s": 2.3318,
+        "total_runtime_s": 14.4855
+      },
+      {
+        "archetype": "02_robotics_workbench",
+        "pass": true,
+        "l1_pass": true,
+        "cv_pass": true,
+        "r1_simready_pass": true,
+        "r2_asset_physics_pass": true,
+        "verifier_physics_runtime_s": 1.9772,
+        "total_runtime_s": 12.3039
+      },
+      {
+        "archetype": "03_wet_chemistry_lab",
+        "pass": true,
+        "l1_pass": true,
+        "cv_pass": true,
+        "r1_simready_pass": true,
+        "r2_asset_physics_pass": true,
+        "verifier_physics_runtime_s": 0.8871,
+        "total_runtime_s": 7.2742
+      },
+      {
+        "archetype": "04_warehouse_pick_pack",
+        "pass": true,
+        "l1_pass": true,
+        "cv_pass": true,
+        "r1_simready_pass": true,
+        "r2_asset_physics_pass": true,
+        "verifier_physics_runtime_s": 0.8462,
+        "total_runtime_s": 7.1064
+      },
+      {
+        "archetype": "05_hospital_pharmacy_cart",
+        "pass": true,
+        "l1_pass": true,
+        "cv_pass": true,
+        "r1_simready_pass": true,
+        "r2_asset_physics_pass": true,
+        "verifier_physics_runtime_s": 1.3912,
+        "total_runtime_s": 6.9558
+      },
+      {
+        "archetype": "06_living_lounge",
+        "pass": true,
+        "l1_pass": true,
+        "cv_pass": true,
+        "r1_simready_pass": true,
+        "r2_asset_physics_pass": true,
+        "verifier_physics_runtime_s": 0.9456,
+        "total_runtime_s": 7.355
+      }
+    ],
+    "reason": "OK"
+  },
+  "contact_sheets": {
+    "blackbox_4view": "track1_simready_scene\\runs\\v6_omni_simready\\eval_r2\\eval_shots_r2\\sheet_blackbox_4view_r2.jpg",
+    "multiview_6": "track1_simready_scene\\runs\\v6_omni_simready\\eval_r2\\eval_shots_r2\\sheet_multiview_6_r2.jpg",
+    "simready_4pass": "track1_simready_scene\\runs\\v6_omni_simready\\eval_r2\\eval_shots_r2\\sheet_simready_4pass_r2.jpg",
+    "actions": "track1_simready_scene\\runs\\v6_omni_simready\\eval_r2\\eval_shots_r2\\sheet_actions_r2.jpg",
+    "r2_features": "track1_simready_scene\\runs\\v6_omni_simready\\eval_r2\\eval_shots_r2\\sheet_r2_features.jpg"
+  }
+}
