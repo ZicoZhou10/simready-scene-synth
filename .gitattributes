@@ -1,15 +1,15 @@
 # Vendored third-party libraries (Three.js r170)
-vendor/* linguist-vendored=true
-vendor/*/* linguist-vendored=true
+vendor/* linguist-vendored=true linguist-detectable=false
+vendor/*/* linguist-vendored=true linguist-detectable=false
 
 # Compiled WebGL single-file HTML builds & generated datasets/scenes
-*.html linguist-generated=true
-*.jsonl linguist-generated=true
-*.usda linguist-generated=true
-*.xml linguist-generated=true
-standalone/* linguist-generated=true
-track1_simready_scene/runs/* linguist-generated=true
-track1_simready_scene/runs/*/* linguist-generated=true
-track1_simready_scene/runs/*/*/* linguist-generated=true
-track1_simready_scene/runs/*/*/*/* linguist-generated=true
-track1_simready_scene/data/* linguist-generated=true
+*.html linguist-generated=true linguist-detectable=false
+*.jsonl linguist-generated=true linguist-detectable=false
+*.usda linguist-generated=true linguist-detectable=false
+*.xml linguist-generated=true linguist-detectable=false
+standalone/* linguist-generated=true linguist-detectable=false
+track1_simready_scene/runs/* linguist-generated=true linguist-detectable=false
+track1_simready_scene/runs/*/* linguist-generated=true linguist-detectable=false
+track1_simready_scene/runs/*/*/* linguist-generated=true linguist-detectable=false
+track1_simready_scene/runs/*/*/*/* linguist-generated=true linguist-detectable=false
+track1_simready_scene/data/* linguist-generated=true linguist-detectable=false
