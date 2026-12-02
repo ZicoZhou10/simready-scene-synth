@@ -1,12 +1,15 @@
 # Vendored third-party libraries (Three.js r170)
-vendor/** linguist-vendored
+vendor/* linguist-vendored=true
+vendor/*/* linguist-vendored=true
 
-# Compiled single-file WebGL artifacts, datasets, and generated scene files
-index.html linguist-generated
-standalone/** linguist-generated
-**/runs/**/*.html linguist-generated
-**/runs/**/*.json linguist-generated
-**/runs/**/*.usda linguist-generated
-**/runs/**/*.xml linguist-generated
-**/data/**/*.jsonl linguist-generated
-**/data/**/*.json linguist-generated
+# Compiled WebGL single-file HTML builds & generated datasets/scenes
+*.html linguist-generated=true
+*.jsonl linguist-generated=true
+*.usda linguist-generated=true
+*.xml linguist-generated=true
+standalone/* linguist-generated=true
+track1_simready_scene/runs/* linguist-generated=true
+track1_simready_scene/runs/*/* linguist-generated=true
+track1_simready_scene/runs/*/*/* linguist-generated=true
+track1_simready_scene/runs/*/*/*/* linguist-generated=true
+track1_simready_scene/data/* linguist-generated=true
