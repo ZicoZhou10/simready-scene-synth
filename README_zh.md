@@ -42,6 +42,8 @@
 
 ## 复现命令
 
+> 环境依赖：Python 3.10+（`pip install -r requirements.txt`），无头浏览器评测另需 `Node.js 22+` 与本地 Chrome/Edge（或设置 `CHROME_PATH`）。
+
 ```bash
 # 1. 验证开箱即用的具身训练包（USD / MJCF / ROC / ModernGL / SO(3)）
 python track1_simready_scene/runs/v6_omni_simready/sim_training_pack/load_for_training.py --self-test

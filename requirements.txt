@@ -1,4 +1,5 @@
 numpy>=1.26
+scipy>=1.11
 Pillow>=10.0
 moderngl>=5.10
-usd-core>=24.0
+# Optional: usd-core>=24.0 (not required; repo uses pure-Python USDA exporter/parser)

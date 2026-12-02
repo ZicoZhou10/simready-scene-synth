@@ -68,6 +68,8 @@ simready-scene-synth/
 
 ## Reproduction Commands
 
+> Prerequisites: Python 3.10+ (`pip install -r requirements.txt`), plus `Node.js 22+` and local Chrome/Edge (or `CHROME_PATH`) for headless browser verification.
+
 ```bash
 # 1. Self-test the embodied simulation pack
 python track1_simready_scene/runs/v6_omni_simready/sim_training_pack/load_for_training.py --self-test
