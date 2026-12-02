@@ -72,11 +72,13 @@ simready-scene-synth/
 # 1. Self-test the embodied simulation pack
 python track1_simready_scene/runs/v6_omni_simready/sim_training_pack/load_for_training.py --self-test
 
-# 2. Run external 4-Tier automated verification
-python track1_simready_scene/eval/run_eval_r2.py --run-dir track1_simready_scene/runs/v6_omni_simready
-
-# 3. Regenerate the 13-room combinatorial generalization suite (6 canonical + 7 held-out)
+# 2. Regenerate the 13-room combinatorial generalization suite (6 canonical + 7 held-out)
 python track1_simready_scene/pipeline/archetype_factory_v2.py --out-dir _tmp_eval/multi_archetype
+
+# 3. Run external 4-Tier automated verification (32/32 checks including multi-archetype suite)
+python track1_simready_scene/eval/run_eval_r2.py \
+  --target track1_simready_scene/runs/v6_omni_simready \
+  --out-dir _tmp_eval/eval_r2 --serve-root . --suite-dir _tmp_eval/multi_archetype
 ```
 
 ---
