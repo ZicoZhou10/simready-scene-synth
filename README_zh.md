@@ -7,7 +7,7 @@
 
 从单张室内实拍照片出发，以 **100% 纯代码（零 Diffusion 3D 资产、零外部 CDN）** 通过单一真源结构化 IR 编译输出 **SimReady 3D 场景双交付物**：
 
-1. **具身训练开箱包（`sim_training_pack/`）**：零分裂同步导出 `84` 个 OpenUSD `UsdGeom.Mesh`（`.usda`）+ MuJoCo MJCF（`.xml`）+ Depth-11（`3.90625 mm` / `571,674` 体素）Part-Aware Morton ROC + 离屏 RTX ModernGL 多通道传感器（RGB / 真实深度 / 法线 / 37 路部件实例分割（22 类语义） / Franka 腕部相机）及 `4/4` 闭环 7-DOF IK 专家示范轨迹（验证 VLA 5 通道传感器与安全护盾接口）；
+1. **具身训练开箱包（`sim_training_pack/`）**：零分裂同步导出 `84` 个 OpenUSD `UsdGeom.Mesh`（`.usda`）+ MuJoCo MJCF（`.xml`）+ Depth-11（`3.90625 mm` / `571,674` 体素）Part-Aware Morton ROC + 离屏 RTX ModernGL 多通道传感器（RGB / 真实深度 / 法线 / 37 路部件实例分割（22 类标注部件含铰接基座与机械臂） / Franka 腕部相机）及 `4/4` 闭环 7-DOF IK 专家示范轨迹（验证 VLA 5 通道传感器与安全护盾接口）；
 2. **WebGL2 实机交互工作台（[在线浏览器直玩](https://zicozhou10.github.io/simready-scene-synth/)）**：同时支持双击 `file:///` 离线直开，提供原图卷帘对比、12 关节逐一驱动、自由 3D 拖拉拽（120Hz `SO(3)` 刚体/布料/232 粒子倒水/脆裂）、7-DOF Franka Panda IK 点选抓取，以及 SSR / GTAO / 体积光实时切换。
 
 ![Photo to SimReady 3D Reconstruction](track1_simready_scene/runs/v6_omni_simready/eval_r2/eval_shots_r2/hero_t1.png)
@@ -33,7 +33,7 @@
 | :--- | :--- |
 | **R2 4-Tier 反作弊 Auto-Eval** | **`32 / 32 (100%)`** · `139.3 FPS` · `343` Draw Calls · `99,260` Tris |
 | **单一真源多格式编译** | `84` `UsdGeom.Mesh`（`8,690` 碰撞/USD 三角面）· `15` 刚体 · `12` 1-DOF 关节 · `30` 抓取位姿 · `571,674` Depth-11 ROC 体素（`3.91 mm`） |
-| **物理校核与离屏 GPU 传感器** | 物理校核 `1.15–2.83 s` · 7-DOF Franka IK 误差 `0.0011 m` · ModernGL MRT 离屏渲染 · **`4 / 4` 闭环 IK 专家任务通过（0 禁区违规）** |
+| **物理校核与离屏 GPU 传感器** | 物理校核 `0.80–2.83 s`（旗舰 `2.83 s`、13 场景均值 `1.17 s`） · 7-DOF Franka IK 误差 `0.0011 m` · ModernGL MRT 离屏渲染 · **`4 / 4` 闭环 IK 专家任务通过（0 禁区违规）** |
 | **多原型泛化** | **`13 / 13` PASS**（6 套规范原型 + 7 套参数扰动变体，详见 [`generalization_eval.json`](track1_simready_scene/runs/v6_multi_archetype/generalization_eval.json)） |
 | **3-Way AB/BA 独立盲评** | **`30.00 / 40`（隔离双子评委 AB/BA 盲评 `8W-0L-0T`，详见 [`blind_arena_summary_r2.md`](track1_simready_scene/eval/blind_arena_summary_r2.md)）**，胜过 R1 终版（`23.25`）与 `v0` 单轮基线（`20.50`） |
 | **合成训练数据** | [`track1_simready_dataset.jsonl`](track1_simready_scene/data/track1_simready_dataset.jsonl)（**`64` 条 · `3.77 MB`**，覆盖 SFT / Agent RSI / DPO / RLVR） |
