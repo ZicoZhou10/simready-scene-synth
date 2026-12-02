@@ -7,7 +7,7 @@
 
 Single-photo to **SimReady 3D Scene Compiler** — **100% procedural code, zero Diffusion-generated 3D assets, zero runtime CDN dependencies**, compiling one unified Structured IR into **two synchronized deliverables**:
 
-1. **Out-of-the-Box Embodied Training Pack (`sim_training_pack/`)**: Zero-divergence single-source export of `84` OpenUSD `UsdGeom.Mesh` prims (`.usda`) + MuJoCo MJCF (`.xml`) + Depth-11 (`3.90625 mm` / `571,674` voxels) Part-Aware Morton ROC + headless RTX ModernGL multi-pass sensors (RGB / Metric Depth / World Normals / 37-class Semantic / Franka Wrist RGB) and `4/4` successful Franka Panda VLA manipulation rollouts.
+1. **Out-of-the-Box Embodied Training Pack (`sim_training_pack/`)**: Zero-divergence single-source export of `84` OpenUSD `UsdGeom.Mesh` prims (`.usda`) + MuJoCo MJCF (`.xml`) + Depth-11 (`3.90625 mm` / `571,674` voxels) Part-Aware Morton ROC + headless RTX ModernGL multi-pass sensors (RGB / Metric Depth / World Normals / 37-class Semantic / Franka Wrist RGB) and `4/4` successful closed-loop 7-DOF IK oracle manipulation trajectories validating the VLA-ready 5-channel sensor & safety-shield API.
 2. **Interactive WebGL2 Workbench ([Live Browser Demo](https://zicozhou10.github.io/simready-scene-synth/))**: Double-click `file:///` offline capable, featuring photo wipe-curtain overlay, 12 articulated joints, free 3D drag/drop physics (`120 Hz` `SO(3)` rigid body / Verlet cloth / `232`-particle pouring / brittle fracture), 7-DOF Franka Panda IK point-and-grasp, and real-time SSR / GTAO / volumetric sunlight toggles.
 
 ![Photo to SimReady 3D Reconstruction](track1_simready_scene/runs/v6_omni_simready/eval_r2/eval_shots_r2/hero_t1.png)
@@ -33,9 +33,9 @@ Single-photo to **SimReady 3D Scene Compiler** — **100% procedural code, zero 
 | :--- | :--- |
 | **4-Tier Anti-Reward-Hacking Auto-Eval** | **`32 / 32 (100%)`** · `139.3 FPS` · `343` Draw Calls · `99,260` Tris |
 | **Single-Source Multi-Format Export** | `84` `UsdGeom.Mesh` (`8,690` USD/collider tris) · `15` rigid props · `12` 1-DOF joints · `30` grasp affordances · `571,674` Depth-11 ROC voxels (`3.91 mm`) |
-| **Physics & Offscreen GPU Sensors** | Physics verification `1.15–2.83 s` · 7-DOF Franka IK error `0.0011 m` · ModernGL MRT (`240×320`) · **`4 / 4` VLA rollouts passed (`0` safety violations)** |
+| **Physics & Offscreen GPU Sensors** | Physics verification `1.15–2.83 s` · 7-DOF Franka IK error `0.0011 m` · ModernGL MRT (`240×320`) · **`4 / 4` scripted IK oracle tasks passed (`0` safety-zone violations)** |
 | **Combinatorial Room Generalization** | **`13 / 13` PASS** (`6` canonical archetypes + `7` held-out variants; see [`generalization_eval.json`](track1_simready_scene/runs/v6_multi_archetype/generalization_eval.json)) |
-| **3-Way AB/BA Blind Arena** | **`30.00 / 40` (`8W-0L-0T`, `100%` win rate, BT-Elo `1883.36`)** vs R1 (`23.25`) & single-shot `v0` baseline (`20.50`) |
+| **3-Way AB/BA Blind Arena** | **`30.00 / 40` (`8W-0L-0T` isolated dual-subagent AB/BA blind arena; see [`blind_arena_summary_r2.md`](track1_simready_scene/eval/blind_arena_summary_r2.md))** vs R1 (`23.25`) & single-shot `v0` baseline (`20.50`) |
 | **Synthetic Training Dataset** | [`track1_simready_dataset.jsonl`](track1_simready_scene/data/track1_simready_dataset.jsonl) (**`64` records · `3.77 MB`**, SFT / Agentic RSI / DPO / RLVR) |
 
 ---
